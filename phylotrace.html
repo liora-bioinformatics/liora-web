@@ -16,7 +16,7 @@
     style-src 'self' 'unsafe-inline';
     img-src 'self' data:;
     font-src 'self';
-    connect-src 'self' https://formcarry.com;
+    connect-src 'self' https://formcarry.com https://account.liora-bioinformatics.com http://127.0.0.1:5000;
     form-action 'self' https://formcarry.com;
   " />
   <title>PhyloTrace — Open-Source Pathogen Surveillance Platform | Liora Bioinformatics</title>
@@ -83,7 +83,6 @@
           </li>
           <li><a href="/#services" data-i18n="nav.services">Services</a></li>
           <li><a href="/#products" data-i18n="nav.products">Software</a></li>
-          <li><a href="/downloads" data-i18n="nav.downloads">Downloads</a></li>
           <li><a href="/contact" data-i18n="nav.contact">Contact</a></li>
         </ul>
       </nav>
@@ -1183,28 +1182,45 @@
       </div>
 
       <div class="pt-dl" id="download">
-        <!-- Placeholder for the registered-download flow (sign-in link by email), see branch user_auth:
-             downloads.html + assets/js/account.js. Everything is disabled until the account server is live.
-             When it is, replace this card with the sign-in states from downloads.html. -->
+        <!-- Registered downloads (assets/js/account.js). The emailed sign-in link opens /downloads,
+             which has no nav tab for now. -->
         <div class="form-card">
-          <span class="pt-soon" data-i18n="pt.dl.soon">Coming soon</span>
           <h3 data-i18n="pt.dl.t">Download PhyloTrace</h3>
-          <p data-i18n="pt.dl.p">Sign in with your email address to download installers, manuals and updates. No
-            password needed: we email you a sign-in link.</p>
-          <form aria-label="Sign in (not yet available)" onsubmit="return false;" novalidate>
-            <fieldset disabled style="border:0;padding:0;margin:0;">
+
+          <div id="dl-signin" hidden>
+            <p data-i18n="pt.dl.p">Sign in with your email address to download installers, manuals and updates. No
+              password needed: we email you a sign-in link.</p>
+            <form id="login-form" novalidate aria-label="Sign in">
               <div class="field">
-                <label for="pt-dl-email" data-i18n="pt.dl.email">Your email</label>
-                <input type="email" id="pt-dl-email" placeholder="jane.doe@example.com"
-                  data-i18n-attr="placeholder:cf.email.ph" />
+                <label for="dl-email" data-i18n="pt.dl.email">Your email</label>
+                <input type="email" id="dl-email" name="email" required autocomplete="email"
+                  placeholder="jane.doe@example.com" data-i18n-attr="placeholder:cf.email.ph" />
               </div>
-              <button type="button" class="btn btn-primary btn-lg" disabled data-i18n="pt.dl.btn">Email me a sign-in
-                link</button>
-            </fieldset>
-          </form>
-          <p class="pt-dl-alt" data-i18n-html="pt.dl.note">Registered downloads launch soon. Until then, <a
-              href="/contact?topic=download&amp;src=phylotrace-download">get in touch</a> and we will help you get
-            started, or follow the <a href="https://github.com/liora-bioinformatics/PhyloTrace/releases" target="_blank"
+              <button type="submit" id="login-btn" class="btn btn-primary btn-lg" data-i18n="pt.dl.btn">Email me a
+                sign-in link</button>
+              <div id="login-status" class="form-status" role="status" aria-live="polite"></div>
+              <p class="form-note" style="margin-top:16px;" data-i18n-html="dl.privacy">We use your email address only to
+                sign you in and to check which downloads you can access. It is deleted when you sign out, or after 30
+                days at the latest. See our <a href="/privacy">Privacy Policy</a>.</p>
+            </form>
+          </div>
+
+          <div id="dl-sent" hidden>
+            <p><span data-i18n="dl.sent.p1">We sent a sign-in link to</span> <strong id="dl-sent-email"></strong>.
+              <span data-i18n="dl.sent.p2">It works once and expires in 24 hours. Nothing there? Check your spam
+                folder.</span></p>
+            <button type="button" class="btn btn-ghost" id="dl-restart" data-i18n="dl.sent.again">Use a different
+              email</button>
+          </div>
+
+          <!-- Account server down: the form stays hidden -->
+          <div id="dl-offline" hidden>
+            <p data-i18n="pt.dl.offline">The download link is not available at the moment. Please try again later.</p>
+            <button type="button" class="btn btn-ghost" id="dl-retry" data-i18n="dl.offline.retry">Try again</button>
+          </div>
+
+          <p class="pt-dl-alt" data-i18n-html="pt.dl.note">Need help getting started? <a
+              href="/contact?topic=download&amp;src=phylotrace-download">Get in touch</a>, or follow the <a href="https://github.com/liora-bioinformatics/PhyloTrace/releases" target="_blank"
               rel="noopener">releases and source code on GitHub</a>.</p>
         </div>
 
@@ -1281,7 +1297,6 @@
           <ul>
             <li><a href="/phylotrace">PhyloTrace</a></li>
             <li><a href="/#products" data-i18n="footer.allsoftware">All software</a></li>
-            <li><a href="/downloads" data-i18n="footer.downloads">Downloads</a></li>
           </ul>
         </div>
         <div class="footer-col">
@@ -1305,6 +1320,7 @@
   </footer>
   <script src="assets/js/i18n.js"></script>
   <script src="assets/js/release-version.js"></script>
+  <script src="assets/js/account.js"></script>
   <script src="assets/js/main.js"></script>
   <script src="assets/js/pt-toc.js"></script>
 </body>

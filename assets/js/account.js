@@ -1,5 +1,7 @@
 /* =========================================================
-   Liora Bioinformatics — downloads page handler
+   Liora Bioinformatics — downloads sign-in handler
+   Runs on /downloads (full flow) and on the PhyloTrace page
+   (sign-in form only: no #dl-account there).
    Talks to the liora-accounts API (separate repo) with a
    session cookie. There are no stored accounts: the server
    keeps the email only for the session (max 30 days). Sign-in is by email link: the link opens
@@ -94,7 +96,7 @@
     var filesData = null;
 
     function show(name) {
-      Object.keys(views).forEach(function (k) { views[k].hidden = k !== name; });
+      Object.keys(views).forEach(function (k) { if (views[k]) views[k].hidden = k !== name; });
     }
 
     function status(id, msg, kind) {
@@ -149,7 +151,7 @@
         box.appendChild(card);
       });
     }
-    document.addEventListener("liora:langchange", renderFiles);
+    if (views.account) document.addEventListener("liora:langchange", renderFiles);
 
     function showAccount(user) {
       $("dl-user").textContent = user.email;
@@ -164,6 +166,7 @@
 
     // ---- start: redeem a link, or check for an existing session ----
     function redeem() {
+      if (!views.account) return false;
       var m = location.hash.match(/token=([A-Za-z0-9_-]+)/);
       if (!m) return false;
       api("POST", "/api/verify", { token: m[1] }).then(function (r) {
@@ -186,7 +189,7 @@
       if (redeem()) return;
       api("GET", "/api/me").then(function (r) {
         if (r.status >= 500) offline();
-        else if (r.status === 200) showAccount(r.data);
+        else if (r.status === 200 && views.account) showAccount(r.data);
         else signin();
       }).catch(offline);
     }
@@ -235,6 +238,8 @@
       signin();
       $("dl-email").focus();
     });
+
+    if (!views.account) return;
 
     // ---- sign out: deletes the session, and with it the email, on the server ----
     $("dl-logout").addEventListener("click", function () {
