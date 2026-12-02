@@ -78,6 +78,8 @@
 
       <!-- State 1: sign in -->
       <div class="form-card" id="dl-signin" hidden>
+        <div class="form-status show ok" style="margin:0 0 20px;" data-i18n="dl.soon">Coming soon: the download
+          area is currently open only to invited beta testers. Public downloads will follow.</div>
         <form id="login-form" novalidate aria-label="Sign in">
           <div class="field">
             <label for="dl-email" data-i18n="dl.email">Your email</label>
@@ -96,7 +98,8 @@
       <!-- State 2: link sent -->
       <div class="form-card center" id="dl-sent" hidden>
         <h3 data-i18n="dl.sent.title">Check your inbox</h3>
-        <p><span data-i18n="dl.sent.p1">We sent a sign-in link to</span> <strong id="dl-sent-email"></strong>.
+        <p><span data-i18n="dl.sent.p1">If</span> <strong id="dl-sent-email"></strong> <span
+            data-i18n="dl.sent.p1b">has access, we have sent it a sign-in link.</span>
           <span data-i18n="dl.sent.p2">It works once and expires in 24 hours. Nothing there? Check your spam
             folder.</span></p>
         <button type="button" class="btn btn-ghost" id="dl-restart" data-i18n="dl.sent.again">Use a different
