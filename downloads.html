@@ -122,8 +122,8 @@
         </div>
         <div id="account-status" class="form-status" role="status" aria-live="polite"></div>
         <div id="dl-files" aria-live="polite"></div>
-        <div class="form-card dl-group" id="dl-sums" hidden>
-          <h3 data-i18n="dl.sums.title">SHA-256 checksums</h3>
+        <details class="form-card dl-group dl-sums-card" id="dl-sums" hidden>
+          <summary><h3 data-i18n="dl.sums.title">SHA-256 checksums</h3></summary>
           <p class="form-note" data-i18n-html="dl.verify">To check a download, compare its SHA-256 checksum with the
             one below. Run <code>sha256sum &lt;file&gt;</code> on Linux or macOS, or
             <code>certutil -hashfile &lt;file&gt; SHA256</code> on Windows. These checksums are published separately
@@ -141,7 +141,7 @@
               <tbody id="dl-sums-body"></tbody>
             </table>
           </div>
-        </div>
+        </details>
       </div>
 
     </div>

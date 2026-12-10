@@ -2257,6 +2257,37 @@ a.tool:hover h4 {
   color: var(--muted);
 }
 
+/* Checksums: collapsed by default, the title is the toggle. */
+.dl-sums-card summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.dl-sums-card summary::-webkit-details-marker {
+  display: none;
+}
+
+.dl-sums-card summary::before {
+  content: "▸";
+  color: var(--muted);
+  transition: transform .15s;
+}
+
+.dl-sums-card[open] summary::before {
+  transform: rotate(90deg);
+}
+
+.dl-sums-card summary h3 {
+  margin: 0;
+}
+
+.dl-sums-card[open] summary {
+  margin-bottom: 12px;
+}
+
 table.dl-sums th,
 table.dl-sums td {
   padding: 12px 14px;
