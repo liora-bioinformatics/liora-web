@@ -2258,10 +2258,8 @@ a.tool:hover h4 {
 }
 
 /* Checksums: collapsed by default, the title is the toggle. */
+/* Inline title instead of flex: some browsers ignore display on <summary>. */
 .dl-sums-card summary {
-  display: flex;
-  align-items: center;
-  gap: 10px;
   cursor: pointer;
   list-style: none;
 }
@@ -2272,6 +2270,8 @@ a.tool:hover h4 {
 
 .dl-sums-card summary::before {
   content: "▸";
+  display: inline-block;
+  margin-right: 10px;
   color: var(--muted);
   transition: transform .15s;
 }
@@ -2281,6 +2281,7 @@ a.tool:hover h4 {
 }
 
 .dl-sums-card summary h3 {
+  display: inline;
   margin: 0;
 }
 
