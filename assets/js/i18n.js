@@ -151,6 +151,11 @@
     "dl.offline.retry": "Erneut versuchen",
     "dl.signedin": "Angemeldet als",
     "dl.logout": "Abmelden",
+    "dl.sums.title": "SHA-256-Prüfsummen",
+    "dl.sums.platform": "Plattform",
+    "dl.sums.file": "Datei",
+    "dl.sums.size": "Größe",
+    "dl.verify": "Um einen Download zu prüfen, vergleichen Sie seine SHA-256-Prüfsumme mit der unten angegebenen. Verwenden Sie <code>sha256sum &lt;Datei&gt;</code> unter Linux oder macOS bzw. <code>certutil -hashfile &lt;Datei&gt; SHA256</code> unter Windows. Diese Prüfsummen werden getrennt vom Download-Server veröffentlicht, auch als <a href=\"/sha256sums.txt\">einfache Liste</a>.",
 
     "imp.eyebrow": "Rechtliche Hinweise",
     "imp.s1h": "Angaben gemäß § 5 DDG",

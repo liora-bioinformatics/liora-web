@@ -2257,9 +2257,22 @@ a.tool:hover h4 {
   color: var(--muted);
 }
 
-.dl-sum {
-  font-size: .75rem;
-  color: var(--muted);
+table.dl-sums th,
+table.dl-sums td {
+  padding: 12px 14px;
+  vertical-align: top;
+}
+
+table.dl-sums .dl-sum-file {
+  font-weight: 600;
+}
+
+table.dl-sums .dl-sum-size {
+  white-space: nowrap;
+}
+
+table.dl-sums code {
+  font-size: .72rem;
   overflow-wrap: anywhere;
 }
 

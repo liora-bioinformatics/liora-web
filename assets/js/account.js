@@ -41,7 +41,7 @@
       groupAll: "Downloads",
       groupOther: "Exclusive: ",
       download: "Download",
-      checksum: "SHA-256"
+      anyPlatform: "All platforms"
     },
     de: {
       sending: "Wird gesendet…",
@@ -55,7 +55,7 @@
       groupAll: "Downloads",
       groupOther: "Exklusiv: ",
       download: "Herunterladen",
-      checksum: "SHA-256"
+      anyPlatform: "Alle Plattformen"
     }
   };
   function t(key) { return (T[lang()] || T.en)[key]; }
@@ -80,6 +80,30 @@
     return (i ? bytes.toFixed(1) : bytes) + " " + units[i];
   }
 
+  // Installer type first, then a hint in the name (for archives); "darwin" before "win".
+  var PLATFORMS = [
+    [/\.(exe|msi|msix)$/, "Windows"], [/\.(dmg|pkg)$/, "macOS"], [/\.(appimage|deb|rpm)$/, "Linux"],
+    [/mac|darwin|osx/, "macOS"], [/(^|[^a-z])win/, "Windows"], [/linux/, "Linux"]
+  ];
+  function platform(name) {
+    var n = name.toLowerCase();
+    for (var i = 0; i < PLATFORMS.length; i++) {
+      if (PLATFORMS[i][0].test(n)) return PLATFORMS[i][1];
+    }
+    return t("anyPlatform");
+  }
+
+  // sha256sums.txt is published on this site (GitHub Pages) by checksums.sh in
+  // liora-accounts, out of reach of the download server. Lines: "<hash>  <name>".
+  function parseSums(text) {
+    var map = {};
+    text.split("\n").forEach(function (line) {
+      var m = line.match(/^([0-9a-f]{64}) [ *](.+)$/);
+      if (m) map[m[2]] = m[1];
+    });
+    return map;
+  }
+
   function el(tag, cls, text) {
     var node = document.createElement(tag);
     if (cls) node.className = cls;
@@ -94,6 +118,7 @@
     var form = $("login-form");
     var loginBtn = $("login-btn");
     var filesData = null;
+    var sums = {};
 
     function show(name) {
       Object.keys(views).forEach(function (k) { if (views[k]) views[k].hidden = k !== name; });
@@ -118,9 +143,32 @@
     }
 
     // ---- file list (rebuilt on language switch) ----
+    // Checksum table: every visible file that has an entry in sha256sums.txt.
+    function renderSums() {
+      var body = $("dl-sums-body");
+      if (!body) return;
+      body.textContent = "";
+      (filesData || []).forEach(function (group) {
+        group.files.forEach(function (f) {
+          var name = f.path.split("/").pop();
+          if (!sums[name]) return;
+          var tr = el("tr");
+          tr.appendChild(el("td", null, platform(name)));
+          tr.appendChild(el("td", "dl-sum-file", f.path));
+          tr.appendChild(el("td", "dl-sum-size", formatSize(f.size)));
+          var td = el("td");
+          td.appendChild(el("code", null, sums[name]));
+          tr.appendChild(td);
+          body.appendChild(tr);
+        });
+      });
+      $("dl-sums").hidden = !body.children.length;
+    }
+
     function renderFiles() {
       var box = $("dl-files");
       box.textContent = "";
+      renderSums();
       if (!filesData) return;
       if (!filesData.length) {
         box.appendChild(el("p", "dl-empty", t("none")));
@@ -136,10 +184,6 @@
           info.appendChild(el("span", "dl-name", f.path));
           info.appendChild(el("span", "dl-meta",
             formatSize(f.size) + " · " + new Date(f.modified * 1000).toLocaleDateString(lang())));
-          if (f.sha256) {
-            var sum = el("code", "dl-sum", t("checksum") + " " + f.sha256);
-            info.appendChild(sum);
-          }
           var a = el("a", "btn btn-primary", t("download"));
           a.href = API + f.url;
           a.setAttribute("download", "");
@@ -157,6 +201,13 @@
       $("dl-user").textContent = user.email;
       status("account-status", "");
       show("account");
+      // No list (not published yet, or offline): the table just stays hidden.
+      fetch("/sha256sums.txt", { cache: "no-cache" }).then(function (res) {
+        return res.ok ? res.text() : "";
+      }).then(function (text) {
+        sums = parseSums(text);
+        renderSums();
+      }).catch(function () {});
       api("GET", "/api/files").then(function (r) {
         if (r.status === 401) return signin();
         filesData = r.data.groups || [];
