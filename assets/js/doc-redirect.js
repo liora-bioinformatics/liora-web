@@ -1,4 +1,4 @@
-/* Short links printed in the PhyloTrace PDFs (e.g. /phylotrace-application-note).
+/* Short links printed in the PhyloTrace PDFs (e.g. /phylotrace-pilot).
    Sends the visitor to the PDF in the language of the site: the stored choice
    (same key as i18n.js), else the browser language. Reads local settings only. */
 (function () {
