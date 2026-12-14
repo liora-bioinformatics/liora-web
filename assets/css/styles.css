@@ -3230,10 +3230,25 @@ table.dl-sums code {
   grid-template-columns: 38px minmax(0, 1fr);
   overflow-wrap: break-word;
   hyphens: auto;
-  gap: 16px;
+  align-items: start;
+  align-content: start;
+  gap: 10px 16px;
   background: var(--blue-50);
   border-radius: var(--radius);
   padding: 24px 26px;
+}
+
+/* Heading sits beside the number; the text below spans the full card width. */
+.pt-pillar>div {
+  display: contents;
+}
+
+.pt-pillar h3 {
+  align-self: center;
+}
+
+.pt-pillar p {
+  grid-column: 1 / -1;
 }
 
 .pt-pillar .n {
@@ -3249,7 +3264,7 @@ table.dl-sums code {
 
 .pt-pillar h3 {
   font-size: 1.08rem;
-  margin-bottom: .3em;
+  margin: 0;
 }
 
 .pt-pillar p {
@@ -3834,11 +3849,22 @@ table.dl-sums code {
 
 .pt-need div {
   display: grid;
-  grid-template-columns: 34px 1fr;
-  gap: 14px;
+  grid-template-columns: 34px minmax(0, 1fr);
+  align-items: center;
+  align-content: start;
+  gap: 8px 14px;
   background: var(--blue-50);
   border-radius: var(--radius);
   padding: 18px 22px;
+}
+
+/* Heading sits beside the check; the text below spans the full card width. */
+.pt-need p {
+  display: contents;
+}
+
+.pt-need span {
+  grid-column: 1 / -1;
 }
 
 .pt-need i {
