@@ -2528,6 +2528,18 @@ table.dl-sums code {
   scroll-margin-top: 64px;
 }
 
+/* #download has no section padding above it: leave the header height
+   (69 px desktop, 57 px mobile) plus a 31 px gap. */
+.pt-dl[id] {
+  scroll-margin-top: 100px;
+}
+
+@media (max-width: 940px) {
+  .pt-dl[id] {
+    scroll-margin-top: 88px;
+  }
+}
+
 .pt-toc {
   display: none;
 }
