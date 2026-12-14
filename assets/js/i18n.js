@@ -60,7 +60,7 @@
 
     "prod.eyebrow": "Von unserem Team entwickelt",
     "prod.title": "Open-Source-Tools von den Köpfen hinter Liora.",
-    "prod.lead": "Freie Open-Source-Software, geschrieben von Mitgliedern unseres Teams und unter offenen Lizenzen veröffentlicht. Liora bietet Support über den gesamten Lebenszyklus.",
+    "prod.lead": "Freie Open-Source-Software, geschrieben von Mitgliedern unseres Teams und unter offenen Lizenzen veröffentlicht. Liora unterstützt jedes Projekt über seinen gesamten Lebenszyklus.",
     "prod.kicker": "Flaggschiff-Plattform &middot; Molekulare Epidemiologie",
     "prod.ptp": "Eine All-in-One-Plattform, um dezentrale, bakterielle Surveillance durchzuführen und zu verwalten. PhyloTrace vereint eine Sammlung von Analysen — darunter gehashte cgMLST-Typisierung und Screening auf antimikrobielle Resistenzen — in einer intuitiven Oberfläche.",
     "prod.cta1": "Details ansehen",
