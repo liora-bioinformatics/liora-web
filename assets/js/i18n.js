@@ -413,7 +413,7 @@
     "pt.tr2.t": "Datenschutz",
     "pt.tr2.d": "PhyloTrace ist mit Blick auf den Datenschutz entwickelt: Genome und Metadaten bleiben auf der eigenen Hardware. Liora hostet keine Kundendaten, hat keinen ständigen Zugriff darauf und erhebt keine Telemetrie.",
     "pt.tr3.t": "Made in Germany",
-    "pt.tr3.d": "Entwickelt und betreut von Liora Bioinformatics in Rottweil, mit wissenschaftlichen Wurzeln an der Hochschule Furtwangen.",
+    "pt.tr3.d": "Entwickelt von den Liora-Gründern Marian Freisleben und Filip Paskali, mit wissenschaftlichen Wurzeln an der Hochschule Furtwangen. Support durch Liora Bioinformatics in Rottweil.",
     "pt.tr4.t": "Nur für Forschungszwecke",
     "pt.tr4.d": "PhyloTrace ist kein Medizinprodukt. Labore validieren Ergebnisse für ihre eigenen Zwecke im Rahmen ihres eigenen Qualitätssystems.",
     "pt.tr5.t": "Dauerhaft verfügbar",
