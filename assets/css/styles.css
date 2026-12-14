@@ -3165,7 +3165,9 @@ table.dl-sums code {
 }
 
 .pt-stat {
-  background: var(--blue-50);
+  background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-sm);
   border-radius: var(--radius);
   padding: 24px 26px;
 }
