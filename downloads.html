@@ -60,24 +60,23 @@
     </div>
   </header>
 
-  <section class="page-hero">
-    <div class="container dl-wrap">
-      <span class="eyebrow" data-i18n="dl.eyebrow">Downloads</span>
-      <h1 data-i18n="dl.title">Software, manuals and updates.</h1>
+  <section class="page-hero dl-hero">
+    <div class="container">
+      <h1 data-i18n="dl.title">Downloads</h1>
       <p class="lead" data-i18n="dl.lead">Sign in with your email address to download installers, manuals and
         early releases. No password needed: we email you a sign-in link.</p>
     </div>
   </section>
 
-  <section class="section" style="padding-top:20px;">
-    <div class="container dl-wrap">
+  <section class="section dl-section">
+    <div class="container">
 
       <noscript>
         <div class="form-status show err" data-i18n="dl.noscript">The download area needs JavaScript.</div>
       </noscript>
 
       <!-- State 1: sign in -->
-      <div class="form-card" id="dl-signin" hidden>
+      <div class="form-card dl-narrow" id="dl-signin" hidden>
         <div class="form-status show ok" style="margin:0 0 20px;" data-i18n="dl.soon">Coming soon: the download
           area is currently open only to invited beta testers. Public downloads will follow.</div>
         <form id="login-form" novalidate aria-label="Sign in">
@@ -96,7 +95,7 @@
       </div>
 
       <!-- State 2: link sent -->
-      <div class="form-card center" id="dl-sent" hidden>
+      <div class="form-card center dl-narrow" id="dl-sent" hidden>
         <h3 data-i18n="dl.sent.title">Check your inbox</h3>
         <p><span data-i18n="dl.sent.p1">If</span> <strong id="dl-sent-email"></strong> <span
             data-i18n="dl.sent.p1b">has access, we have sent it a sign-in link.</span>
@@ -107,7 +106,7 @@
       </div>
 
       <!-- Server unreachable: the sign-in form stays hidden -->
-      <div class="form-card center" id="dl-offline" hidden>
+      <div class="form-card center dl-narrow" id="dl-offline" hidden>
         <h3 data-i18n="dl.offline.title">Downloads are unavailable right now</h3>
         <p data-i18n-html="dl.offline.p">Our download server can't be reached at the moment. Please try again in a few
           minutes, or email us at <a href="mailto:info@liora-bioinformatics.com">info@liora-bioinformatics.com</a>.</p>
@@ -141,6 +140,7 @@
               <tbody id="dl-sums-body"></tbody>
             </table>
           </div>
+          <span class="dl-sr" id="dl-copy-status" role="status" aria-live="polite"></span>
         </details>
       </div>
 
