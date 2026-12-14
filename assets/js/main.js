@@ -253,6 +253,19 @@ document.addEventListener("DOMContentLoaded", function () {
 
     observer.observe(carousel);
 
+    // Preload all slides once the carousel comes near the viewport. Hidden slides
+    // are display:none, so lazy images would otherwise only start loading when
+    // their slide becomes active and show an empty frame first.
+    const lazySlideImages = carousel.querySelectorAll('.carousel-slide img[loading="lazy"]');
+    if (lazySlideImages.length) {
+      const preloadObserver = new IntersectionObserver((entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        lazySlideImages.forEach((img) => { img.loading = 'eager'; });
+        preloadObserver.disconnect();
+      }, { rootMargin: '300px 0px' });
+      preloadObserver.observe(carousel);
+    }
+
     // Initialize initial active slide state
     updateCarousel(0);
   });
