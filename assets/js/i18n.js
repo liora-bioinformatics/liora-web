@@ -567,7 +567,7 @@
     "pt.pdf.b16": "assets/sheets/PhyloTrace_Brochure_DE_16p_DRAFT_v0.47.pdf",
     "pt.pdf.b4": "assets/sheets/PhyloTrace_Brochure_DE_4p_DRAFT_v0.16.pdf",
     "pt.pdf.ds": "assets/sheets/PhyloTrace_Datasheet_DE_2p_DRAFT_v0.18.pdf",
-    "pt.pdf.app": "assets/sheets/PhyloTrace_AppNote_DE_4p_DRAFT_v0.13.pdf",
+    "pt.pdf.app": "assets/sheets/PhyloTrace_AppNote_DE_4p_DRAFT_v0.14.pdf",
     "pt.pdf.pilot": "assets/sheets/PhyloTrace_PilotOffer_DE_1p_DRAFT_v0.12.pdf",
 
     "tool.mkdescr.cat": "Statistik &middot; Deskriptive Statistik",
