@@ -142,6 +142,59 @@
       retry.disabled = false;
     }
 
+    // ---- copy a checksum ----
+    // Strings live in i18n.js (German) with the English fallback here.
+    function i18n(key, fallback, file) {
+      var s = window.lioraI18n ? window.lioraI18n.t(key, fallback) : fallback;
+      return s.replace("{file}", file || "");
+    }
+
+    // Older browsers, or a page not served over HTTPS: copy via a selection.
+    function copyText(text, node) {
+      if (navigator.clipboard && window.isSecureContext) {
+        return navigator.clipboard.writeText(text);
+      }
+      return new Promise(function (resolve, reject) {
+        var range = document.createRange();
+        range.selectNodeContents(node);
+        var sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+        var ok = false;
+        try { ok = document.execCommand("copy"); } catch (e) { }
+        if (ok) { sel.removeAllRanges(); resolve(); } else reject();
+      });
+    }
+
+    function copyButton(code, file) {
+      var btn = el("button", "dl-copy");
+      btn.type = "button";
+      var label = el("span", null, i18n("dl.copy", "Copy"));
+      btn.appendChild(label);
+      btn.setAttribute("aria-label", i18n("dl.copy.label", "Copy SHA-256 checksum of {file}", file));
+      var timer;
+      btn.addEventListener("click", function () {
+        copyText(code.textContent, code).then(function () {
+          btn.classList.add("copied");
+          label.textContent = i18n("dl.copied", "Copied");
+          $("dl-copy-status").textContent = i18n("dl.copied.status", "SHA-256 checksum of {file} copied.", file);
+          clearTimeout(timer);
+          timer = setTimeout(function () {
+            btn.classList.remove("copied");
+            label.textContent = i18n("dl.copy", "Copy");
+            $("dl-copy-status").textContent = "";
+          }, 2000);
+        }).catch(function () {
+          // Copying was refused: the checksum stays selected for Ctrl+C.
+          var range = document.createRange();
+          range.selectNodeContents(code);
+          window.getSelection().removeAllRanges();
+          window.getSelection().addRange(range);
+        });
+      });
+      return btn;
+    }
+
     // ---- file list (rebuilt on language switch) ----
     // Checksum table: every visible file that has an entry in sha256sums.txt.
     function renderSums() {
@@ -156,8 +209,10 @@
           tr.appendChild(el("td", null, platform(name)));
           tr.appendChild(el("td", "dl-sum-file", f.path));
           tr.appendChild(el("td", "dl-sum-size", formatSize(f.size)));
-          var td = el("td");
-          td.appendChild(el("code", null, sums[name]));
+          var td = el("td", "dl-sum-hash");
+          var code = el("code", null, sums[name]);
+          td.appendChild(code);
+          td.appendChild(copyButton(code, f.path));
           tr.appendChild(td);
           body.appendChild(tr);
         });

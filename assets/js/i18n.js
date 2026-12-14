@@ -133,8 +133,7 @@
     "cf.privacy": "Wir verarbeiten die hier eingegebenen Angaben, um Ihre Anfrage zu beantworten. Informationen dazu, wie wir mit Ihren Daten umgehen und welche Rechte Sie haben, finden Sie in unserer <a href=\"/privacy\">Datenschutzerklärung</a>.",
     "nav.downloads": "Downloads",
     "footer.downloads": "Downloads",
-    "dl.eyebrow": "Downloads",
-    "dl.title": "Software, Handbücher und Updates.",
+    "dl.title": "Downloads",
     "dl.lead": "Melden Sie sich mit Ihrer E-Mail-Adresse an, um Installationsprogramme, Handbücher und Vorabversionen herunterzuladen. Kein Passwort nötig: Wir senden Ihnen einen Anmeldelink.",
     "dl.noscript": "Der Download-Bereich benötigt JavaScript.",
     "dl.email": "Ihre E-Mail",
@@ -155,6 +154,10 @@
     "dl.sums.platform": "Plattform",
     "dl.sums.file": "Datei",
     "dl.sums.size": "Größe",
+    "dl.copy": "Kopieren",
+    "dl.copy.label": "SHA-256-Prüfsumme von {file} kopieren",
+    "dl.copied": "Kopiert",
+    "dl.copied.status": "SHA-256-Prüfsumme von {file} kopiert.",
     "dl.verify": "Um einen Download zu prüfen, vergleichen Sie seine SHA-256-Prüfsumme mit der unten angegebenen. Verwenden Sie <code>sha256sum &lt;Datei&gt;</code> unter Linux oder macOS bzw. <code>certutil -hashfile &lt;Datei&gt; SHA256</code> unter Windows. Diese Prüfsummen werden getrennt vom Download-Server veröffentlicht, auch als <a href=\"/sha256sums.txt\">einfache Liste</a>.",
 
     "imp.eyebrow": "Rechtliche Hinweise",
@@ -753,6 +756,14 @@
       });
     });
   }
+
+  // For scripts that build their own elements (e.g. account.js): the German
+  // string for key in the current page language, otherwise the English fallback.
+  window.lioraI18n = {
+    t: function (key, fallback) {
+      return translate(document.documentElement.getAttribute("lang"), key, fallback);
+    }
+  };
 
   if (document.readyState !== "loading") init();
   else document.addEventListener("DOMContentLoaded", init);
