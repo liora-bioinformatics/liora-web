@@ -1344,6 +1344,11 @@ table.compare tbody tr:last-child td {
   font-size: .95rem;
 }
 
+/* Privacy note under the info items, aligned with their text (icon 22px + gap 14px) */
+.contact-info .form-note {
+  margin: 0 0 0 36px;
+}
+
 /* Legal / prose pages */
 .prose {
   max-width: 800px;
