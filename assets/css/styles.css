@@ -2910,8 +2910,12 @@ table.dl-sums code {
 .pt-hero-docs .pdf {
   font-size: .66rem;
   font-weight: 700;
+  line-height: 1;
   letter-spacing: .05em;
   color: #7fd3a4;
+  /* Capitals sit above the line box's centre; nudge them to the optical middle of the pill. */
+  position: relative;
+  top: .1em;
 }
 
 /* Phones: label on its own line, links in two even columns (one on the smallest screens) */
