@@ -2753,12 +2753,12 @@ table.dl-sums code {
 
 @media (min-width: 941px) {
 
-  /* Collapsed: a 20 px pill of dots anchored to the right edge. Hovering or
-     tabbing into it widens it leftwards and shows the labels. */
+  /* Collapsed: a 20 px pill of dots anchored to the left edge. Hovering or
+     tabbing into it widens it rightwards and shows the labels. */
   .pt-toc {
     display: block;
     position: fixed;
-    right: 6px;
+    left: 6px;
     top: 50%;
     z-index: 40;
     width: 20px;
@@ -2786,10 +2786,11 @@ table.dl-sums code {
 
   .pt-toc a {
     display: flex;
+    flex-direction: row-reverse;
     align-items: center;
     justify-content: flex-end;
     gap: 10px;
-    padding: 5px 5px 5px 14px;
+    padding: 5px 14px 5px 5px;
     color: var(--slate);
     font-size: .8rem;
     font-weight: 550;
