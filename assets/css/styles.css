@@ -2758,7 +2758,7 @@ table.dl-sums code {
   .pt-toc {
     display: block;
     position: fixed;
-    left: 6px;
+    left: 2px;
     top: 50%;
     z-index: 40;
     width: 20px;
