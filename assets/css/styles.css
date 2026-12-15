@@ -340,6 +340,19 @@ img {
   font-size: .96rem;
   padding: 8px 14px;
   border-radius: 8px;
+  white-space: nowrap;
+}
+
+/* Between the hamburger breakpoint and ~1040px the unwrapped labels (DE
+   "Über uns") leave too little room for the logo: tighten link spacing. */
+@media (min-width: 941px) and (max-width: 1039px) {
+  .nav-links {
+    gap: 2px;
+  }
+
+  .nav-links a {
+    padding: 8px;
+  }
 }
 
 .nav-links a:hover {
