@@ -1,15 +1,15 @@
 /* =========================================================
    PhyloTrace page: highlight the section being read in the floating
-   table of contents (desktop) and in the mobile menu's PhyloTrace
-   sub-list. The floating contents are always visible. Everything works as plain
-   anchor links without this script; it only adds the highlighting.
+   table of contents (desktop). The floating contents are always visible.
+   Everything works as plain anchor links without this script; it only adds
+   the highlighting.
    ========================================================= */
 (function () {
   "use strict";
 
   document.addEventListener("DOMContentLoaded", function () {
     var toc = document.querySelector(".pt-toc");
-    var links = [].slice.call(document.querySelectorAll(".pt-toc a[href^='#'], .nav-sub a[href^='#']"));
+    var links = [].slice.call(document.querySelectorAll(".pt-toc a[href^='#']"));
     if (!links.length) return;
 
     // Sections in document order, one per distinct target id.
