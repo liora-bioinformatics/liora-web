@@ -1602,7 +1602,11 @@ table.compare tbody tr:last-child td {
     padding: 12px 20px 16px;
     box-shadow: var(--shadow-md);
     max-height: calc(100vh - 56px);
+    /* dvh tracks the visible viewport, so mobile browser toolbars don't
+       hide the bottom of the menu (the language switch). */
+    max-height: calc(100dvh - 56px);
     overflow-y: auto;
+    overscroll-behavior: contain;
     opacity: 0;
     visibility: hidden;
     transform: translateY(-6px);
@@ -2722,8 +2726,8 @@ table.dl-sums code {
 }
 
 /* =========================================================
-   Table of contents: floating dot rail on desktop, sub-list in the
-   mobile menu. Markup in phylotrace.html, highlighting in pt-toc.js.
+   Table of contents: floating dot rail on desktop only (hidden on
+   mobile). Markup in phylotrace.html, highlighting in pt-toc.js.
    ========================================================= */
 /* Anchor targets on the PhyloTrace page stop below the sticky header (about 70 px). */
 .pt-sec[id],
@@ -2744,10 +2748,6 @@ table.dl-sums code {
 }
 
 .pt-toc {
-  display: none;
-}
-
-.nav-sub {
   display: none;
 }
 
@@ -2863,35 +2863,6 @@ table.dl-sums code {
   .pt-toc .lbl,
   .pt-toc .dot {
     transition: none;
-  }
-}
-
-/* Mobile menu: the page's sections, indented under the PhyloTrace entry. */
-@media (max-width: 940px) {
-  .nav-sub {
-    display: block;
-    list-style: none;
-    margin: 2px 0 8px 18px;
-    padding: 0 0 0 10px;
-    border-left: 2px solid var(--line);
-  }
-
-  .nav-links .nav-sub a {
-    padding: 9px 12px;
-    font-size: .9rem;
-    font-weight: 500;
-    color: var(--muted);
-  }
-
-  .nav-links .nav-sub a:hover {
-    color: var(--blue-800);
-    background: var(--blue-50);
-  }
-
-  .nav-links .nav-sub a.is-current {
-    color: var(--blue-800);
-    background: var(--blue-100);
-    font-weight: 650;
   }
 }
 
