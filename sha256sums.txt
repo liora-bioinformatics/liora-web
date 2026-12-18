@@ -1,1 +1,2 @@
 0f2b4cafffc8daa0c77341aa09d128b11c1c69b8db22ea74ae4eb96078c60e60  PhyloTrace-2.1.1-pilot-setup.exe
+7e76a4a9a11fa51abcad9253f24255814690be3f56e154b3ccc1e565beffe8b6  PhyloTrace-2.2.0-pilot-setup.exe
