@@ -1,10 +1,10 @@
 {
-  "generated": "2026-12-15",
+  "generated": "2026-12-21",
   "packages": {
     "LFApp": {
       "days_reported": 421,
-      "last30": 546,
-      "last7": 149,
+      "last30": 511,
+      "last7": 89,
       "months": [
         187,
         192,
@@ -19,12 +19,12 @@
         335,
         570
       ],
-      "total": 16256
+      "total": 16367
     },
     "MKdescr": {
       "days_reported": 429,
-      "last30": 1262,
-      "last7": 271,
+      "last30": 1176,
+      "last7": 178,
       "months": [
         2204,
         1350,
@@ -39,12 +39,12 @@
         1146,
         1526
       ],
-      "total": 75760
+      "total": 75992
     },
     "MKinfer": {
       "days_reported": 429,
-      "last30": 1756,
-      "last7": 445,
+      "last30": 1614,
+      "last7": 210,
       "months": [
         2228,
         1534,
@@ -59,12 +59,12 @@
         1656,
         1858
       ],
-      "total": 209856
+      "total": 210143
     },
     "MKomics": {
       "days_reported": 423,
-      "last30": 431,
-      "last7": 84,
+      "last30": 385,
+      "last7": 62,
       "months": [
         193,
         195,
@@ -79,12 +79,12 @@
         241,
         531
       ],
-      "total": 23737
+      "total": 23813
     },
     "MKpower": {
       "days_reported": 429,
-      "last30": 928,
-      "last7": 235,
+      "last30": 862,
+      "last7": 112,
       "months": [
         836,
         650,
@@ -99,7 +99,7 @@
         680,
         1057
       ],
-      "total": 49308
+      "total": 49463
     }
   },
   "source": "cranlogs.r-pkg.org (RStudio/Posit CRAN mirror)"
