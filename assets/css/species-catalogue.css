@@ -21,6 +21,11 @@
   scroll-margin-top: 84px;
 }
 
+/* Jump targets: the section's own padding covers most of the sticky header. */
+.sc-page .sc-sec {
+  scroll-margin-top: 24px;
+}
+
 .sc-page main a:focus-visible,
 .sc-page main button:focus-visible,
 .sc-page main select:focus-visible,
@@ -227,10 +232,14 @@
   min-width: 0;
   font: inherit;
   font-weight: 500;
-  padding: 7px 10px;
+  line-height: 1.4;
+  padding: 7px 32px 7px 11px;
   border: 1px solid #b9c5d4;
   border-radius: 9px;
-  background: #fff;
+  /* Own arrow: Safari would otherwise draw its grey system control. */
+  -webkit-appearance: none;
+  appearance: none;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%23475467' stroke-width='2'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E") right 11px center / 11px no-repeat;
   color: var(--ink);
 }
 
