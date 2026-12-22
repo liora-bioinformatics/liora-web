@@ -22,6 +22,12 @@
   text-wrap: balance;
 }
 
+/* styles.css allows hyphenation in .pt-head headings on phones. Firefox then splits
+   short English words ("al-ready"), which these headings do not need. */
+.os-page main :is(h2, h3) {
+  hyphens: manual;
+}
+
 .os-page main .lead,
 .os-page dd,
 .os-page li p {
@@ -244,22 +250,25 @@
   opacity: .28;
 }
 
+/* Placed by both edges. Moving a 20 % wide box with translateX lets WebKit's width
+   rounding add up, and the band drifts away from its button. */
 .os-band {
   display: none;
   position: absolute;
   top: 0;
   bottom: 0;
-  left: 0;
-  width: 20%;
+  left: calc(var(--i, 2) * 20%);
+  right: calc((4 - var(--i, 2)) * 20%);
   background: var(--blue-50);
-  transition: transform .3s ease;
+  transition: left .3s ease, right .3s ease;
 }
 
 .is-ready .os-band { display: block; }
-[data-current="2"] .os-band { transform: translateX(100%); }
-[data-current="3"] .os-band { transform: translateX(200%); }
-[data-current="4"] .os-band { transform: translateX(300%); }
-[data-current="5"] .os-band { transform: translateX(400%); }
+[data-current="1"] .os-band { --i: 0; }
+[data-current="2"] .os-band { --i: 1; }
+[data-current="3"] .os-band { --i: 2; }
+[data-current="4"] .os-band { --i: 3; }
+[data-current="5"] .os-band { --i: 4; }
 
 .os-steps {
   margin-top: 24px;
@@ -880,5 +889,10 @@
 
   .os-weeks-key {
     font-size: .74rem;
+  }
+
+  .os-weeks-key .k2 {
+    margin-left: 0;
+    margin-right: 0;
   }
 }
