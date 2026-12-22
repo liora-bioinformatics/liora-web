@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Content-Security-Policy. Delivered as a meta tag because GitHub Pages
+       cannot set response headers. Note that frame-ancestors is ignored in
+       meta form, so clickjacking protection still requires a real header. -->
+  <meta http-equiv="Content-Security-Policy" content="
+    default-src 'self';
+    base-uri 'self';
+    object-src 'none';
+    frame-src 'none';
+    script-src 'self';
+    style-src 'self' 'unsafe-inline';
+    img-src 'self' data:;
+    font-src 'self';
+    connect-src 'self' https://formcarry.com;
+    form-action 'self' https://formcarry.com;
+  " />
+  <title>Free to Use, Paid to Last: Open Source in Science | Liora Bioinformatics</title>
+  <meta name="description"
+    content="Science depends on open-source software, but grants end and maintainers move on. How a service and support model keeps research tools open and maintained, with sources and real examples." />
+  <link rel="icon" href="assets/img/favicon.ico" />
+  <link rel="canonical" href="https://liora-bioinformatics.com/open-source" />
+  <!-- Open Graph / link previews. Must stay static HTML: crawlers do not run JS. -->
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Liora Bioinformatics" />
+  <meta property="og:url" content="https://liora-bioinformatics.com/open-source" />
+  <meta property="og:title" content="Free to Use, Paid to Last: Open Source in Science" />
+  <meta property="og:description" content="Science depends on open-source software, but grants end and maintainers move on. How a service and support model keeps research tools open and maintained, with sources and real examples." />
+  <meta property="og:image" content="https://liora-bioinformatics.com/assets/img/home-share.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="627" />
+  <meta property="og:image:alt" content="Liora Bioinformatics – Consulting, Research, Software, Pipelines, Statistics, Data Analysis" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="stylesheet" href="assets/css/open-source.css" />
+</head>
+
+<body class="os-page">
+  <header class="site-header">
+    <div class="container nav">
+      <a href="/" class="brand brand-img" aria-label="Liora Bioinformatics home"><img
+          src="assets/img/liora-logo.png" alt="Liora Bioinformatics" /></a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="/#home">Home</a></li>
+          <li><a href="/#dna" data-i18n="nav.about">About</a></li>
+          <li><a href="/phylotrace">PhyloTrace</a></li>
+          <li><a href="/#services" data-i18n="nav.services">Services</a></li>
+          <li><a href="/#products" data-i18n="nav.products">Software</a></li>
+          <li><a href="/contact" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="nav-cta">
+        <div class="lang-switch" role="group" aria-label="Language / Sprache"><button class="lang-btn" data-lang="en"
+            type="button"><span class="flag flag-gb" aria-hidden="true"></span>EN</button><button class="lang-btn" data-lang="de" type="button"><span class="flag flag-de" aria-hidden="true"></span>DE</button></div>
+        <!-- <a href="/" class="btn btn-ghost" data-i18n="nav.backhome">Home</a> -->
+        <button class="nav-toggle" aria-label="Menu"
+          aria-expanded="false"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- English only for now. main carries lang="en" because i18n.js sets the document
+       language to German for German visitors, whose header and footer are translated. -->
+  <nav class="pt-toc" aria-label="On this page" lang="en">
+    <ol>
+      <li><a href="#why-open"><span class="lbl">Why open</span><i class="dot" aria-hidden="true"></i></a></li>
+      <li><a href="#life"><span class="lbl">Life of a tool</span><i class="dot" aria-hidden="true"></i></a></li>
+      <li><a href="#evidence"><span class="lbl">The evidence</span><i class="dot" aria-hidden="true"></i></a></li>
+      <li><a href="#ledger"><span class="lbl">What a model fixes</span><i class="dot" aria-hidden="true"></i></a></li>
+      <li><a href="#companies"><span class="lbl">Who does it</span><i class="dot" aria-hidden="true"></i></a></li>
+      <li><a href="#liora"><span class="lbl">How we do it</span><i class="dot" aria-hidden="true"></i></a></li>
+      <li><a href="#questions"><span class="lbl">Six questions</span><i class="dot" aria-hidden="true"></i></a></li>
+      <li><a href="#references"><span class="lbl">References</span><i class="dot" aria-hidden="true"></i></a></li>
+    </ol>
+  </nav>
+
+  <main lang="en">
+  <!-- ============ Hero ============ -->
+  <section class="os-hero">
+    <div class="container">
+      <h1>Science runs on open source. Someone has to keep it running.</h1>
+      <p class="os-hero-lead">Research produces excellent free software, then often loses the people who look after it. We think a company can help, provided the software stays open and what it sells is the work around it.</p>
+      <figure class="os-weeks-fig">
+        <svg class="os-weeks" viewBox="0 0 1035 135" aria-hidden="true" focusable="false"><g style="--c:0"><rect class="z" x="0" y="0" width="15" height="15" rx="3"/><rect class="z" x="0" y="20" width="15" height="15" rx="3"/><rect class="z" x="0" y="40" width="15" height="15" rx="3"/><rect class="z" x="0" y="60" width="15" height="15" rx="3"/><rect class="z" x="0" y="80" width="15" height="15" rx="3"/><rect class="z" x="0" y="100" width="15" height="15" rx="3"/><rect class="a3" x="0" y="120" width="15" height="15" rx="3"/></g><g style="--c:1"><rect class="z" x="20" y="0" width="15" height="15" rx="3"/><rect class="a1" x="20" y="20" width="15" height="15" rx="3"/><rect class="z" x="20" y="40" width="15" height="15" rx="3"/><rect class="a3" x="20" y="60" width="15" height="15" rx="3"/><rect class="z" x="20" y="80" width="15" height="15" rx="3"/><rect class="a1" x="20" y="100" width="15" height="15" rx="3"/><rect class="z" x="20" y="120" width="15" height="15" rx="3"/></g><g style="--c:2"><rect class="a2" x="40" y="0" width="15" height="15" rx="3"/><rect class="a2" x="40" y="20" width="15" height="15" rx="3"/><rect class="z" x="40" y="40" width="15" height="15" rx="3"/><rect class="z" x="40" y="60" width="15" height="15" rx="3"/><rect class="a1" x="40" y="80" width="15" height="15" rx="3"/><rect class="a3" x="40" y="100" width="15" height="15" rx="3"/><rect class="a1" x="40" y="120" width="15" height="15" rx="3"/></g><g style="--c:3"><rect class="z" x="60" y="0" width="15" height="15" rx="3"/><rect class="a2" x="60" y="20" width="15" height="15" rx="3"/><rect class="z" x="60" y="40" width="15" height="15" rx="3"/><rect class="a2" x="60" y="60" width="15" height="15" rx="3"/><rect class="a2" x="60" y="80" width="15" height="15" rx="3"/><rect class="z" x="60" y="100" width="15" height="15" rx="3"/><rect class="z" x="60" y="120" width="15" height="15" rx="3"/></g><g style="--c:4"><rect class="a2" x="80" y="0" width="15" height="15" rx="3"/><rect class="z" x="80" y="20" width="15" height="15" rx="3"/><rect class="z" x="80" y="40" width="15" height="15" rx="3"/><rect class="a2" x="80" y="60" width="15" height="15" rx="3"/><rect class="a2" x="80" y="80" width="15" height="15" rx="3"/><rect class="a2" x="80" y="100" width="15" height="15" rx="3"/><rect class="a1" x="80" y="120" width="15" height="15" rx="3"/></g><g style="--c:5"><rect class="a2" x="100" y="0" width="15" height="15" rx="3"/><rect class="a2" x="100" y="20" width="15" height="15" rx="3"/><rect class="z" x="100" y="40" width="15" height="15" rx="3"/><rect class="a2" x="100" y="60" width="15" height="15" rx="3"/><rect class="a3" x="100" y="80" width="15" height="15" rx="3"/><rect class="z" x="100" y="100" width="15" height="15" rx="3"/><rect class="a1" x="100" y="120" width="15" height="15" rx="3"/></g><g style="--c:6"><rect class="z" x="120" y="0" width="15" height="15" rx="3"/><rect class="a3" x="120" y="20" width="15" height="15" rx="3"/><rect class="a3" x="120" y="40" width="15" height="15" rx="3"/><rect class="a1" x="120" y="60" width="15" height="15" rx="3"/><rect class="a2" x="120" y="80" width="15" height="15" rx="3"/><rect class="a2" x="120" y="100" width="15" height="15" rx="3"/><rect class="a2" x="120" y="120" width="15" height="15" rx="3"/></g><g style="--c:7"><rect class="z" x="140" y="0" width="15" height="15" rx="3"/><rect class="z" x="140" y="20" width="15" height="15" rx="3"/><rect class="a2" x="140" y="40" width="15" height="15" rx="3"/><rect class="z" x="140" y="60" width="15" height="15" rx="3"/><rect class="a3" x="140" y="80" width="15" height="15" rx="3"/><rect class="a2" x="140" y="100" width="15" height="15" rx="3"/><rect class="z" x="140" y="120" width="15" height="15" rx="3"/></g><g style="--c:8"><rect class="a1" x="160" y="0" width="15" height="15" rx="3"/><rect class="a2" x="160" y="20" width="15" height="15" rx="3"/><rect class="z" x="160" y="40" width="15" height="15" rx="3"/><rect class="a1" x="160" y="60" width="15" height="15" rx="3"/><rect class="a2" x="160" y="80" width="15" height="15" rx="3"/><rect class="a1" x="160" y="100" width="15" height="15" rx="3"/><rect class="a2" x="160" y="120" width="15" height="15" rx="3"/></g><g style="--c:9"><rect class="z" x="180" y="0" width="15" height="15" rx="3"/><rect class="a1" x="180" y="20" width="15" height="15" rx="3"/><rect class="a3" x="180" y="40" width="15" height="15" rx="3"/><rect class="a2" x="180" y="60" width="15" height="15" rx="3"/><rect class="a3" x="180" y="80" width="15" height="15" rx="3"/><rect class="a2" x="180" y="100" width="15" height="15" rx="3"/><rect class="a1" x="180" y="120" width="15" height="15" rx="3"/></g><g style="--c:10"><rect class="a2" x="200" y="0" width="15" height="15" rx="3"/><rect class="a2" x="200" y="20" width="15" height="15" rx="3"/><rect class="z" x="200" y="40" width="15" height="15" rx="3"/><rect class="a2" x="200" y="60" width="15" height="15" rx="3"/><rect class="a3" x="200" y="80" width="15" height="15" rx="3"/><rect class="a3" x="200" y="100" width="15" height="15" rx="3"/><rect class="a1" x="200" y="120" width="15" height="15" rx="3"/></g><g style="--c:11"><rect class="a2" x="220" y="0" width="15" height="15" rx="3"/><rect class="a2" x="220" y="20" width="15" height="15" rx="3"/><rect class="z" x="220" y="40" width="15" height="15" rx="3"/><rect class="a3" x="220" y="60" width="15" height="15" rx="3"/><rect class="a2" x="220" y="80" width="15" height="15" rx="3"/><rect class="a2" x="220" y="100" width="15" height="15" rx="3"/><rect class="a2" x="220" y="120" width="15" height="15" rx="3"/></g><g style="--c:12"><rect class="a2" x="240" y="0" width="15" height="15" rx="3"/><rect class="a3" x="240" y="20" width="15" height="15" rx="3"/><rect class="z" x="240" y="40" width="15" height="15" rx="3"/><rect class="a3" x="240" y="60" width="15" height="15" rx="3"/><rect class="a2" x="240" y="80" width="15" height="15" rx="3"/><rect class="a2" x="240" y="100" width="15" height="15" rx="3"/><rect class="a1" x="240" y="120" width="15" height="15" rx="3"/></g><g style="--c:13"><rect class="a2" x="260" y="0" width="15" height="15" rx="3"/><rect class="a2" x="260" y="20" width="15" height="15" rx="3"/><rect class="a2" x="260" y="40" width="15" height="15" rx="3"/><rect class="a2" x="260" y="60" width="15" height="15" rx="3"/><rect class="z" x="260" y="80" width="15" height="15" rx="3"/><rect class="a2" x="260" y="100" width="15" height="15" rx="3"/><rect class="a1" x="260" y="120" width="15" height="15" rx="3"/></g><g style="--c:14"><rect class="a2" x="280" y="0" width="15" height="15" rx="3"/><rect class="a2" x="280" y="20" width="15" height="15" rx="3"/><rect class="a2" x="280" y="40" width="15" height="15" rx="3"/><rect class="a2" x="280" y="60" width="15" height="15" rx="3"/><rect class="a3" x="280" y="80" width="15" height="15" rx="3"/><rect class="a2" x="280" y="100" width="15" height="15" rx="3"/><rect class="z" x="280" y="120" width="15" height="15" rx="3"/></g><g style="--c:15"><rect class="a2" x="300" y="0" width="15" height="15" rx="3"/><rect class="z" x="300" y="20" width="15" height="15" rx="3"/><rect class="a2" x="300" y="40" width="15" height="15" rx="3"/><rect class="a2" x="300" y="60" width="15" height="15" rx="3"/><rect class="z" x="300" y="80" width="15" height="15" rx="3"/><rect class="a1" x="300" y="100" width="15" height="15" rx="3"/><rect class="a3" x="300" y="120" width="15" height="15" rx="3"/></g><g style="--c:16"><rect class="a3" x="320" y="0" width="15" height="15" rx="3"/><rect class="a2" x="320" y="20" width="15" height="15" rx="3"/><rect class="a1" x="320" y="40" width="15" height="15" rx="3"/><rect class="a3" x="320" y="60" width="15" height="15" rx="3"/><rect class="a2" x="320" y="80" width="15" height="15" rx="3"/><rect class="a2" x="320" y="100" width="15" height="15" rx="3"/><rect class="a1" x="320" y="120" width="15" height="15" rx="3"/></g><g style="--c:17"><rect class="z" x="340" y="0" width="15" height="15" rx="3"/><rect class="z" x="340" y="20" width="15" height="15" rx="3"/><rect class="a2" x="340" y="40" width="15" height="15" rx="3"/><rect class="a2" x="340" y="60" width="15" height="15" rx="3"/><rect class="a1" x="340" y="80" width="15" height="15" rx="3"/><rect class="a2" x="340" y="100" width="15" height="15" rx="3"/><rect class="a1" x="340" y="120" width="15" height="15" rx="3"/></g><g style="--c:18"><rect class="a2" x="360" y="0" width="15" height="15" rx="3"/><rect class="a2" x="360" y="20" width="15" height="15" rx="3"/><rect class="a3" x="360" y="40" width="15" height="15" rx="3"/><rect class="z" x="360" y="60" width="15" height="15" rx="3"/><rect class="z" x="360" y="80" width="15" height="15" rx="3"/><rect class="z" x="360" y="100" width="15" height="15" rx="3"/><rect class="a2" x="360" y="120" width="15" height="15" rx="3"/></g><g style="--c:19"><rect class="z" x="380" y="0" width="15" height="15" rx="3"/><rect class="a2" x="380" y="20" width="15" height="15" rx="3"/><rect class="a2" x="380" y="40" width="15" height="15" rx="3"/><rect class="z" x="380" y="60" width="15" height="15" rx="3"/><rect class="a2" x="380" y="80" width="15" height="15" rx="3"/><rect class="a3" x="380" y="100" width="15" height="15" rx="3"/><rect class="a2" x="380" y="120" width="15" height="15" rx="3"/></g><g style="--c:20"><rect class="a2" x="400" y="0" width="15" height="15" rx="3"/><rect class="a3" x="400" y="20" width="15" height="15" rx="3"/><rect class="z" x="400" y="40" width="15" height="15" rx="3"/><rect class="z" x="400" y="60" width="15" height="15" rx="3"/><rect class="a2" x="400" y="80" width="15" height="15" rx="3"/><rect class="a1" x="400" y="100" width="15" height="15" rx="3"/><rect class="a2" x="400" y="120" width="15" height="15" rx="3"/></g><g style="--c:21"><rect class="z" x="420" y="0" width="15" height="15" rx="3"/><rect class="z" x="420" y="20" width="15" height="15" rx="3"/><rect class="a3" x="420" y="40" width="15" height="15" rx="3"/><rect class="a2" x="420" y="60" width="15" height="15" rx="3"/><rect class="z" x="420" y="80" width="15" height="15" rx="3"/><rect class="z" x="420" y="100" width="15" height="15" rx="3"/><rect class="z" x="420" y="120" width="15" height="15" rx="3"/></g><g style="--c:22"><rect class="a2" x="440" y="0" width="15" height="15" rx="3"/><rect class="z" x="440" y="20" width="15" height="15" rx="3"/><rect class="a2" x="440" y="40" width="15" height="15" rx="3"/><rect class="z" x="440" y="60" width="15" height="15" rx="3"/><rect class="z" x="440" y="80" width="15" height="15" rx="3"/><rect class="a2" x="440" y="100" width="15" height="15" rx="3"/><rect class="z" x="440" y="120" width="15" height="15" rx="3"/></g><g style="--c:23"><rect class="a3" x="460" y="0" width="15" height="15" rx="3"/><rect class="a3" x="460" y="20" width="15" height="15" rx="3"/><rect class="a1" x="460" y="40" width="15" height="15" rx="3"/><rect class="z" x="460" y="60" width="15" height="15" rx="3"/><rect class="z" x="460" y="80" width="15" height="15" rx="3"/><rect class="a2" x="460" y="100" width="15" height="15" rx="3"/><rect class="a3" x="460" y="120" width="15" height="15" rx="3"/></g><g style="--c:24"><rect class="z" x="480" y="0" width="15" height="15" rx="3"/><rect class="z" x="480" y="20" width="15" height="15" rx="3"/><rect class="z" x="480" y="40" width="15" height="15" rx="3"/><rect class="a2" x="480" y="60" width="15" height="15" rx="3"/><rect class="z" x="480" y="80" width="15" height="15" rx="3"/><rect class="z" x="480" y="100" width="15" height="15" rx="3"/><rect class="z" x="480" y="120" width="15" height="15" rx="3"/></g><g style="--c:25"><rect class="z" x="500" y="0" width="15" height="15" rx="3"/><rect class="z" x="500" y="20" width="15" height="15" rx="3"/><rect class="z" x="500" y="40" width="15" height="15" rx="3"/><rect class="a2" x="500" y="60" width="15" height="15" rx="3"/><rect class="z" x="500" y="80" width="15" height="15" rx="3"/><rect class="z" x="500" y="100" width="15" height="15" rx="3"/><rect class="z" x="500" y="120" width="15" height="15" rx="3"/></g><g style="--c:26"><rect class="z" x="520" y="0" width="15" height="15" rx="3"/><rect class="z" x="520" y="20" width="15" height="15" rx="3"/><rect class="z" x="520" y="40" width="15" height="15" rx="3"/><rect class="z" x="520" y="60" width="15" height="15" rx="3"/><rect class="z" x="520" y="80" width="15" height="15" rx="3"/><rect class="z" x="520" y="100" width="15" height="15" rx="3"/><rect class="a2" x="520" y="120" width="15" height="15" rx="3"/></g><g style="--c:27"><rect class="z" x="540" y="0" width="15" height="15" rx="3"/><rect class="z" x="540" y="20" width="15" height="15" rx="3"/><rect class="z" x="540" y="40" width="15" height="15" rx="3"/><rect class="z" x="540" y="60" width="15" height="15" rx="3"/><rect class="z" x="540" y="80" width="15" height="15" rx="3"/><rect class="z" x="540" y="100" width="15" height="15" rx="3"/><rect class="z" x="540" y="120" width="15" height="15" rx="3"/></g><g style="--c:28"><rect class="z" x="560" y="0" width="15" height="15" rx="3"/><rect class="z" x="560" y="20" width="15" height="15" rx="3"/><rect class="z" x="560" y="40" width="15" height="15" rx="3"/><rect class="z" x="560" y="60" width="15" height="15" rx="3"/><rect class="z" x="560" y="80" width="15" height="15" rx="3"/><rect class="z" x="560" y="100" width="15" height="15" rx="3"/><rect class="z" x="560" y="120" width="15" height="15" rx="3"/></g><g style="--c:29"><rect class="z" x="580" y="0" width="15" height="15" rx="3"/><rect class="z" x="580" y="20" width="15" height="15" rx="3"/><rect class="z" x="580" y="40" width="15" height="15" rx="3"/><rect class="z" x="580" y="60" width="15" height="15" rx="3"/><rect class="z" x="580" y="80" width="15" height="15" rx="3"/><rect class="z" x="580" y="100" width="15" height="15" rx="3"/><rect class="z" x="580" y="120" width="15" height="15" rx="3"/></g><g style="--c:30"><rect class="z" x="600" y="0" width="15" height="15" rx="3"/><rect class="z" x="600" y="20" width="15" height="15" rx="3"/><rect class="z" x="600" y="40" width="15" height="15" rx="3"/><rect class="z" x="600" y="60" width="15" height="15" rx="3"/><rect class="z" x="600" y="80" width="15" height="15" rx="3"/><rect class="z" x="600" y="100" width="15" height="15" rx="3"/><rect class="z" x="600" y="120" width="15" height="15" rx="3"/></g><g style="--c:31"><rect class="z" x="620" y="0" width="15" height="15" rx="3"/><rect class="z" x="620" y="20" width="15" height="15" rx="3"/><rect class="z" x="620" y="40" width="15" height="15" rx="3"/><rect class="b1" x="620" y="60" width="15" height="15" rx="3"/><rect class="b2" x="620" y="80" width="15" height="15" rx="3"/><rect class="b1" x="620" y="100" width="15" height="15" rx="3"/><rect class="z" x="620" y="120" width="15" height="15" rx="3"/></g><g style="--c:32"><rect class="z" x="640" y="0" width="15" height="15" rx="3"/><rect class="b3" x="640" y="20" width="15" height="15" rx="3"/><rect class="z" x="640" y="40" width="15" height="15" rx="3"/><rect class="z" x="640" y="60" width="15" height="15" rx="3"/><rect class="z" x="640" y="80" width="15" height="15" rx="3"/><rect class="b1" x="640" y="100" width="15" height="15" rx="3"/><rect class="b1" x="640" y="120" width="15" height="15" rx="3"/></g><g style="--c:33"><rect class="z" x="660" y="0" width="15" height="15" rx="3"/><rect class="b2" x="660" y="20" width="15" height="15" rx="3"/><rect class="z" x="660" y="40" width="15" height="15" rx="3"/><rect class="b2" x="660" y="60" width="15" height="15" rx="3"/><rect class="z" x="660" y="80" width="15" height="15" rx="3"/><rect class="b2" x="660" y="100" width="15" height="15" rx="3"/><rect class="b2" x="660" y="120" width="15" height="15" rx="3"/></g><g style="--c:34"><rect class="b1" x="680" y="0" width="15" height="15" rx="3"/><rect class="z" x="680" y="20" width="15" height="15" rx="3"/><rect class="z" x="680" y="40" width="15" height="15" rx="3"/><rect class="b1" x="680" y="60" width="15" height="15" rx="3"/><rect class="z" x="680" y="80" width="15" height="15" rx="3"/><rect class="z" x="680" y="100" width="15" height="15" rx="3"/><rect class="b3" x="680" y="120" width="15" height="15" rx="3"/></g><g style="--c:35"><rect class="b3" x="700" y="0" width="15" height="15" rx="3"/><rect class="b2" x="700" y="20" width="15" height="15" rx="3"/><rect class="z" x="700" y="40" width="15" height="15" rx="3"/><rect class="b2" x="700" y="60" width="15" height="15" rx="3"/><rect class="b2" x="700" y="80" width="15" height="15" rx="3"/><rect class="z" x="700" y="100" width="15" height="15" rx="3"/><rect class="b2" x="700" y="120" width="15" height="15" rx="3"/></g><g style="--c:36"><rect class="b2" x="720" y="0" width="15" height="15" rx="3"/><rect class="b2" x="720" y="20" width="15" height="15" rx="3"/><rect class="b2" x="720" y="40" width="15" height="15" rx="3"/><rect class="z" x="720" y="60" width="15" height="15" rx="3"/><rect class="z" x="720" y="80" width="15" height="15" rx="3"/><rect class="b3" x="720" y="100" width="15" height="15" rx="3"/><rect class="b1" x="720" y="120" width="15" height="15" rx="3"/></g><g style="--c:37"><rect class="b1" x="740" y="0" width="15" height="15" rx="3"/><rect class="b1" x="740" y="20" width="15" height="15" rx="3"/><rect class="b1" x="740" y="40" width="15" height="15" rx="3"/><rect class="b3" x="740" y="60" width="15" height="15" rx="3"/><rect class="b3" x="740" y="80" width="15" height="15" rx="3"/><rect class="b2" x="740" y="100" width="15" height="15" rx="3"/><rect class="b1" x="740" y="120" width="15" height="15" rx="3"/></g><g style="--c:38"><rect class="b3" x="760" y="0" width="15" height="15" rx="3"/><rect class="b2" x="760" y="20" width="15" height="15" rx="3"/><rect class="z" x="760" y="40" width="15" height="15" rx="3"/><rect class="b2" x="760" y="60" width="15" height="15" rx="3"/><rect class="b1" x="760" y="80" width="15" height="15" rx="3"/><rect class="z" x="760" y="100" width="15" height="15" rx="3"/><rect class="b2" x="760" y="120" width="15" height="15" rx="3"/></g><g style="--c:39"><rect class="b3" x="780" y="0" width="15" height="15" rx="3"/><rect class="b2" x="780" y="20" width="15" height="15" rx="3"/><rect class="b2" x="780" y="40" width="15" height="15" rx="3"/><rect class="b3" x="780" y="60" width="15" height="15" rx="3"/><rect class="b2" x="780" y="80" width="15" height="15" rx="3"/><rect class="b3" x="780" y="100" width="15" height="15" rx="3"/><rect class="z" x="780" y="120" width="15" height="15" rx="3"/></g><g style="--c:40"><rect class="b1" x="800" y="0" width="15" height="15" rx="3"/><rect class="b2" x="800" y="20" width="15" height="15" rx="3"/><rect class="b3" x="800" y="40" width="15" height="15" rx="3"/><rect class="b1" x="800" y="60" width="15" height="15" rx="3"/><rect class="b2" x="800" y="80" width="15" height="15" rx="3"/><rect class="b3" x="800" y="100" width="15" height="15" rx="3"/><rect class="z" x="800" y="120" width="15" height="15" rx="3"/></g><g style="--c:41"><rect class="b2" x="820" y="0" width="15" height="15" rx="3"/><rect class="b3" x="820" y="20" width="15" height="15" rx="3"/><rect class="b3" x="820" y="40" width="15" height="15" rx="3"/><rect class="b3" x="820" y="60" width="15" height="15" rx="3"/><rect class="b2" x="820" y="80" width="15" height="15" rx="3"/><rect class="b1" x="820" y="100" width="15" height="15" rx="3"/><rect class="b3" x="820" y="120" width="15" height="15" rx="3"/></g><g style="--c:42"><rect class="z" x="840" y="0" width="15" height="15" rx="3"/><rect class="b2" x="840" y="20" width="15" height="15" rx="3"/><rect class="b2" x="840" y="40" width="15" height="15" rx="3"/><rect class="b2" x="840" y="60" width="15" height="15" rx="3"/><rect class="b1" x="840" y="80" width="15" height="15" rx="3"/><rect class="b2" x="840" y="100" width="15" height="15" rx="3"/><rect class="b1" x="840" y="120" width="15" height="15" rx="3"/></g><g style="--c:43"><rect class="b3" x="860" y="0" width="15" height="15" rx="3"/><rect class="b2" x="860" y="20" width="15" height="15" rx="3"/><rect class="b2" x="860" y="40" width="15" height="15" rx="3"/><rect class="b2" x="860" y="60" width="15" height="15" rx="3"/><rect class="b2" x="860" y="80" width="15" height="15" rx="3"/><rect class="b1" x="860" y="100" width="15" height="15" rx="3"/><rect class="b1" x="860" y="120" width="15" height="15" rx="3"/></g><g style="--c:44"><rect class="b2" x="880" y="0" width="15" height="15" rx="3"/><rect class="b2" x="880" y="20" width="15" height="15" rx="3"/><rect class="b2" x="880" y="40" width="15" height="15" rx="3"/><rect class="b3" x="880" y="60" width="15" height="15" rx="3"/><rect class="b2" x="880" y="80" width="15" height="15" rx="3"/><rect class="b2" x="880" y="100" width="15" height="15" rx="3"/><rect class="z" x="880" y="120" width="15" height="15" rx="3"/></g><g style="--c:45"><rect class="b3" x="900" y="0" width="15" height="15" rx="3"/><rect class="b2" x="900" y="20" width="15" height="15" rx="3"/><rect class="b1" x="900" y="40" width="15" height="15" rx="3"/><rect class="b3" x="900" y="60" width="15" height="15" rx="3"/><rect class="b1" x="900" y="80" width="15" height="15" rx="3"/><rect class="b2" x="900" y="100" width="15" height="15" rx="3"/><rect class="z" x="900" y="120" width="15" height="15" rx="3"/></g><g style="--c:46"><rect class="b2" x="920" y="0" width="15" height="15" rx="3"/><rect class="z" x="920" y="20" width="15" height="15" rx="3"/><rect class="b3" x="920" y="40" width="15" height="15" rx="3"/><rect class="b2" x="920" y="60" width="15" height="15" rx="3"/><rect class="b3" x="920" y="80" width="15" height="15" rx="3"/><rect class="b1" x="920" y="100" width="15" height="15" rx="3"/><rect class="b3" x="920" y="120" width="15" height="15" rx="3"/></g><g style="--c:47"><rect class="b1" x="940" y="0" width="15" height="15" rx="3"/><rect class="z" x="940" y="20" width="15" height="15" rx="3"/><rect class="z" x="940" y="40" width="15" height="15" rx="3"/><rect class="b3" x="940" y="60" width="15" height="15" rx="3"/><rect class="b2" x="940" y="80" width="15" height="15" rx="3"/><rect class="b2" x="940" y="100" width="15" height="15" rx="3"/><rect class="b1" x="940" y="120" width="15" height="15" rx="3"/></g><g style="--c:48"><rect class="b2" x="960" y="0" width="15" height="15" rx="3"/><rect class="b2" x="960" y="20" width="15" height="15" rx="3"/><rect class="b3" x="960" y="40" width="15" height="15" rx="3"/><rect class="b3" x="960" y="60" width="15" height="15" rx="3"/><rect class="b3" x="960" y="80" width="15" height="15" rx="3"/><rect class="b2" x="960" y="100" width="15" height="15" rx="3"/><rect class="b2" x="960" y="120" width="15" height="15" rx="3"/></g><g style="--c:49"><rect class="b2" x="980" y="0" width="15" height="15" rx="3"/><rect class="b2" x="980" y="20" width="15" height="15" rx="3"/><rect class="b1" x="980" y="40" width="15" height="15" rx="3"/><rect class="b2" x="980" y="60" width="15" height="15" rx="3"/><rect class="b2" x="980" y="80" width="15" height="15" rx="3"/><rect class="b1" x="980" y="100" width="15" height="15" rx="3"/><rect class="b1" x="980" y="120" width="15" height="15" rx="3"/></g><g style="--c:50"><rect class="b2" x="1000" y="0" width="15" height="15" rx="3"/><rect class="b3" x="1000" y="20" width="15" height="15" rx="3"/><rect class="b1" x="1000" y="40" width="15" height="15" rx="3"/><rect class="b2" x="1000" y="60" width="15" height="15" rx="3"/><rect class="z" x="1000" y="80" width="15" height="15" rx="3"/><rect class="z" x="1000" y="100" width="15" height="15" rx="3"/><rect class="b2" x="1000" y="120" width="15" height="15" rx="3"/></g><g style="--c:51"><rect class="b1" x="1020" y="0" width="15" height="15" rx="3"/><rect class="z" x="1020" y="20" width="15" height="15" rx="3"/><rect class="b2" x="1020" y="40" width="15" height="15" rx="3"/><rect class="b3" x="1020" y="60" width="15" height="15" rx="3"/><rect class="b1" x="1020" y="80" width="15" height="15" rx="3"/><rect class="b3" x="1020" y="100" width="15" height="15" rx="3"/><rect class="b3" x="1020" y="120" width="15" height="15" rx="3"/></g></svg>
+        <div class="os-weeks-key" aria-hidden="true">
+          <span class="k1">Funded by a grant</span>
+          <span class="k2">Grant ends</span>
+          <span class="k3">Funded by its users</span>
+        </div>
+        <figcaption>Illustration: work on a research tool, week by week. Each square is a day.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ Why open ============ -->
+  <section class="pt-sec" id="why-open">
+    <div class="container os-why">
+      <div class="os-why-head">
+        <h2>Why science needs open code</h2>
+        <p class="lead">In a UK survey, about seven in ten researchers said their work would not be practical without software.<sup class="os-cite"><a href="#ref-1" id="cite-1" aria-label="Reference 1">1</a></sup> If the software is part of the method, readers need to be able to look inside it.</p>
+      </div>
+      <dl class="os-args">
+        <div><dt>Results can be checked</dt><dd>Reproducing a computed result often depends on having the program that computed it. That is the case made in <em>Nature</em> for releasing source code.<sup class="os-cite"><a href="#ref-2" id="cite-2" aria-label="Reference 2">2</a></sup></dd></div>
+        <div><dt>It is part of open science</dt><dd>UNESCO’s Recommendation on Open Science covers open-source software and source code. Licences must allow modification, derivative works and sharing.<sup class="os-cite"><a href="#ref-3" id="cite-3" aria-label="Reference 3">3</a></sup></dd></div>
+        <div><dt>Others can build on it</dt><dd>The FAIR principles for research software ask for a clear and accessible licence, so that the next group knows what it may reuse.<sup class="os-cite"><a href="#ref-4" id="cite-4" aria-label="Reference 4">4</a></sup></dd></div>
+        <div><dt>No lock-in</dt><dd>A study for the European Commission found that buying open source can help the public sector avoid vendor lock-in and gain digital autonomy.<sup class="os-cite"><a href="#ref-5" id="cite-5" aria-label="Reference 5">5</a></sup></dd></div>
+        <div><dt>Shared effort is cheaper</dt><dd>Harvard researchers estimate that firms would have to spend 3.5 times as much on software if open source did not exist.<sup class="os-cite"><a href="#ref-6" id="cite-6" aria-label="Reference 6">6</a></sup></dd></div>
+        <div><dt>Steady work shows in the results</dt><dd>Across 498 bioinformatics tools, accuracy went along with more commits and more contributors. Citation counts and journal impact were unreliable guides.<sup class="os-cite"><a href="#ref-7" id="cite-7" aria-label="Reference 7">7</a></sup></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ============ Life of a tool ============ -->
+  <section class="pt-sec bg-soft" id="life">
+    <div class="container">
+      <div class="pt-head">
+        <h2>The life of a research tool</h2>
+        <p class="lead">Two tools start out the same way. One has only its grant. The other finds users who pay for service. Pick a stage to compare them.</p>
+      </div>
+      <div class="os-life" data-life>
+        <div class="os-life-tabs" role="group" aria-label="Stage in the life of the tool">
+          <button type="button" data-step="1" aria-pressed="false">Idea</button>
+          <button type="button" data-step="2" aria-pressed="false">Paper</button>
+          <button type="button" data-step="3" aria-pressed="true">Grant ends</button>
+          <button type="button" data-step="4" aria-pressed="false">People leave</button>
+          <button type="button" data-step="5" aria-pressed="false">Years later</button>
+        </div>
+        <div class="os-lanes">
+          <div class="os-lane grant"><span class="os-lane-name">Grant only</span><svg viewBox="0 0 600 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="s1" x="1.5" y="83.3" width="7" height="16.7"/><rect class="s1" x="11.5" y="85.0" width="7" height="15.0"/><rect class="s1" x="21.5" y="80.4" width="7" height="19.6"/><rect class="s1" x="31.5" y="80.2" width="7" height="19.8"/><rect class="s1" x="41.5" y="65.1" width="7" height="34.9"/><rect class="s1" x="51.5" y="65.0" width="7" height="35.0"/><rect class="s1" x="61.5" y="68.0" width="7" height="32.0"/><rect class="s1" x="71.5" y="48.8" width="7" height="51.2"/><rect class="s1" x="81.5" y="38.3" width="7" height="61.7"/><rect class="s1" x="91.5" y="53.2" width="7" height="46.8"/><rect class="s1" x="101.5" y="45.6" width="7" height="54.4"/><rect class="s1" x="111.5" y="16.9" width="7" height="83.1"/><rect class="s2" x="121.5" y="12.9" width="7" height="87.1"/><rect class="s2" x="131.5" y="23.8" width="7" height="76.2"/><rect class="s2" x="141.5" y="28.8" width="7" height="71.2"/><rect class="s2" x="151.5" y="9.4" width="7" height="90.6"/><rect class="s2" x="161.5" y="35.5" width="7" height="64.5"/><rect class="s2" x="171.5" y="21.2" width="7" height="78.8"/><rect class="s2" x="181.5" y="32.5" width="7" height="67.5"/><rect class="s2" x="191.5" y="30.4" width="7" height="69.6"/><rect class="s2" x="201.5" y="26.0" width="7" height="74.0"/><rect class="s2" x="211.5" y="31.4" width="7" height="68.6"/><rect class="s2" x="221.5" y="18.7" width="7" height="81.3"/><rect class="s2" x="231.5" y="31.4" width="7" height="68.6"/><rect class="s3" x="241.5" y="14.5" width="7" height="85.5"/><rect class="s3" x="251.5" y="40.0" width="7" height="60.0"/><rect class="s3" x="261.5" y="36.0" width="7" height="64.0"/><rect class="s3" x="271.5" y="40.8" width="7" height="59.2"/><rect class="s3" x="281.5" y="60.0" width="7" height="40.0"/><rect class="s3" x="291.5" y="48.1" width="7" height="51.9"/><rect class="s3" x="301.5" y="62.8" width="7" height="37.2"/><rect class="s3" x="311.5" y="68.5" width="7" height="31.5"/><rect class="s3" x="321.5" y="76.7" width="7" height="23.3"/><rect class="s3" x="331.5" y="79.0" width="7" height="21.0"/><rect class="s3" x="341.5" y="90.6" width="7" height="9.4"/><rect class="s3" x="351.5" y="85.8" width="7" height="14.2"/><rect class="s4" x="361.5" y="98.5" width="7" height="1.5"/><rect class="s4" x="371.5" y="98.5" width="7" height="1.5"/><rect class="s4" x="381.5" y="94.0" width="7" height="6.0"/><rect class="s4" x="391.5" y="98.5" width="7" height="1.5"/><rect class="s4" x="401.5" y="98.5" width="7" height="1.5"/><rect class="s4" x="411.5" y="98.5" width="7" height="1.5"/><rect class="s4" x="421.5" y="98.5" width="7" height="1.5"/><rect class="s4" x="431.5" y="94.0" width="7" height="6.0"/><rect class="s4" x="441.5" y="98.5" width="7" height="1.5"/><rect class="s4" x="451.5" y="98.5" width="7" height="1.5"/><rect class="s4" x="461.5" y="98.5" width="7" height="1.5"/><rect class="s4" x="471.5" y="98.5" width="7" height="1.5"/><rect class="s5" x="481.5" y="98.5" width="7" height="1.5"/><rect class="s5" x="491.5" y="98.5" width="7" height="1.5"/><rect class="s5" x="501.5" y="98.5" width="7" height="1.5"/><rect class="s5" x="511.5" y="98.5" width="7" height="1.5"/><rect class="s5" x="521.5" y="98.5" width="7" height="1.5"/><rect class="s5" x="531.5" y="98.5" width="7" height="1.5"/><rect class="s5" x="541.5" y="98.5" width="7" height="1.5"/><rect class="s5" x="551.5" y="98.5" width="7" height="1.5"/><rect class="s5" x="561.5" y="98.5" width="7" height="1.5"/><rect class="s5" x="571.5" y="98.5" width="7" height="1.5"/><rect class="s5" x="581.5" y="98.5" width="7" height="1.5"/><rect class="s5" x="591.5" y="98.5" width="7" height="1.5"/></svg></div>
+          <div class="os-lane service"><span class="os-lane-name">Grant, then paid service</span><svg viewBox="0 0 600 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="s1" x="1.5" y="94.0" width="7" height="6.0"/><rect class="s1" x="11.5" y="92.6" width="7" height="7.4"/><rect class="s1" x="21.5" y="70.3" width="7" height="29.7"/><rect class="s1" x="31.5" y="79.5" width="7" height="20.5"/><rect class="s1" x="41.5" y="65.7" width="7" height="34.3"/><rect class="s1" x="51.5" y="60.2" width="7" height="39.8"/><rect class="s1" x="61.5" y="69.0" width="7" height="31.0"/><rect class="s1" x="71.5" y="60.4" width="7" height="39.6"/><rect class="s1" x="81.5" y="35.2" width="7" height="64.8"/><rect class="s1" x="91.5" y="34.8" width="7" height="65.2"/><rect class="s1" x="101.5" y="43.2" width="7" height="56.8"/><rect class="s1" x="111.5" y="44.0" width="7" height="56.0"/><rect class="s2" x="121.5" y="10.5" width="7" height="89.5"/><rect class="s2" x="131.5" y="29.4" width="7" height="70.6"/><rect class="s2" x="141.5" y="16.3" width="7" height="83.7"/><rect class="s2" x="151.5" y="26.1" width="7" height="73.9"/><rect class="s2" x="161.5" y="23.0" width="7" height="77.0"/><rect class="s2" x="171.5" y="30.4" width="7" height="69.6"/><rect class="s2" x="181.5" y="13.0" width="7" height="87.0"/><rect class="s2" x="191.5" y="27.5" width="7" height="72.5"/><rect class="s2" x="201.5" y="21.6" width="7" height="78.4"/><rect class="s2" x="211.5" y="14.6" width="7" height="85.4"/><rect class="s2" x="221.5" y="14.0" width="7" height="86.0"/><rect class="s2" x="231.5" y="25.7" width="7" height="74.3"/><rect class="s3" x="241.5" y="31.4" width="7" height="68.6"/><rect class="s3" x="251.5" y="30.6" width="7" height="69.4"/><rect class="s3" x="261.5" y="34.3" width="7" height="65.7"/><rect class="s3" x="271.5" y="26.9" width="7" height="73.1"/><rect class="s3" x="281.5" y="50.0" width="7" height="50.0"/><rect class="s3" x="291.5" y="37.4" width="7" height="62.6"/><rect class="s3" x="301.5" y="40.9" width="7" height="59.1"/><rect class="s3" x="311.5" y="46.1" width="7" height="53.9"/><rect class="s3" x="321.5" y="42.9" width="7" height="57.1"/><rect class="s3" x="331.5" y="38.3" width="7" height="61.7"/><rect class="s3" x="341.5" y="45.8" width="7" height="54.2"/><rect class="s3" x="351.5" y="36.8" width="7" height="63.2"/><rect class="s4" x="361.5" y="26.2" width="7" height="73.8"/><rect class="s4" x="371.5" y="38.9" width="7" height="61.1"/><rect class="s4" x="381.5" y="20.4" width="7" height="79.6"/><rect class="s4" x="391.5" y="23.4" width="7" height="76.6"/><rect class="s4" x="401.5" y="24.0" width="7" height="76.0"/><rect class="s4" x="411.5" y="31.2" width="7" height="68.8"/><rect class="s4" x="421.5" y="30.8" width="7" height="69.2"/><rect class="s4" x="431.5" y="28.5" width="7" height="71.5"/><rect class="s4" x="441.5" y="40.3" width="7" height="59.7"/><rect class="s4" x="451.5" y="36.8" width="7" height="63.2"/><rect class="s4" x="461.5" y="22.5" width="7" height="77.5"/><rect class="s4" x="471.5" y="38.3" width="7" height="61.7"/><rect class="s5" x="481.5" y="23.7" width="7" height="76.3"/><rect class="s5" x="491.5" y="22.7" width="7" height="77.3"/><rect class="s5" x="501.5" y="16.8" width="7" height="83.2"/><rect class="s5" x="511.5" y="38.4" width="7" height="61.6"/><rect class="s5" x="521.5" y="19.5" width="7" height="80.5"/><rect class="s5" x="531.5" y="20.8" width="7" height="79.2"/><rect class="s5" x="541.5" y="23.0" width="7" height="77.0"/><rect class="s5" x="551.5" y="22.7" width="7" height="77.3"/><rect class="s5" x="561.5" y="20.9" width="7" height="79.1"/><rect class="s5" x="571.5" y="16.3" width="7" height="83.7"/><rect class="s5" x="581.5" y="22.5" width="7" height="77.5"/><rect class="s5" x="591.5" y="12.5" width="7" height="87.5"/></svg></div>
+          <span class="os-band" aria-hidden="true"></span>
+        </div>
+        <div class="os-steps" aria-live="polite">
+          <div class="os-step" data-panel="1">
+            <h3>Idea</h3>
+            <p class="g"><strong>Grant only</strong>A research question needs a tool that nobody offers. A doctoral student writes one.</p>
+            <p class="s"><strong>Grant, then paid service</strong>The same start. Good research software usually begins with a researcher who needs it.</p>
+          </div>
+          <div class="os-step" data-panel="2">
+            <h3>Paper</h3>
+            <p class="g"><strong>Grant only</strong>The tool is published and other groups adopt it. Their questions go to the first author’s inbox.</p>
+            <p class="s"><strong>Grant, then paid service</strong>The tool is published and adopted. Laboratories that rely on it start asking for someone to call.</p>
+          </div>
+          <div class="os-step is-current" data-panel="3">
+            <h3>Grant ends</h3>
+            <p class="g"><strong>Grant only</strong>The funded work is complete. A follow-up proposal for maintenance is hard to win, because reviewers look for novelty.<sup class="os-cite"><a href="#ref-8" id="cite-8" aria-label="Reference 8">8</a></sup></p>
+            <p class="s"><strong>Grant, then paid service</strong>Some laboratories pay for support, training and set-up. That income replaces the grant and covers maintenance.</p>
+          </div>
+          <div class="os-step" data-panel="4">
+            <h3>People leave</h3>
+            <p class="g"><strong>Grant only</strong>The student graduates or moves to industry. Support often ends when a key person changes jobs.<sup class="os-cite"><a href="#ref-8" aria-label="Reference 8">8</a></sup></p>
+            <p class="s"><strong>Grant, then paid service</strong>Maintenance is now a job. When someone leaves, the position can be filled again.</p>
+          </div>
+          <div class="os-step" data-panel="5">
+            <h3>Years later</h3>
+            <p class="g"><strong>Grant only</strong>The code is still open, but its dependencies have moved on. New users cannot install it, and another group starts from scratch.</p>
+            <p class="s"><strong>Grant, then paid service</strong>New versions keep coming out under the same open licence, including for everyone who never paid.</p>
+          </div>
+        </div>
+        <p class="os-life-note">A simplified illustration, not measured data. Real projects vary, and some thrive on volunteers or institutional funding.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Evidence ============ -->
+  <section class="pt-sec" id="evidence">
+    <div class="container">
+      <div class="pt-head">
+        <h2>How often it goes wrong</h2>
+        <p class="lead">The pattern is well documented. These studies looked at different kinds of software, so read each figure on its own.</p>
+      </div>
+      <ul class="os-ev">
+        <li><span class="num">28%</span><span class="bar" style="--v:28%" aria-hidden="true"></span><p>of 36,702 omics software resources published from 2005 to 2017 could no longer be reached at their published address.<sup class="os-cite"><a href="#ref-9" id="cite-9" aria-label="Reference 9">9</a></sup></p></li>
+        <li><span class="num">49%</span><span class="bar" style="--v:49%" aria-hidden="true"></span><p>of 98 omics tools tested could not be installed within 15 minutes. More than half of those could not be installed at all.<sup class="os-cite"><a href="#ref-9" aria-label="Reference 9">9</a></sup></p></li>
+        <li><span class="num">~50%</span><span class="bar" style="--v:50%" aria-hidden="true"></span><p>of bioinformatics web tools published in 2010 were unavailable in 2020. For tools from 2019 and 2020 it was about 10%.<sup class="os-cite"><a href="#ref-10" id="cite-10" aria-label="Reference 10">10</a></sup></p></li>
+        <li><span class="num">74%</span><span class="bar" style="--v:74%" aria-hidden="true"></span><p>of more than 9,000 R scripts shared alongside research data failed when they were first run again.<sup class="os-cite"><a href="#ref-11" id="cite-11" aria-label="Reference 11">11</a></sup></p></li>
+        <li><span class="num">60%</span><span class="bar" style="--v:60%" aria-hidden="true"></span><p>of open-source maintainers in a 2024 industry survey were not paid for the work. The same share had quit or considered quitting.<sup class="os-cite"><a href="#ref-12" id="cite-12" aria-label="Reference 12">12</a></sup></p></li>
+      </ul>
+      <p class="os-after">Academic careers explain much of this. They reward publishing new software more than maintaining existing tools,<sup class="os-cite"><a href="#ref-9" aria-label="Reference 9">9</a></sup> and the people who write it are often on temporary contracts.</p>
+    </div>
+  </section>
+
+  <!-- ============ Ledger ============ -->
+  <section class="pt-sec bg-soft" id="ledger">
+    <div class="container">
+      <div class="pt-head">
+        <h2>What paid service changes, and what it does not</h2>
+        <p class="lead">In a service and support model the software is free and customers pay for the work around it. That answers most of open source’s weak points, but not all of them.</p>
+      </div>
+      <table class="os-ledger">
+        <thead>
+          <tr><th scope="col">Weak point</th><th scope="col">What paid service adds</th><th scope="col">What stays true</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Maintenance stops with the project</th>
+            <td data-l="What paid service adds">Regular income for fixes, updated dependencies and new releases, independent of any single grant.</td>
+            <td data-l="What stays true">It only works if enough users subscribe.</td>
+          </tr>
+          <tr>
+            <th scope="row">Nobody has to answer</th>
+            <td data-l="What paid service adds">A contact who knows the code, with agreed response times.</td>
+            <td data-l="What stays true">Users who do not pay rely on public documentation and the community.</td>
+          </tr>
+          <tr>
+            <th scope="row">Getting started takes expertise</th>
+            <td data-l="What paid service adds">Installation, onboarding and training for teams without their own bioinformaticians.</td>
+            <td data-l="What stays true">Someone in the laboratory still has to own the tool and validate it.</td>
+          </tr>
+          <tr>
+            <th scope="row">There is no warranty</th>
+            <td data-l="What paid service adds">The GPL excludes warranty, but it expressly allows anyone to “offer support or warranty protection for a fee”.<sup class="os-cite"><a href="#ref-13" id="cite-13" aria-label="Reference 13">13</a></sup></td>
+            <td data-l="What stays true">You are covered for what your contract says, and no more.</td>
+          </tr>
+          <tr>
+            <th scope="row">Security rests on volunteers</th>
+            <td data-l="What paid service adds">Time to do it properly. OpenSSL received just $2,000 for upkeep in 2013, when two thirds of websites relied on it. The Heartbleed flaw became public the next year.<sup class="os-cite"><a href="#ref-14" id="cite-14" aria-label="Reference 14">14</a></sup></td>
+            <td data-l="What stays true">Money buys attention, not perfect code.</td>
+          </tr>
+          <tr>
+            <th scope="row">Many use it, few contribute</th>
+            <td data-l="What paid service adds">A practical reason to pay, because subscribers get a service in return.</td>
+            <td data-l="What stays true">Most users will still pay nothing. In open source that is intended.</td>
+          </tr>
+          <tr>
+            <th scope="row">The roadmap follows the next paper</th>
+            <td data-l="What paid service adds">Daily contact with laboratories shows which problems matter in routine use.</td>
+            <td data-l="What stays true">Paying customers have more influence. Public code lets everyone see where it leads.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ Companies ============ -->
+  <section class="pt-sec" id="companies">
+    <div class="container">
+      <div class="pt-head">
+        <h2>Companies that already work this way</h2>
+        <p class="lead">There are several ways to earn money with open source. They differ in what you pay for.</p>
+      </div>
+      <div class="os-models">
+        <section class="os-model is-ours">
+          <div class="os-model-head">
+            <h3>You pay for service</h3>
+            <p>The software is open. A subscription buys support, updates and expertise.</p>
+            <span class="os-tag">Liora’s model</span>
+          </div>
+          <ul>
+            <li><h4>Red Hat</h4><p>Sells subscriptions to open-source software, with support, security updates and fixes. Revenue in its last full year before the IBM takeover was $3.36 billion, about 88% of it from subscriptions.<sup class="os-cite"><a href="#ref-15" id="cite-15" aria-label="Reference 15">15</a></sup></p></li>
+            <li><h4>Nextcloud</h4><p>The Enterprise build comes from the same open code base and the same AGPLv3 licence. Customers pay for up to five years of security and stability fixes, and for security consulting.<sup class="os-cite"><a href="#ref-16" id="cite-16" aria-label="Reference 16">16</a></sup></p></li>
+          </ul>
+        </section>
+        <section class="os-model">
+          <div class="os-model-head">
+            <h3>You pay for a companion product</h3>
+            <p>The core is open. Separate commercial software helps teams run it at scale.</p>
+          </div>
+          <ul>
+            <li><h4>KNIME</h4><p>Came out of the University of Konstanz.<sup class="os-cite"><a href="#ref-17" id="cite-17" aria-label="Reference 17">17</a></sup> The analytics platform is open source, and a separate server product is sold to teams. Its CEO wrote in 2020 that the company had been profitable since day one.<sup class="os-cite"><a href="#ref-18" id="cite-18" aria-label="Reference 18">18</a></sup></p></li>
+            <li><h4>Posit</h4><p>The company behind RStudio is a public benefit corporation. Commercial products help sustain its open-source work, which took about 35% of engineering resources in 2024.<sup class="os-cite"><a href="#ref-19" id="cite-19" aria-label="Reference 19">19</a></sup></p></li>
+            <li><h4>Seqera</h4><p>Launched in 2018 as a spin-off from the Centre for Genomic Regulation in Barcelona.<sup class="os-cite"><a href="#ref-20" id="cite-20" aria-label="Reference 20">20</a></sup> It maintains the workflow system Nextflow under the Apache 2.0 licence<sup class="os-cite"><a href="#ref-21" id="cite-21" aria-label="Reference 21">21</a></sup> and sells a platform on top.</p></li>
+          </ul>
+        </section>
+        <section class="os-model">
+          <div class="os-model-head">
+            <h3>You pay for a different licence</h3>
+            <p>The same code is free under the GPL, or sold to those who cannot accept its terms.</p>
+          </div>
+          <ul>
+            <li><h4>Glencoe Software</h4><p>Commercial arm of the Open Microscopy Environment. It sells licensed, supported and customised versions of OMERO and Bio-Formats under exclusive commercial licences from the University of Dundee and, for Bio-Formats, the University of Wisconsin.<sup class="os-cite"><a href="#ref-22" id="cite-22" aria-label="Reference 22">22</a></sup></p></li>
+          </ul>
+        </section>
+      </div>
+      <div class="os-caution">
+        <h3>It can also go wrong</h3>
+        <div class="os-caution-cols">
+          <p><strong>Licences can change.</strong> In August 2023 HashiCorp moved future releases of Terraform and its other products from an open-source licence to one that restricts competitors.<sup class="os-cite"><a href="#ref-23" id="cite-23" aria-label="Reference 23">23</a></sup> Part of the community forked Terraform. The fork is now OpenTofu, hosted by the Linux Foundation.<sup class="os-cite"><a href="#ref-24" id="cite-24" aria-label="Reference 24">24</a></sup></p>
+          <p><strong>Service is a modest business.</strong> The investor Peter Levine argued in 2014 that support alone earns a fraction of what other licensing models do, and too little to fund development.<sup class="os-cite"><a href="#ref-25" id="cite-25" aria-label="Reference 25">25</a></sup> We take that seriously. The model suits a small, specialised company better than one that has to grow at any cost.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Liora ============ -->
+  <section class="os-liora" id="liora">
+    <div class="container">
+      <div class="pt-head">
+        <h2>How we do it at Liora</h2>
+        <p class="lead">We are a for-profit company, and we grew out of a university research group. Our main product, PhyloTrace, is software for bacterial surveillance under the GPLv3 licence. We earn money from services, not from licences.</p>
+      </div>
+      <ol class="os-loop">
+        <li><h3>Laboratories use it free</h3><p>Anyone can run PhyloTrace, read the code and change it.<sup class="os-cite"><a href="#note-blat" aria-label="Note on BLAT">*</a></sup></p></li>
+        <li><h3>Some subscribe</h3><p>They want direct support, onboarding and professional documentation.</p></li>
+        <li><h3>That pays for the work</h3><p>Subscriptions fund maintenance and further development.</p></li>
+        <li><h3>Everyone gets the result</h3><p>Improvements go into public releases, whether you pay or not.</p></li>
+      </ol>
+      <div class="os-split">
+        <div>
+          <h3>Free for everyone</h3>
+          <ul>
+            <li>The PhyloTrace software<sup class="os-cite"><a href="#note-blat" aria-label="Note on BLAT">*</a></sup></li>
+            <li>Source code under GPLv3</li>
+            <li>Public releases</li>
+            <li>Public documentation</li>
+            <li>Community support on GitHub</li>
+          </ul>
+        </div>
+        <div class="paid">
+          <h3>With a subscription</h3>
+          <ul>
+            <li>Guaranteed maintenance while your subscription is active</li>
+            <li>Direct support from the developers, with response times</li>
+            <li>Installation and onboarding</li>
+            <li>A remote training session</li>
+            <li>Professional documentation</li>
+            <li>Priority and earlier access to updates</li>
+          </ul>
+          <p class="os-price"><strong>€149 per month</strong> or €1,499 per year, plus VAT. Minimum term 12 months.</p>
+        </div>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-light" href="/phylotrace#plans">Compare the plans</a>
+        <a class="btn btn-outline-light" href="https://github.com/liora-bioinformatics/PhyloTrace" target="_blank" rel="noopener">Read the code on GitHub</a>
+      </div>
+      <p class="os-blat" id="note-blat">* Genome typing in PhyloTrace uses BLAT, which is free for personal, academic and non-profit use. Commercial users need a licence from Kent Informatics. PhyloTrace is for research use only and is not a medical device.</p>
+    </div>
+  </section>
+
+  <!-- ============ Six questions ============ -->
+  <section class="pt-sec" id="questions">
+    <div class="container os-q">
+      <div class="os-q-head">
+        <h2>Six questions to ask before you rely on an open-source tool</h2>
+        <p class="lead">They work for any project. Here are our answers for PhyloTrace.</p>
+      </div>
+      <div class="faq">
+        <details open><summary>Which licence is it under, and can that change?</summary><p>GPLv3. A version released under the GPL stays available under it, and we have committed publicly that PhyloTrace is and will remain open source.</p></details>
+        <details><summary>Who pays for maintenance?</summary><p>Subscribers do, along with customers who commission custom development. We say so openly because it is the part most projects leave unclear.</p></details>
+        <details><summary>Is anything held back from the free version?</summary><p>The software is the same. Subscribers get updates earlier, plus professional documentation, onboarding and direct support. Public releases follow for everyone.</p></details>
+        <details><summary>What happens if the company disappears?</summary><p>The code stays on GitHub and is archived on <a href="https://doi.org/10.5281/zenodo.10996423" target="_blank" rel="noopener">Zenodo</a>. You could keep using it, change it yourself or hire someone else to. You would lose our support, but not the tool.</p></details>
+        <details><summary>Can you get your data out?</summary><p>Your data is stored on your own hardware in a single file, a standard SQL database that common tools can open.</p></details>
+        <details><summary>What exactly does a subscription promise?</summary><p>We guarantee maintenance of PhyloTrace for as long as your subscription is active. You also get support for the current and the previous public version. The first response comes within one business day for critical and high-priority issues, and within two to five business days otherwise.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-sm bg-soft">
+    <div class="container">
+      <div class="cta-band">
+        <h2>Do you maintain a research tool, or depend on one?</h2>
+        <p>Tell us about it. We are happy to talk about support for PhyloTrace, or about how your own software could outlive its grant.</p>
+        <div class="btn-row os-cta-row">
+          <a class="btn btn-primary btn-lg" href="/contact">Contact us</a>
+          <a class="btn btn-ghost btn-lg" href="/phylotrace">See PhyloTrace</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ References ============ -->
+  <section class="pt-sec tight" id="references">
+    <div class="container">
+      <h2>References</h2>
+      <ol class="os-refs">
+        <li id="ref-1">Hettrick et al., “UK Research Software Survey 2014”, <em>Zenodo</em>, 2014, <a href="https://doi.org/10.5281/zenodo.14809" target="_blank" rel="noopener">doi:10.5281/zenodo.14809</a>. 417 responses from 15 universities, about 3% of those invited; summary by the <a href="https://www.software.ac.uk/blog/its-impossible-conduct-research-without-software-say-7-out-10-uk-researchers" target="_blank" rel="noopener">Software Sustainability Institute</a>.&nbsp;<a class="os-back" href="#cite-1" aria-label="Back to text, reference 1">↩</a></li>
+        <li id="ref-2">Ince, Hatton &amp; Graham-Cumming, “The case for open computer programs”, <em>Nature</em> 482:485–488, 2012, <a href="https://doi.org/10.1038/nature10836" target="_blank" rel="noopener">doi:10.1038/nature10836</a>.&nbsp;<a class="os-back" href="#cite-2" aria-label="Back to text, reference 2">↩</a></li>
+        <li id="ref-3">UNESCO, <em>Recommendation on Open Science</em>, adopted 23 November 2021, paragraph 7(d), <a href="https://unesdoc.unesco.org/ark:/48223/pf0000379949" target="_blank" rel="noopener">unesdoc.unesco.org</a>.&nbsp;<a class="os-back" href="#cite-3" aria-label="Back to text, reference 3">↩</a></li>
+        <li id="ref-4">Barker et al., “Introducing the FAIR Principles for research software”, <em>Scientific Data</em> 9:622, 2022, <a href="https://doi.org/10.1038/s41597-022-01710-x" target="_blank" rel="noopener">doi:10.1038/s41597-022-01710-x</a>.&nbsp;<a class="os-back" href="#cite-4" aria-label="Back to text, reference 4">↩</a></li>
+        <li id="ref-5">European Commission, <a href="https://digital-strategy.ec.europa.eu/en/news/commission-publishes-study-impact-open-source-european-economy" target="_blank" rel="noopener">“Commission publishes study on the impact of Open Source on the European economy”</a>, 6 September 2021.&nbsp;<a class="os-back" href="#cite-5" aria-label="Back to text, reference 5">↩</a></li>
+        <li id="ref-6">Hoffmann, Nagle &amp; Zhou, “The Value of Open Source Software”, Harvard Business School working paper, 2024, <a href="https://papers.ssrn.com/abstract=4693148" target="_blank" rel="noopener">SSRN 4693148</a>.&nbsp;<a class="os-back" href="#cite-6" aria-label="Back to text, reference 6">↩</a></li>
+        <li id="ref-7">Gardner et al., “Sustained software development, not number of citations or journal choice, is indicative of accurate bioinformatic software”, <em>Genome Biology</em> 23:56, 2022, <a href="https://doi.org/10.1186/s13059-022-02625-x" target="_blank" rel="noopener">doi:10.1186/s13059-022-02625-x</a>.&nbsp;<a class="os-back" href="#cite-7" aria-label="Back to text, reference 7">↩</a></li>
+        <li id="ref-8">Siepel, “Challenges in funding and developing genomic software: roots and remedies”, <em>Genome Biology</em> 20:147, 2019, <a href="https://doi.org/10.1186/s13059-019-1763-7" target="_blank" rel="noopener">doi:10.1186/s13059-019-1763-7</a>.&nbsp;<a class="os-back" href="#cite-8" aria-label="Back to text, reference 8">↩</a></li>
+        <li id="ref-9">Mangul et al., “Challenges and recommendations to improve the installability and archival stability of omics computational tools”, <em>PLoS Biology</em> 17(6):e3000333, 2019, <a href="https://doi.org/10.1371/journal.pbio.3000333" target="_blank" rel="noopener">doi:10.1371/journal.pbio.3000333</a>.&nbsp;<a class="os-back" href="#cite-9" aria-label="Back to text, reference 9">↩</a></li>
+        <li id="ref-10">Kern, Fehlmann &amp; Keller, “On the lifetime of bioinformatics web services”, <em>Nucleic Acids Research</em> 48(22):12523–12533, 2020, <a href="https://doi.org/10.1093/nar/gkaa1125" target="_blank" rel="noopener">doi:10.1093/nar/gkaa1125</a>.&nbsp;<a class="os-back" href="#cite-10" aria-label="Back to text, reference 10">↩</a></li>
+        <li id="ref-11">Trisovic et al., “A large-scale study on research code quality and execution”, <em>Scientific Data</em> 9:60, 2022, <a href="https://doi.org/10.1038/s41597-022-01143-6" target="_blank" rel="noopener">doi:10.1038/s41597-022-01143-6</a>.&nbsp;<a class="os-back" href="#cite-11" aria-label="Back to text, reference 11">↩</a></li>
+        <li id="ref-12">Tidelift, <a href="https://www.businesswire.com/news/home/20240917030299/en/Tidelift-Study-Reveals-Paid-Open-Source-Maintainers-Do-Significantly-More-Critical-Security-and-Maintenance-Work-Than-Unpaid-Maintainers" target="_blank" rel="noopener">2024 survey of more than 400 open-source maintainers</a>, press release, 17 September 2024. Tidelift’s business is paying maintainers, so it has an interest in the result.&nbsp;<a class="os-back" href="#cite-12" aria-label="Back to text, reference 12">↩</a></li>
+        <li id="ref-13">Free Software Foundation, <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener">GNU General Public License, version 3</a>, 2007, sections 4 and 15.&nbsp;<a class="os-back" href="#cite-13" aria-label="Back to text, reference 13">↩</a></li>
+        <li id="ref-14">NPR, <a href="https://www.npr.org/sections/alltechconsidered/2014/04/21/304143259/who-should-pay-to-keep-the-internets-locks-secure" target="_blank" rel="noopener">“Who Should Pay To Keep The Internet’s Locks Secure?”</a>, 21 April 2014.&nbsp;<a class="os-back" href="#cite-14" aria-label="Back to text, reference 14">↩</a></li>
+        <li id="ref-15">Red Hat, Inc., <a href="https://www.sec.gov/Archives/edgar/data/1087423/000108742319000012/rht-10kq4fy19.htm" target="_blank" rel="noopener">Annual report (Form 10-K)</a> for the fiscal year ended 28 February 2019.&nbsp;<a class="os-back" href="#cite-15" aria-label="Back to text, reference 15">↩</a></li>
+        <li id="ref-16">Nextcloud, <a href="https://nextcloud.com/faq/" target="_blank" rel="noopener">Nextcloud Enterprise FAQ</a>, accessed December 2026.&nbsp;<a class="os-back" href="#cite-16" aria-label="Back to text, reference 16">↩</a></li>
+        <li id="ref-17">University of Konstanz, <a href="https://informatik.uni-konstanz.de/fr/department/news/news-detail/software-fuer-alle" target="_blank" rel="noopener">“Software for all”</a>, accessed December 2026.&nbsp;<a class="os-back" href="#cite-17" aria-label="Back to text, reference 17">↩</a></li>
+        <li id="ref-18">Berthold, <a href="https://thenextweb.com/news/how-to-build-a-successful-business-model-around-open-source-software" target="_blank" rel="noopener">“How to build a successful business model around open source software”</a>, <em>The Next Web</em>, 16 November 2020. The author is KNIME’s co-founder and CEO.&nbsp;<a class="os-back" href="#cite-18" aria-label="Back to text, reference 18">↩</a></li>
+        <li id="ref-19">Posit, <a href="https://posit.co/about/pbc-report" target="_blank" rel="noopener">Benefit Corporation Annual Report</a>, accessed December 2026.&nbsp;<a class="os-back" href="#cite-19" aria-label="Back to text, reference 19">↩</a></li>
+        <li id="ref-20"><a href="https://elifesciences.org/labs/d193babe/the-story-of-nextflow-building-a-modern-pipeline-orchestrator" target="_blank" rel="noopener">“The story of Nextflow: Building a modern pipeline orchestrator”</a>, <em>eLife Labs</em>.&nbsp;<a class="os-back" href="#cite-20" aria-label="Back to text, reference 20">↩</a></li>
+        <li id="ref-21">Nextflow, <a href="https://nextflow.io/about-us.html" target="_blank" rel="noopener">About Nextflow</a>, accessed December 2026.&nbsp;<a class="os-back" href="#cite-21" aria-label="Back to text, reference 21">↩</a></li>
+        <li id="ref-22">Open Microscopy Environment, <a href="https://www.openmicroscopy.org/commercial-partners/" target="_blank" rel="noopener">Our Commercial Partners</a> and <a href="https://openmicroscopy.org/licensing" target="_blank" rel="noopener">Licensing</a>, accessed December 2026.&nbsp;<a class="os-back" href="#cite-22" aria-label="Back to text, reference 22">↩</a></li>
+        <li id="ref-23">InfoQ, <a href="https://www.infoq.com/news/2023/08/hashicorp-adopts-bsl" target="_blank" rel="noopener">report on HashiCorp’s adoption of the Business Source License</a>, 15 August 2023.&nbsp;<a class="os-back" href="#cite-23" aria-label="Back to text, reference 23">↩</a></li>
+        <li id="ref-24">OpenTofu, <a href="https://opentofu.org/manifesto" target="_blank" rel="noopener">The OpenTofu Manifesto</a>, 2023.&nbsp;<a class="os-back" href="#cite-24" aria-label="Back to text, reference 24">↩</a></li>
+        <li id="ref-25">Levine, <a href="https://techcrunch.com/2014/02/13/please-dont-tell-me-you-want-to-be-the-next-red-hat/" target="_blank" rel="noopener">“Why There Will Never Be Another RedHat: The Economics Of Open Source”</a>, <em>TechCrunch</em>, 13 February 2014.&nbsp;<a class="os-back" href="#cite-25" aria-label="Back to text, reference 25">↩</a></li>
+      </ol>
+      <p class="os-marks">Company and product names belong to their owners. Naming them as examples does not imply a partnership or endorsement.</p>
+    </div>
+  </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="/" class="brand brand-img"><img src="assets/img/Liora_rect_white.png"
+              alt="Liora Bioinformatics" /></a>
+          <p style="margin-top:14px; text-align: justify;" data-i18n="footer.tagline">Next-gen bioinformatics solutions
+            for life-science
+            research. Made in Germany.</p>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.company">Company</h4>
+          <ul>
+            <li><a href="/#dna" data-i18n="footer.about">About</a></li>
+            <!-- <li><a href="/#team" data-i18n="footer.team">Team</a></li> -->
+            <li><a href="/contact" data-i18n="footer.contact">Contact</a></li>
+            <li><a href="https://www.linkedin.com/company/liorabioinformatics/" target="_blank" rel="noopener">LinkedIn</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.products">Software</h4>
+          <ul>
+            <li><a href="/phylotrace">PhyloTrace</a></li>
+            <li><a href="/#products" data-i18n="footer.allsoftware">All software</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.services">Services</h4>
+          <ul>
+            <li><a href="/#services" data-i18n="footer.svc1">Custom Pipelines</a></li>
+            <li><a href="/#services" data-i18n="footer.svc2">Consulting &amp; Research</a></li>
+            <li><a href="/#services" data-i18n="footer.svc3">Software &amp; Dashboards</a></li>
+            <li><a href="/#services" data-i18n="footer.svc4">Data Analysis</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span data-year>2026</span> <span data-i18n="footer.rights">Liora Bioinformatics. All rights
+            reserved.</span></span>
+        <span><a href="/privacy" data-i18n="footer.privacy">Privacy Policy</a> &nbsp;&middot;&nbsp; <a href="/impressum"
+            data-i18n="footer.imprint">Impressum</a> &nbsp;&middot;&nbsp; <a href="/contact"
+            data-i18n="footer.contact">Contact</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/pt-toc.js"></script>
+  <script src="assets/js/open-source.js"></script>
+</body>
+
+</html>

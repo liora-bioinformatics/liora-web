@@ -1,0 +1,898 @@
+/* =========================================================
+   Open source page (open-source.html). Loaded after styles.css.
+   Amber marks work that stops, green marks work that goes on.
+   ========================================================= */
+.os-page {
+  --stop: #d99a2b;
+  --stop-ink: #85560a;
+}
+
+/* styles.css adds a 40 px top margin to every .container below 941 px. */
+@media (max-width: 940px) {
+  .os-page main .container {
+    margin-top: 0;
+  }
+}
+
+.os-page [id] {
+  scroll-margin-top: 84px;
+}
+
+.os-page h2 {
+  text-wrap: balance;
+}
+
+/* styles.css allows hyphenation in .pt-head headings on phones. Firefox then splits
+   short English words ("al-ready"), which these headings do not need. */
+.os-page main :is(h2, h3) {
+  hyphens: manual;
+}
+
+.os-page main .lead,
+.os-page dd,
+.os-page li p {
+  text-wrap: pretty;
+}
+
+.os-page a:focus-visible,
+.os-page summary:focus-visible,
+.os-life-tabs button:focus-visible {
+  outline: 2px solid var(--blue-500);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.os-cite {
+  font-size: .7em;
+  line-height: 0;
+  white-space: nowrap;
+  margin-left: .1em;
+}
+
+.os-cite a {
+  padding: .3em .15em;
+  font-weight: 650;
+}
+
+/* Below 1200 px the contents rail would touch the right edge of the text column. */
+@media (max-width: 1199px) {
+  .os-page .pt-toc {
+    display: none;
+  }
+}
+
+/* ---- Hero ---- */
+.os-hero {
+  background: var(--blue-900);
+  padding: 76px 0 60px;
+}
+
+.os-hero h1 {
+  color: #fff;
+  font-size: clamp(2.1rem, 5vw, 3.6rem);
+  line-height: 1.08;
+  letter-spacing: -.02em;
+  max-width: 19ch;
+  margin-bottom: .45em;
+  text-wrap: balance;
+}
+
+.os-hero-lead {
+  color: #c8d8ee;
+  font-size: 1.15rem;
+  max-width: 60ch;
+  margin: 0;
+}
+
+.os-weeks-fig {
+  margin: 48px 0 0;
+}
+
+.os-weeks {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.os-weeks .z { fill: #16365f; }
+.os-weeks .a1 { fill: #2f6aa8; }
+.os-weeks .a2 { fill: #5a9ad8; }
+.os-weeks .a3 { fill: #9cc8f2; }
+.os-weeks .b1 { fill: #2a7d52; }
+.os-weeks .b2 { fill: #43b178; }
+.os-weeks .b3 { fill: #8fe0b2; }
+
+.os-weeks g {
+  animation: os-week .5s ease both;
+  animation-delay: calc(var(--c) * 38ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .os-weeks g {
+    animation: none;
+  }
+}
+
+@keyframes os-week {
+  from { opacity: 0; }
+}
+
+/* The labels sit under the matching weeks: 0–26, 27–30 and 31–51 of 52. */
+.os-weeks-key {
+  display: grid;
+  grid-template-columns: 42% 18% 40%;
+  margin-top: 12px;
+  font-size: .9rem;
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+.os-weeks-key .k1 { color: #9cc8f2; }
+.os-weeks-key .k2 { color: #f0c274; text-align: center; margin-left: 24%; margin-right: -4%; }
+.os-weeks-key .k3 { color: #8fe0b2; text-align: right; }
+
+.os-weeks-fig figcaption {
+  color: #a9bdd8;
+  font-size: .85rem;
+  margin-top: 14px;
+}
+
+/* ---- Why open ---- */
+.os-why {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 56px;
+}
+
+.os-args {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 30px 40px;
+  margin: 0;
+}
+
+.os-args dt {
+  font-weight: 700;
+  font-size: 1.08rem;
+  line-height: 1.3;
+  color: var(--blue-900);
+  margin-bottom: 6px;
+}
+
+.os-args dd {
+  margin: 0;
+  color: var(--slate);
+}
+
+/* ---- Life of a tool ---- */
+.os-life {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 28px;
+}
+
+.os-life-tabs {
+  display: none;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.is-ready .os-life-tabs {
+  display: grid;
+}
+
+.os-life-tabs button {
+  font: inherit;
+  font-size: .95rem;
+  font-weight: 650;
+  line-height: 1.2;
+  min-height: 48px;
+  padding: 8px 4px;
+  color: var(--slate);
+  background: none;
+  border: 0;
+  border-bottom: 3px solid var(--line);
+  cursor: pointer;
+}
+
+.os-life-tabs button:hover {
+  color: var(--blue-800);
+  border-bottom-color: #b9c9dd;
+}
+
+.os-life-tabs button[aria-pressed="true"] {
+  color: var(--blue-900);
+  border-bottom-color: var(--blue-600);
+  background: var(--blue-50);
+}
+
+.os-lanes {
+  position: relative;
+}
+
+.os-lane {
+  position: relative;
+  z-index: 1;
+  padding-top: 40px;
+}
+
+.os-lane-name {
+  position: absolute;
+  top: 12px;
+  left: 8px;
+  font-size: .85rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.os-lane.grant .os-lane-name { color: var(--stop-ink); }
+.os-lane.service .os-lane-name { color: var(--accent-dark); }
+
+.os-lane svg {
+  display: block;
+  width: 100%;
+  height: 92px;
+  border-bottom: 1px solid #c9d3e0;
+}
+
+.os-lane.grant rect { fill: var(--stop); }
+.os-lane.service rect { fill: var(--accent); }
+
+.os-lane rect {
+  transition: opacity .25s ease;
+}
+
+/* Stages after the chosen one are still to come, so they fade back. */
+[data-current="1"] rect:not(.s1),
+[data-current="2"] rect:not(.s1):not(.s2),
+[data-current="3"] :is(.s4, .s5),
+[data-current="4"] .s5 {
+  opacity: .28;
+}
+
+/* Placed by both edges. Moving a 20 % wide box with translateX lets WebKit's width
+   rounding add up, and the band drifts away from its button. */
+.os-band {
+  display: none;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--i, 2) * 20%);
+  right: calc((4 - var(--i, 2)) * 20%);
+  background: var(--blue-50);
+  transition: left .3s ease, right .3s ease;
+}
+
+.is-ready .os-band { display: block; }
+[data-current="1"] .os-band { --i: 0; }
+[data-current="2"] .os-band { --i: 1; }
+[data-current="3"] .os-band { --i: 2; }
+[data-current="4"] .os-band { --i: 3; }
+[data-current="5"] .os-band { --i: 4; }
+
+.os-steps {
+  margin-top: 24px;
+}
+
+.os-step {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 40px;
+  align-content: start;
+}
+
+.os-step + .os-step {
+  margin-top: 28px;
+}
+
+.os-step h3 {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+.os-step p {
+  margin: 0;
+}
+
+.os-step strong {
+  display: block;
+  font-size: .85rem;
+}
+
+.os-step .g strong { color: var(--stop-ink); }
+.os-step .s strong { color: var(--accent-dark); }
+
+/* All stages share one grid cell, so the height does not jump between them. */
+.is-ready .os-steps {
+  display: grid;
+}
+
+.is-ready .os-step {
+  grid-area: 1 / 1;
+  margin: 0;
+  visibility: hidden;
+}
+
+.is-ready .os-step.is-current {
+  visibility: visible;
+}
+
+/* styles.css shortens transitions instead of removing them. On inherited properties
+   such as visibility that still shows two stages at once for a few frames. */
+@media (prefers-reduced-motion: reduce) {
+  .os-life * {
+    transition: none !important;
+  }
+}
+
+.os-life-note {
+  font-size: .85rem;
+  margin: 22px 0 0;
+}
+
+/* ---- Evidence ---- */
+.os-ev {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.os-ev li {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 5fr) minmax(0, 7fr);
+  gap: 32px;
+  align-items: center;
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+}
+
+.os-ev .num {
+  font-size: 2.3rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -.02em;
+  color: var(--blue-900);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.os-ev .bar {
+  height: 14px;
+  border-radius: 4px;
+  background: linear-gradient(var(--stop), var(--stop)) 0 0 / var(--v) 100% no-repeat #eef2f7;
+}
+
+.os-ev p {
+  margin: 0;
+}
+
+.os-ev li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.os-after {
+  margin: 26px 0 0;
+  font-size: 1.08rem;
+  max-width: 68ch;
+}
+
+/* ---- Ledger ---- */
+.os-ledger {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.os-ledger th,
+.os-ledger td {
+  text-align: left;
+  vertical-align: top;
+  padding: 18px 28px 18px 0;
+  border-bottom: 1px solid #d9e1eb;
+  color: var(--slate);
+}
+
+.os-ledger :is(th, td):last-child {
+  padding-right: 0;
+}
+
+.os-ledger thead th {
+  font-size: .9rem;
+  font-weight: 700;
+  color: var(--blue-900);
+  padding-top: 0;
+  border-bottom: 2px solid var(--blue-900);
+}
+
+.os-ledger thead th:nth-child(1) { width: 27%; }
+.os-ledger thead th:nth-child(2) { width: 41%; color: var(--accent-dark); }
+
+.os-ledger tbody th {
+  font-weight: 700;
+  color: var(--blue-900);
+}
+
+/* ---- Companies ---- */
+.os-model {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 40px;
+  padding: 32px 0;
+  border-top: 1px solid var(--line);
+}
+
+.os-model-head h3 {
+  margin-bottom: .4em;
+}
+
+.os-model-head p {
+  margin: 0;
+}
+
+.os-tag {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: .85rem;
+  font-weight: 700;
+  color: var(--accent-dark);
+  background: var(--accent-soft);
+}
+
+.os-model ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 40px;
+}
+
+.os-model h4 {
+  font-size: 1.05rem;
+  margin: 0 0 6px;
+}
+
+.os-model li p {
+  margin: 0;
+  font-size: .97rem;
+}
+
+.os-caution {
+  background: #fdf6e9;
+  border-radius: var(--radius);
+  padding: 28px 32px;
+  margin-top: 12px;
+}
+
+.os-caution h3 {
+  color: var(--stop-ink);
+}
+
+.os-caution-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px;
+}
+
+.os-caution p {
+  margin: 0;
+}
+
+.os-caution strong {
+  color: var(--ink);
+}
+
+/* ---- Liora ---- */
+.os-liora {
+  background: var(--blue-900);
+  padding: 76px 0;
+}
+
+.os-liora :is(h2, h3) {
+  color: #fff;
+}
+
+.os-liora .pt-head .lead,
+.os-liora p,
+.os-liora li {
+  color: #c8d8ee;
+}
+
+.os-liora .os-cite a,
+.os-liora a:not(.btn) {
+  color: #9cc8f2;
+}
+
+.os-liora a:focus-visible {
+  outline-color: #fff;
+}
+
+/* Four stations on one line; the return path underneath closes the circle. */
+.os-loop {
+  --n: 36px;
+  position: relative;
+  list-style: none;
+  counter-reset: loop;
+  margin: 0 0 64px;
+  padding: 0 0 34px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px;
+}
+
+.os-loop li {
+  counter-increment: loop;
+  position: relative;
+}
+
+.os-loop li::before {
+  content: counter(loop);
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: var(--n);
+  height: var(--n);
+  margin-bottom: 14px;
+  border-radius: 50%;
+  background: #43b178;
+  color: #06203f;
+  font-weight: 800;
+}
+
+.os-loop li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: calc(var(--n) / 2 - 1px);
+  left: calc(var(--n) + 8px);
+  right: -24px;
+  height: 2px;
+  background: #43b178;
+}
+
+.os-loop h3 {
+  font-size: 1.08rem;
+  margin-bottom: 6px;
+}
+
+.os-loop p {
+  margin: 0;
+  font-size: .97rem;
+}
+
+.os-loop::before {
+  content: "";
+  position: absolute;
+  left: calc(var(--n) / 2 - 1px);
+  right: calc((100% - 96px) / 4 - var(--n) / 2 - 1px); /* centre of the last circle */
+  bottom: 0;
+  height: 18px;
+  border: 2px dashed #43b178;
+  border-top: 0;
+  border-radius: 0 0 14px 14px;
+}
+
+.os-loop::after {
+  content: "";
+  position: absolute;
+  left: calc(var(--n) / 2 - 6px);
+  bottom: 16px;
+  border: 6px solid transparent;
+  border-top: 0;
+  border-bottom: 9px solid #43b178;
+}
+
+.os-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.os-split > div {
+  background: #12305a;
+  border-radius: var(--radius);
+  padding: 26px 30px;
+}
+
+.os-split ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.os-split li {
+  position: relative;
+  padding: 5px 0 5px 28px;
+}
+
+.os-split li::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 12px;
+  width: 6px;
+  height: 11px;
+  border: solid #6fd19b;
+  border-width: 0 2.5px 2.5px 0;
+  transform: rotate(42deg);
+}
+
+.os-split .os-price {
+  margin: 18px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, .18);
+}
+
+.os-price strong {
+  color: #fff;
+}
+
+.os-liora .os-blat {
+  font-size: .85rem;
+  color: #a9bdd8;
+  max-width: 90ch;
+  margin: 28px 0 0;
+}
+
+/* ---- Six questions ---- */
+.os-q {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 56px;
+  align-items: start;
+}
+
+.os-cta-row {
+  justify-content: center;
+  margin-top: 24px;
+}
+
+/* ---- References ---- */
+.os-refs {
+  margin: 0;
+  padding-left: 2.2em;
+  font-size: .9rem;
+  color: var(--slate);
+}
+
+.os-refs li {
+  padding: 5px 0 5px 4px;
+  overflow-wrap: anywhere;
+}
+
+.os-refs li:target {
+  background: var(--blue-100);
+}
+
+.os-refs a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.os-refs .os-back {
+  text-decoration: none;
+  padding: 0 6px;
+}
+
+.os-marks {
+  font-size: .85rem;
+  margin: 24px 0 0;
+}
+
+/* ---- Smaller screens ---- */
+@media (max-width: 940px) {
+  .os-hero {
+    padding: 52px 0 44px;
+  }
+
+  .os-why,
+  .os-q,
+  .os-model {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .os-ev li {
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 10px 20px;
+  }
+
+  .os-ev .num {
+    min-width: 6.8rem;
+  }
+
+  .os-ev p {
+    grid-column: 1 / -1;
+  }
+
+  /* The loop turns into a vertical line, with the return path on its left. */
+  .os-loop {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding: 0 0 0 26px;
+    margin-bottom: 44px;
+  }
+
+  .os-loop li {
+    padding: 4px 0 28px 54px;
+  }
+
+  .os-loop li:last-child {
+    padding-bottom: 0;
+  }
+
+  .os-loop li::before {
+    position: absolute;
+    left: 0;
+    top: 0;
+    margin: 0;
+  }
+
+  .os-loop li:not(:last-child)::after {
+    top: calc(var(--n) + 5px);
+    bottom: 5px;
+    left: calc(var(--n) / 2 - 1px);
+    right: auto;
+    width: 2px;
+    height: auto;
+  }
+
+  /* Drawn in one piece per item, so both ends meet the first and the last circle. */
+  .os-loop::before {
+    content: none;
+  }
+
+  .os-loop h3::before {
+    content: "";
+    position: absolute;
+    left: -26px;
+    top: 0;
+    bottom: 0;
+    width: 18px;
+    border-left: 2px dashed #43b178;
+  }
+
+  .os-loop li:first-child h3::before {
+    top: calc(var(--n) / 2 - 1px);
+    border-top: 2px dashed #43b178;
+    border-top-left-radius: 14px;
+  }
+
+  .os-loop li:last-child h3::before {
+    bottom: auto;
+    height: calc(var(--n) / 2 + 1px);
+    border-bottom: 2px dashed #43b178;
+    border-bottom-left-radius: 14px;
+  }
+
+  .os-loop::after {
+    left: 13px;
+    top: calc(var(--n) / 2 - 6px);
+    bottom: auto;
+    border: 6px solid transparent;
+    border-right: 0;
+    border-left: 9px solid #43b178;
+  }
+}
+
+@media (max-width: 720px) {
+  .os-page .pt-sec,
+  .os-liora {
+    padding: 56px 0;
+  }
+
+  .os-weeks-fig {
+    margin-top: 36px;
+  }
+
+  .os-weeks-key {
+    font-size: .8rem;
+  }
+
+  .os-args,
+  .os-model ul,
+  .os-caution-cols,
+  .os-split,
+  .os-step {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .os-args,
+  .os-caution-cols {
+    gap: 24px;
+  }
+
+  .os-step {
+    gap: 12px;
+  }
+
+  .os-life {
+    padding: 16px;
+  }
+
+  .os-life-tabs button {
+    font-size: .8rem;
+    padding: 8px 2px;
+  }
+
+  .os-lane svg {
+    height: 72px;
+  }
+
+  .os-caution,
+  .os-split > div {
+    padding: 22px;
+  }
+
+  /* Each row of the table becomes a block; the column titles move into it. */
+  .os-ledger,
+  .os-ledger tbody,
+  .os-ledger tr,
+  .os-ledger tbody th,
+  .os-ledger td {
+    display: block;
+  }
+
+  .os-ledger thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .os-ledger tr {
+    padding: 20px 0;
+    border-bottom: 1px solid #d9e1eb;
+  }
+
+  .os-ledger tbody th,
+  .os-ledger td {
+    border: 0;
+    padding: 0;
+  }
+
+  .os-ledger tbody th {
+    font-size: 1.08rem;
+  }
+
+  .os-ledger td {
+    margin-top: 12px;
+  }
+
+  .os-ledger td::before {
+    content: attr(data-l);
+    display: block;
+    font-size: .85rem;
+    font-weight: 700;
+    color: var(--blue-900);
+  }
+
+  .os-ledger td:nth-child(2)::before {
+    color: var(--accent-dark);
+  }
+}
+
+/* Narrow phones: the five stage names need every pixel. */
+@media (max-width: 374px) {
+  .os-life {
+    padding: 14px 10px;
+  }
+
+  .os-life-tabs button {
+    font-size: .72rem;
+    padding: 8px 0;
+  }
+
+  .os-weeks-key {
+    font-size: .74rem;
+  }
+
+  .os-weeks-key .k2 {
+    margin-left: 0;
+    margin-right: 0;
+  }
+}
