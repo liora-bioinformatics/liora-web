@@ -1257,7 +1257,7 @@ main .pt-head .lead {
 
   .gs-hero-svg *,
   .gs-oh-svg.run .m circle {
-    animation: none;
+    animation: none !important;
   }
 
   #layers-svg *,
