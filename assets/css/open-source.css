@@ -637,7 +637,7 @@
   margin: 28px 0 0;
 }
 
-/* ---- Six questions ---- */
+/* ---- Five questions ---- */
 .os-q {
   display: grid;
   grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
