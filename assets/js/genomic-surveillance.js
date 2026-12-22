@@ -139,7 +139,9 @@
     var dots = nodes.map(function (n) { return el("circle", { cx: n[0], cy: n[1], r: 9 }, svg); });
     edges.forEach(function (e) {
       var a = nodes[e[0]], b = nodes[e[1]];
-      var at = el("g", { "class": "w", transform: "translate(" + (a[0] + b[0]) / 2 + "," + (a[1] + b[1]) / 2 + ")" }, svg);
+      // A little past the middle, so that labels of neighbouring branches keep apart.
+      var x = a[0] + (b[0] - a[0]) * .56, y = a[1] + (b[1] - a[1]) * .56;
+      var at = el("g", { "class": "w", transform: "translate(" + x + "," + y + ")" }, svg);
       var g = el("g", {}, at); // scaled by --ts in the stylesheet
       el("rect", { x: -10, y: -8, width: 20, height: 16, rx: 5 }, g);
       el("text", { y: 4.3, "text-anchor": "middle" }, g, e[2]);
@@ -167,6 +169,7 @@
       res.textContent = (clusters === 0 ? "No clusters" : clusters + (clusters === 1 ? " cluster" : " clusters")) + ", " +
         (single === 0 ? "no isolate" : single + (single === 1 ? " isolate" : " isolates")) + " on " + (single > 1 ? "their" : "its") + " own";
       input.setAttribute("aria-valuetext", out.textContent);
+      input.style.setProperty("--fill", t / input.max);
     }
     input.addEventListener("input", update);
     update();
