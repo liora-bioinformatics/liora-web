@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<!-- Written by tools/surveillance/build.py. Edit tools/surveillance/, not this file. -->
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self';" />
+  <title>Sequence | Bacterial Surveillance</title>
+  <meta name="description" content="Short reads or long reads, your own sequencer or a service, how much data an isolate needs and what it costs, with the published evidence on nanopore typing accuracy." />
+  <link rel="icon" href="/assets/img/surveillance-icon.svg" type="image/svg+xml" />
+  <link rel="canonical" href="https://liora-bioinformatics.com/surveillance/guide/sequencing" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Bacterial Surveillance" />
+  <meta property="og:url" content="https://liora-bioinformatics.com/surveillance/guide/sequencing" />
+  <meta property="og:title" content="Sequence" />
+  <meta property="og:description" content="Short reads or long reads, your own sequencer or a service, how much data an isolate needs and what it costs, with the published evidence on nanopore typing accuracy." />
+  <meta property="og:image" content="https://liora-bioinformatics.com/assets/img/home-share.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+  <link rel="stylesheet" href="/assets/css/surveillance.css" />
+</head>
+
+<body class="sv sv-nojs">
+  <a class="sv-skip" href="#main">Skip to content</a>
+  <header class="sv-header">
+    <div class="sv-bar">
+      <a class="sv-brand" href="/surveillance/"><svg class="mark" viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#0b2545"/><path d="M12 27L19 18L29 13M19 18L27 28" stroke="#7fd3a4" stroke-width="2" fill="none"/><circle cx="12" cy="27" r="3.6" fill="#7fb2e8"/><circle cx="19" cy="18" r="4.6" fill="#7fd3a4"/><circle cx="29" cy="13" r="3.2" fill="#fff"/><circle cx="27" cy="28" r="3.2" fill="#f0a06b"/></svg><span><b>Bacterial Surveillance</b><small>by Liora Bioinformatics</small></span></a>
+      <nav aria-label="Platform">
+        <ul class="sv-nav" id="sv-nav">
+          <li><a href="/surveillance/overview">Overview</a></li>
+          <li><a href="/surveillance/guide/" aria-current="true">Guide</a></li>
+          <li><a href="/surveillance/start">Set up</a></li>
+          <li><a href="/surveillance/species">Species</a></li>
+          <li><a href="/surveillance/tools">Tools</a></li>
+          <li><a href="/surveillance/contacts">Contacts</a></li>
+          <li><a href="/surveillance/learn">Learn</a></li>
+        </ul>
+      </nav>
+      <button type="button" class="sv-search-btn" data-search hidden><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Search</span></button>
+      <button type="button" class="sv-burger" aria-label="Menu" aria-expanded="false" aria-controls="sv-nav"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+<main id="main" tabindex="-1">
+  <div class="sv-top"><div class="sv-wrap"><nav class="sv-crumbs" aria-label="Breadcrumb"><ol><li><a href="/surveillance/">Home</a></li><li><a href="/surveillance/guide/">Guide</a></li><li aria-current="page">Sequence</li></ol></nav>
+    <p class="sv-stepno">Step 5 of 10</p>
+    <h1>Sequence</h1><p class="lead">The sequencing itself is the most standardised part of the chain. The decisions that matter are made around it: which technology, who runs it, how much data per isolate, and how fast you get the result back.</p>
+    <dl class="sv-who"><div><dt>Usually done by</dt><dd>The sequencing laboratory, whether that is your own or a service provider.</dd></div><div><dt>You end up with</dt><dd>Reads of the agreed depth and quality for every isolate, with their run information.</dd></div></dl></div></div>
+  <div class="sv-wrap sv-step">
+    <nav class="sv-side" aria-label="Steps"><ol><li><a href="/surveillance/guide/question"><i>1</i>Define the question</a></li><li><a href="/surveillance/guide/partners"><i>2</i>Find your partners</a></li><li><a href="/surveillance/guide/sampling"><i>3</i>Plan the sampling</a></li><li><a href="/surveillance/guide/isolate"><i>4</i>Isolate and prepare</a></li><li><a href="/surveillance/guide/sequencing" aria-current="page"><i>5</i>Sequence</a></li><li><a href="/surveillance/guide/quality"><i>6</i>Assemble and check</a></li><li><a href="/surveillance/guide/typing"><i>7</i>Type and screen</a></li><li><a href="/surveillance/guide/interpretation"><i>8</i>Interpret clusters</a></li><li><a href="/surveillance/guide/action"><i>9</i>Act and inform</a></li><li><a href="/surveillance/guide/sharing"><i>10</i>Share and learn</a></li></ol></nav>
+    <details class="sv-side-m"><summary>All ten steps</summary><ol><li><a href="/surveillance/guide/question"><i>1</i>Define the question</a></li><li><a href="/surveillance/guide/partners"><i>2</i>Find your partners</a></li><li><a href="/surveillance/guide/sampling"><i>3</i>Plan the sampling</a></li><li><a href="/surveillance/guide/isolate"><i>4</i>Isolate and prepare</a></li><li><a href="/surveillance/guide/sequencing" aria-current="page"><i>5</i>Sequence</a></li><li><a href="/surveillance/guide/quality"><i>6</i>Assemble and check</a></li><li><a href="/surveillance/guide/typing"><i>7</i>Type and screen</a></li><li><a href="/surveillance/guide/interpretation"><i>8</i>Interpret clusters</a></li><li><a href="/surveillance/guide/action"><i>9</i>Act and inform</a></li><li><a href="/surveillance/guide/sharing"><i>10</i>Share and learn</a></li></ol></details>
+    <article>
+<h2>Your own sequencer or a service</h2>
+    <p>A sequencer is the visible part of a programme and the smaller part of its cost. WHO advises that for many laboratories it may be preferable to send isolates to a central sequencing laboratory, and notes that having a sequencer is insufficient if the other elements, including trained personnel for sequencing and bioinformatics, are missing.<sup class="sv-c"><a href="#ref-1" aria-label="Reference 1">1</a></sup></p>
+    <p>Three honest questions decide this: how many isolates per week will you run, who will keep the instrument and the pipeline running when that person is on leave, and how quickly do you need results. Low volumes on your own instrument are expensive per isolate and slow, because runs wait to be filled.</p>
+
+    <h2>Short reads or long reads</h2>
+    <p>Short-read sequencing is still the reference for allele-based typing, and most published thresholds were derived from it. Long reads resolve repeats and plasmids and can be much cheaper per sample, but their typing accuracy depends on chemistry, basecalling model and species:</p>
+    <ul class="sv-list">
+      <li>A multicentre study found strain-specific errors in nanopore-based genotyping in all four species examined, linked to methylation, and concluded that the approach was not yet generally applicable at the time of writing; newer methods reduced the problem, with 4 of 77 isolates still showing three or more allele mismatches.<sup class="sv-c"><a href="#ref-2" aria-label="Reference 2">2</a></sup></li>
+      <li>A clinical evaluation found classical MLST concordant throughout, while cgMLST results for vancomycin-resistant enterococci depended on the extraction kit and the analysis settings. The newest basecalling models together with a PCR-based kit reproduced the Illumina results, at roughly 36 US dollars per sample against about 117 for short reads at twenty samples per run.<sup class="sv-c"><a href="#ref-3" aria-label="Reference 3">3</a></sup></li>
+      <li>A multi-country pilot with six laboratories in four countries and 25 isolates found cgMLST reproducible across different short-read workflows, with zero to two allele differences, while nanopore results were species-dependent in the data available to it.<sup class="sv-c"><a href="#ref-4" aria-label="Reference 4">4</a></sup></li>
+    </ul>
+    <p>A reasonable reading: long reads are usable for typing if you validate your own combination of kit, basecaller and scheme against short-read data for your species, and repeat that validation when the chemistry changes.</p>
+
+    <h2>How much data per isolate</h2>
+    <p>Depth is read data divided by genome size. Thirty times is the common minimum for variant calling, and higher depth is often recommended; the EFSA requirements for microorganisms intentionally used in the food chain ask for at least 30 times and recommend 100 times.<sup class="sv-c"><a href="#ref-5" aria-label="Reference 5">5</a></sup> Those requirements were written for a different purpose than outbreak typing, so treat them as a reference point rather than a rule for clinical isolates.</p>
+    <div class="sv-calc" id="coverage" hidden>
+      <h3>How many bases do you need?</h3>
+      <form>
+        <label><span>Species</span>
+          <select data-k="genome">
+            <option value="2.9">Listeria monocytogenes, about 2.9 Mb</option>
+            <option value="4.9" selected>Salmonella enterica, about 4.9 Mb</option>
+            <option value="4.6">Escherichia coli K-12, about 4.6 Mb</option>
+            <option value="5.5">Escherichia coli, pathogenic, about 5.5 Mb</option>
+            <option value="5.7">Klebsiella pneumoniae, about 5.7 Mb</option>
+            <option value="2.8">Staphylococcus aureus, about 2.8 Mb</option>
+            <option value="1.6">Campylobacter jejuni, about 1.6 Mb</option>
+            <option value="4.4">Mycobacterium tuberculosis, about 4.4 Mb</option>
+            <option value="6.3">Pseudomonas aeruginosa, about 6.3 Mb</option>
+          </select></label>
+        <label><span>Genome size in Mb</span><input type="number" data-k="size" value="4.9" min="0.5" max="15" step="0.1" /></label>
+        <label><span>Target depth</span><input type="number" data-k="depth" value="50" min="10" max="300" step="5" /></label>
+        <label><span>Isolates per run</span><input type="number" data-k="n" value="24" min="1" max="384" step="1" /></label>
+      </form>
+      <p class="out" role="status" aria-live="polite"></p>
+      <p class="sv-caveat">Genome sizes are rounded figures for common reference strains and vary between isolates. The calculation assumes that all data are usable, so plan a margin for reads that fail quality control.</p>
+    </div>
+    <noscript><p class="sv-note">Without JavaScript the calculator is not shown. The arithmetic is simple: genome size times target depth gives the bases per isolate, and that times the number of isolates gives the output a run has to deliver. A 5 Mb genome at 50 times needs about 250 million bases.</p></noscript>
+
+    <h2>What it costs</h2>
+    <p>Published figures differ by an order of magnitude and date quickly. WHO guidance in 2020 gave a range of 35 to 300 US dollars per isolate in high-income settings.<sup class="sv-c"><a href="#ref-1" aria-label="Reference 1">1</a></sup> A hospital programme reported under 100 US dollars per sample including staff time for 48 samples a week.<sup class="sv-c"><a href="#ref-6" aria-label="Reference 6">6</a></sup> A clinical evaluation of nanopore workflows gave about 36 US dollars per sample at twenty samples per run.<sup class="sv-c"><a href="#ref-3" aria-label="Reference 3">3</a></sup> For planning rather than comparison, WHO and partners publish a genomics costing tool, updated in May 2026.<sup class="sv-c"><a href="#ref-7" aria-label="Reference 7">7</a></sup> Reagents are the part everyone quotes; staff, maintenance, storage and quality assessment are the part that decides whether the programme survives.</p>
+
+    <section class="sv-check" id="c-sequencing"><div class="sv-check-head"><h3>Before the run</h3><button type="button" class="sv-print" data-print="c-sequencing" hidden>Print</button></div>
+<ul>
+<li><label><input type="checkbox" /><span>The technology is chosen for the question, not only for the price per base.</span></label></li>
+<li><label><input type="checkbox" /><span>Where long reads are used for typing, the kit, basecaller and scheme have been validated against short-read data for this species.</span></label></li>
+<li><label><input type="checkbox" /><span>The target depth per isolate is agreed, with a margin for failures.</span></label></li>
+<li><label><input type="checkbox" /><span>The run includes the controls the laboratory has defined.</span></label></li>
+<li><label><input type="checkbox" /><span>Sample sheet and identifiers match the metadata exactly.</span></label></li>
+<li><label><input type="checkbox" /><span>It is agreed what the provider delivers: reads, assembly, typing, and in which formats.</span></label></li>
+<li><label><input type="checkbox" /><span>Raw reads are kept, not only assemblies.</span></label></li>
+<li><label><input type="checkbox" /><span>Turnaround time and the contact for failed samples are in writing.</span></label></li>
+</ul></section>
+
+    <h2>Mistakes that cost the most</h2>
+    <ul class="sv-mistakes">
+<li><strong>Changing technology mid-study</strong><span>Comparing nanopore results with earlier Illumina results without a validation invites allele differences that are technical, not biological.<sup class="sv-c"><a href="#ref-2" aria-label="Reference 2">2</a></sup></span></li>
+<li><strong>Only assemblies delivered</strong><span>Without raw reads you cannot re-analyse later, cannot check contamination properly, and cannot submit to public archives. An inter-laboratory study recommends sharing raw reads for exactly this reason.<sup class="sv-c"><a href="#ref-8" aria-label="Reference 8">8</a></sup></span></li>
+<li><strong>Depth averaged over the run</strong><span>A run can average 80 times while three isolates sit at 12. Check per isolate.</span></li>
+<li><strong>Budgeting reagents only</strong><span>Staff, maintenance and quality assessment dominate the real cost of a small programme.</span></li>
+</ul>
+<nav class="sv-pager" aria-label="Previous and next step"><a class="p" href="/surveillance/guide/isolate"><small>Step 4</small>Isolate and prepare</a><a class="x" href="/surveillance/guide/quality"><small>Step 6</small>Assemble and check</a></nav>
+<section class="sv-related"><h2>Continue with</h2><ul><li><a href="/surveillance/guide/quality"><strong>Assemble and check</strong><span>From reads to a genome you can trust</span></a></li><li><a href="/surveillance/start"><strong>Set up a programme</strong><span>What it takes to build genomic surveillance where there is none yet</span></a></li><li><a href="/surveillance/guide/isolate"><strong>Isolate and prepare</strong><span>Pure culture, susceptibility test, DNA, safe shipping</span></a></li></ul></section><section class="sv-refs" id="references"><h2>Sources</h2>
+<ol>
+<li id="ref-1">World Health Organization. <em>GLASS whole-genome sequencing for surveillance of antimicrobial resistance</em>. 2020. <a href="https://www.who.int/publications-detail-redirect/9789240011007" target="_blank" rel="noopener">who.int</a>.</li>
+<li id="ref-2">Dabernig-Heinz J, Lohde M, Hölzer M, et al. A multicenter study on accuracy and reproducibility of nanopore sequencing-based genotyping of bacterial pathogens. <em>J Clin Microbiol</em> 2024. <a href="https://doi.org/10.1128/jcm.00628-24" target="_blank" rel="noopener">doi:10.1128/jcm.00628-24</a>.</li>
+<li id="ref-3">Neuenschwander S, Borcard L, Gempeler S, et al. Evaluation of Oxford Nanopore Technologies workflows for genomic epidemiology of outbreak-associated bacterial isolates in the clinical setting. <em>Microb Genom</em> 2026;12(2):001626. <a href="https://doi.org/10.1099/mgen.0.001626" target="_blank" rel="noopener">doi:10.1099/mgen.0.001626</a>.</li>
+<li id="ref-4">Cabal Rosel A, Galanopoulos AP, Polemis M, et al. cgMLST typing reproducibility is maintained across diverse whole-genome sequencing workflows in a multi-country HERA2 surveillance pilot. <em>Front Microbiol</em> 2026;17:1930807. <a href="https://doi.org/10.3389/fmicb.2026.1930807" target="_blank" rel="noopener">doi:10.3389/fmicb.2026.1930807</a>.</li>
+<li id="ref-5">European Food Safety Authority. EFSA statement on the requirements for whole genome sequence analysis of microorganisms intentionally used in the food chain. <em>EFSA J</em> 2021;19(7):e06506. <a href="https://doi.org/10.2903/j.efsa.2021.6506" target="_blank" rel="noopener">doi:10.2903/j.efsa.2021.6506</a>.</li>
+<li id="ref-6">Methods for cost-efficient, whole genome sequencing surveillance for enhanced detection of outbreaks in a hospital setting. <em>medRxiv</em> 2024, preprint. <a href="https://doi.org/10.1101/2024.02.16.24302955" target="_blank" rel="noopener">doi:10.1101/2024.02.16.24302955</a>.</li>
+<li id="ref-7">WHO Regional Office for Europe. WHO and partners launch updated genomics costing tool to help in planning sustainable genomic surveillance. 6 May 2026. <a href="https://www.who.int/europe/news/item/06-05-2026-who-and-partners-launch-updated-genomics-costing-tool-to-help-in-planning-sustainable-genomic-surveillance" target="_blank" rel="noopener">who.int</a>.</li>
+<li id="ref-8">Jamin C, De Koster S, van Koeveringe S, et al. Harmonization of whole-genome sequencing for outbreak surveillance of <em>Enterobacteriaceae</em> and <em>Enterococci</em>. <em>Microb Genom</em> 2021. <a href="https://doi.org/10.1099/mgen.0.000567" target="_blank" rel="noopener">doi:10.1099/mgen.0.000567</a>.</li>
+</ol>
+<p>Web pages read on 22 December 2026.</p></section><p class="sv-meta"><span>Sources checked: 22 December 2026</span><span>Expert review: pending</span><a href="/surveillance/about">How we work</a></p>
+    </article>
+  </div>
+</main>
+
+  <footer class="sv-footer">
+    <div class="sv-wrap">
+      <div class="sv-foot">
+        <div class="who">
+          <p class="nm">Bacterial Surveillance</p>
+          <p>A free reference for everyone who tracks bacterial infections. Operated by <a href="/">Liora Bioinformatics</a>, the maker of the analysis software <a href="/phylotrace">PhyloTrace</a>.</p>
+          <p><a href="/contact?src=surveillance">Report an error or suggest a source</a></p>
+        </div>
+        <div><h2>Guide</h2><ul class="two"><li><a href="/surveillance/guide/question">1. Define the question</a></li><li><a href="/surveillance/guide/partners">2. Find your partners</a></li><li><a href="/surveillance/guide/sampling">3. Plan the sampling</a></li><li><a href="/surveillance/guide/isolate">4. Isolate and prepare</a></li><li><a href="/surveillance/guide/sequencing">5. Sequence</a></li><li><a href="/surveillance/guide/quality">6. Assemble and check</a></li><li><a href="/surveillance/guide/typing">7. Type and screen</a></li><li><a href="/surveillance/guide/interpretation">8. Interpret clusters</a></li><li><a href="/surveillance/guide/action">9. Act and inform</a></li><li><a href="/surveillance/guide/sharing">10. Share and learn</a></li></ul></div>
+        <div><h2>Look up</h2><ul><li><a href="/surveillance/overview">Overview</a></li><li><a href="/surveillance/species">Species catalogue</a></li><li><a href="/surveillance/tools">Tools</a></li><li><a href="/surveillance/contacts">Contacts</a></li><li><a href="/surveillance/glossary">Glossary</a></li></ul></div>
+        <div><h2>Platform</h2><ul><li><a href="/surveillance/start">Set up a programme</a></li><li><a href="/surveillance/learn">Learn</a></li><li><a href="/surveillance/about">About and editorial policy</a></li><li><a href="/privacy">Privacy policy</a></li><li><a href="/impressum">Impressum</a></li></ul></div>
+      </div>
+      <p class="legal">General information, not medical or legal advice. National rules and your reference laboratory take precedence.</p>
+    </div>
+  </footer>
+  <dialog class="sv-dialog" id="sv-search" aria-label="Search the platform">
+    <form method="dialog" class="top"><label class="sv-sr" for="sv-q">Search the platform</label>
+      <input id="sv-q" type="search" autocomplete="off" spellcheck="false" placeholder="Species, step, tool or term" />
+      <button type="submit" aria-label="Close search">Close</button></form>
+    <p class="st" role="status" aria-live="polite"></p>
+    <ul></ul>
+  </dialog>
+
+  <script src="/assets/js/surveillance.js"></script>
+</body>
+
+</html>

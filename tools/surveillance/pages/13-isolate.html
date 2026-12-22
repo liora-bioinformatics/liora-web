@@ -1,0 +1,46 @@
+slug: guide/isolate
+title: Isolate and prepare
+teaser: Pure culture, susceptibility test, DNA, safe shipping
+description: From culture to DNA: purity, phenotypic susceptibility testing, extraction, and how infectious substances and genetic material are packed and shipped.
+lead: Most sequencing problems are laboratory problems that happened earlier. A mixed culture, degraded DNA or an isolate that arrives thawed cannot be rescued by any pipeline.
+who: The microbiology laboratory that holds the isolate, together with whoever will sequence it.
+result: A pure isolate or DNA of agreed quality, with its susceptibility result and its metadata, safely delivered.
+related: guide/sequencing, guide/quality, guide/sampling
+keywords: culture purity DNA extraction shipping transport biosafety susceptibility testing subculture
+===
+    <h2>What this step is about</h2>
+    <p>Bacterial typing starts from a pure culture. Everything that grows alongside your organism ends up in the reads, and contamination with a second strain of the same species is both common in public data and harder to detect than contamination with a different species: in one analysis it had the greater influence on clustering, and screening found it in 8.92 per cent of <i>Listeria</i>, 6.38 per cent of <i>Salmonella</i> and 5.47 per cent of <i>E. coli</i> public data sets.[@pightling]</p>
+    <p>Keep the phenotypic susceptibility test. Sequencing predicts resistance determinants; it does not measure whether the organism grows in the presence of a drug, and expert guidance treats genotype as an addition to, not a replacement for, susceptibility testing.[@eucast,glasswgs]</p>
+
+    <h2>What to do</h2>
+    <ol class="sv-steps">
+      <li><b>Subculture and check purity.</b> Single colonies, the usual identification, and a look at the plate. If in doubt, repeat rather than hope.</li>
+      <li><b>Run and record the susceptibility test.</b> It is the comparison for anything the genome predicts later, and for most pathogens it remains the basis for clinical reporting.[@eucast]</li>
+      <li><b>Extract DNA with a method that fits the organism.</b> Gram-positive cells need more aggressive lysis than Gram-negative ones; published sentinel-site protocols separate the two for that reason.[@seqafrica]</li>
+      <li><b>Measure the DNA, do not estimate it.</b> A fluorometric measurement, and where long reads are planned, a check of fragment length. Protocol packets for nanopore sequencing name concrete minima, for example at least 20 nanograms per microlitre for the finished library.[@seqafrica]</li>
+      <li><b>Store or ship without delay.</b> Freeze-thaw cycles shear DNA. Label with the identifier agreed in step 3.</li>
+    </ol>
+
+    <h2>Shipping and biosafety</h2>
+    <p>Cultures of pathogens and, in some cases, their genetic material fall under the transport rules for infectious substances: classification, triple packaging, labelling and trained staff. WHO publishes guidance on the regulations every two years, aligned with the United Nations model recommendations.[@whotransport] The work itself belongs in a laboratory with a risk assessment to match; the WHO laboratory biosafety manual sets out the approach.[@whobio]</p>
+    <p>Three practical points cause most of the trouble: the courier has to be told what is in the box, the receiving laboratory has to know it is coming, and a shipment that arrives on a Friday evening is a shipment nobody unpacks until Monday.</p>
+
+    [[check c-isolate | From plate to parcel]]
+    Single-colony subculture, identification confirmed, purity checked.
+    Susceptibility test performed and recorded with the method used.
+    Extraction method chosen for the organism, with a positive and a negative control.
+    DNA concentration measured, not estimated, and recorded.
+    Fragment length checked where long reads are planned.
+    Aliquots stored so that a repeat is possible without a new culture.
+    Packaging and labelling comply with the transport rules for infectious substances.
+    The receiving laboratory knows the shipment is coming, and someone is there to accept it.
+    Metadata and identifiers accompany the shipment, in a form the recipient can read.
+    [[/check]]
+
+    <h2>Mistakes that cost the most</h2>
+    [[mistakes]]
+    Sequencing a mixed culture | Within-species contamination is not visible on the plate and distorts allele calls and clustering more than foreign species do.[@pightling]
+    Dropping the susceptibility test | The genome tells you which genes are present, not how the organism behaves. Guidance treats sequencing as complementary to phenotypic testing.[@eucast]
+    No reserve material | When a library fails, a frozen aliquot saves a week. A fresh culture from the patient is usually impossible.
+    A parcel nobody expects | Shipments that sit in a post room over a weekend arrive warm. Agree the delivery day with a named recipient.
+    [[/mistakes]]

@@ -1,0 +1,46 @@
+slug: guide/sampling
+title: Plan the sampling
+teaser: Which isolates, how many, and which data travel with them
+description: How to choose which isolates to sequence, how representative and targeted sampling differ, and which metadata have to travel with every isolate.
+lead: Which isolates you sequence decides what you can find. No analysis later can repair a sample that was selected by convenience.
+who: The person who owns the question, together with the laboratories that hold the isolates.
+result: A written sampling rule, a list of isolates, and the metadata fields that travel with each one.
+related: guide/isolate, guide/interpretation, guide/question
+keywords: sampling strategy selection bias metadata representative targeted how many isolates
+===
+    <h2>What this step is about</h2>
+    <p>Two sampling strategies answer different questions. Representative sampling tries to reflect what is circulating, which is what you need for background rates and for judging whether a strain is unusual. Targeted sampling collects what is relevant to one hypothesis, which is what you need in an outbreak. Contextual samples, taken outside the suspected chain, act as the controls that keep you honest.[@black]</p>
+    <p>Whatever you choose, record it. Surveillance built on isolates that happen to reach a laboratory inherits the behaviour of whoever ordered the culture; consecutive routine samples are at risk of bias from clinical sampling behaviour.[@lim]</p>
+
+    <h2>Choosing the isolates</h2>
+    [[table Situation | A reasonable approach | The trap]]
+    Suspected outbreak, few cases | Sequence all available case isolates, plus comparison isolates of the same species from the same period and place. | Sequencing only the cases that fit the hypothesis.
+    Suspected outbreak, many cases | Sequence all of the recent ones and a defined sample of the older ones, with the rule written down. | Picking the interesting ones by hand.
+    Routine surveillance of a pathogen | A fixed rule, for example every invasive isolate, or one per serovar per month, consistently applied. | Changing the rule quietly as capacity changes, which makes trends uninterpretable.
+    Food, feed or animal source investigation | Isolates from the suspected product and from comparable products not under suspicion. | Only testing the suspected product, which cannot show that it is unusual.
+    Resistance surveillance | Phenotypic susceptibility testing of a defined population first, then sequencing of the isolates that the objectives call for. | Sequencing instead of susceptibility testing, which WHO advises against as a replacement for public health purposes.[@glasswgs]
+    [[/table]]
+    <p>In the European Union, the collection rules for food-borne outbreaks name a minimum: at least one isolate of each serovar, biotype or molecular type of the covered species, with the sampling date, the Member State and the national outbreak reference transmitted without undue delay.[@eu179]</p>
+
+    <h2>The metadata that have to travel</h2>
+    <p>A genome without context cannot be interpreted and often cannot be shared either. The clinical pathogen package used by public archives asks, among other fields, for who collected the isolate, the collection date, the geographic location, the host, the host disease, the isolation source, the coordinates, and a strain or isolate identifier.[@pathcl] Collect them at the start. Reconstructing them a year later is rarely possible.</p>
+    <p>One identifier must link the sequence back to the case, and only authorised people should be able to follow that link. Pseudonymised identifiers belong in the laboratory system, not in the file names you send around.</p>
+
+    [[check c-sampling | Sampling plan]]
+    The sampling rule is written down, with its date, and applies to isolates that have not been seen yet.
+    Representative or targeted is a conscious choice, and the page records which it is.
+    Comparison and contextual isolates are part of the plan.
+    The number of isolates fits the budget agreed in step 1.
+    The metadata fields are defined, and someone is responsible for filling them in.
+    Every isolate has one identifier that links it to the case, under access control.
+    Storage and retention of the isolates is agreed with the holding laboratories.
+    Exclusions and samples that could not be obtained are recorded, not silently dropped.
+    [[/check]]
+
+    <h2>Mistakes that cost the most</h2>
+    [[mistakes]]
+    Convenience sampling called surveillance | What reaches the laboratory depends on who ordered the test. Without a rule, a change in testing looks like a change in epidemiology.
+    No contextual isolates | Without isolates from outside the suspected chain you cannot say whether the cluster strain is rare or everywhere.
+    Metadata collected at the end | Dates and sources become guesses after a few weeks, and public archives will reject the submission.
+    Changing the rule mid-stream | Trends over time become uninterpretable. If the rule has to change, record when and why.
+    [[/mistakes]]

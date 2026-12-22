@@ -1,5 +1,5 @@
 /* Species catalogue: search, filters and the detail view. The species cards are static HTML, so the
-   list also works without this script. Details come from assets/data/species-catalogue.json. */
+   list also works without this script. Details come from /assets/data/species-catalogue.json. */
 (function () {
   "use strict";
 
@@ -179,7 +179,7 @@
   var data = null;
   function load() {
     if (!data) {
-      data = fetch("assets/data/species-catalogue.json").then(function (r) {
+      data = fetch("/assets/data/species-catalogue.json").then(function (r) {
         if (!r.ok) throw new Error(r.status);
         return r.json();
       });
@@ -239,7 +239,7 @@
     if (facts.length) detail.append(el("p", "sc-facts", facts));
     if (sp.img) {
       var img = el("img");
-      img.src = "assets/img/species/" + sp.img.file;
+      img.src = "/assets/img/species/" + sp.img.file;
       img.width = sp.img.w;
       img.height = sp.img.h;
       img.alt = sp.img.caption || "Picture of " + sp.name;

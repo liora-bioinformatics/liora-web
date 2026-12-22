@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Build the species catalogue (species-catalogue.html) from the PhyloTrace repository.
+Build the species catalogue (surveillance/species.html) from the PhyloTrace repository.
 
     python3 tools/build-species-catalogue.py ../PhyloTrace
 
@@ -10,7 +10,7 @@ Reads   app/logic/data/scheme_index.csv        published typing schemes
         app/static/species/*.png               pictures
 Writes  assets/data/species-catalogue.json     details shown when a species is opened
         assets/img/species/*.webp              pictures cleared for the website
-        species-catalogue.html                 the parts between the "build:" markers
+        surveillance/species.html              the parts between the "build:" markers
 
 What is published on purpose is less than what the app holds:
   * No locus counts, alleles, profiles or isolate data. The permissions PubMLST and
@@ -33,7 +33,7 @@ import sys
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PAGE = os.path.join(ROOT, "species-catalogue.html")
+PAGE = os.path.join(ROOT, "surveillance", "species.html")
 DATA = os.path.join(ROOT, "assets", "data", "species-catalogue.json")
 IMG_DIR = os.path.join(ROOT, "assets", "img", "species")
 CLEARED = os.path.join(ROOT, "tools", "species-images.json")
@@ -295,7 +295,7 @@ def card(item):
     point = bool(item.get("amr", {}).get("option"))
     img = item.get("img")
     if img:
-        thumb = ('<img src="assets/img/species/%s" width="%d" height="%d" loading="lazy" decoding="async" alt="" />'
+        thumb = ('<img src="/assets/img/species/%s" width="%d" height="%d" loading="lazy" decoding="async" alt="" />'
                  % (img["file"], img["w"], img["h"]))
     else:
         thumb = '<span class="sc-noimg" aria-hidden="true"></span>'
@@ -326,7 +326,7 @@ def fill(page, marker, content):
     pattern = r"(<!-- build:%s -->).*?(<!-- /build -->)" % re.escape(marker)
     page, n = re.subn(pattern, lambda m: m.group(1) + content + m.group(2), page, flags=re.S)
     if not n:
-        sys.exit("marker missing in species-catalogue.html: " + marker)
+        sys.exit("marker missing in surveillance/species.html: " + marker)
     return page
 
 

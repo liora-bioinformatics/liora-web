@@ -39,7 +39,7 @@ by their own licences, not by the terms above:
   Species pictures (assets/img/species/*.webp)
     Various authors; public domain, CC0 or Creative Commons licences.
     Author, licence and source of each picture: tools/species-images.json
-    and "Picture credits" on species-catalogue.html. Reduced in size.
+    and "Picture credits" on surveillance/species.html. Reduced in size.
 
 Liora's own open-source software is released separately, under its own licences,
 at https://github.com/liora-bioinformatics

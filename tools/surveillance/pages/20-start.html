@@ -1,0 +1,81 @@
+slug: start
+title: Set up a programme
+crumb: Set up
+teaser: What it takes to build genomic surveillance where there is none yet
+description: How to build bacterial genomic surveillance from scratch: phases, build or partner or buy, the roles you need, costs and a readiness self-check.
+lead: Someone has asked what it would take to start sequencing. This page is the honest answer: the order of the work, the three ways of getting the sequencing done, the people you need, and what usually goes wrong.
+related: guide, guide/sequencing, contacts
+keywords: implementation setup capacity building programme plan roles budget readiness make or buy
+===
+    <h2>Start with a use case, not with equipment</h2>
+    <p>WHO guidance on sequencing for resistance surveillance makes two points that shape everything else. The decision to use sequencing should follow clearly defined objectives, and a sequencer alone achieves nothing if trained staff, bioinformatics and the rest of the chain are missing. For many laboratories, sending isolates to a central sequencing laboratory may be preferable to running their own instrument.[@glasswgs]</p>
+    <p>So the first deliverable is not a quotation. It is one or two written scenarios: which pathogen, which trigger, who gets the answer, and how quickly. The German study of local public health authorities found exactly this missing: an unclear indication for sequencing was the most frequent obstacle, and defining scenarios and objectives was among the recommendations the authors derived.[@bludau]</p>
+
+    <h2>Four phases</h2>
+    [[table Phase | What you do | What you have at the end]]
+    1. Scope, four to eight weeks | Write two scenarios, name the recipients of the results, check the legal duties, talk to your reference laboratory. | A one-page scope and the agreement of the people who will use the results.
+    2. Pilot, three to six months | Run a small defined set of isolates end to end, through a service provider, including the report and the review. | A measured turnaround time, a real cost per isolate, and a list of what broke.
+    3. Routine, from six months | Fix the scheme and the thresholds, write the procedures, join an external quality assessment scheme, set the reporting rhythm. | Reproducible results and documentation that survives staff turnover.
+    4. Growth | More pathogens, more sites, own sequencing if the volume justifies it, links to national and international systems. | A programme rather than a project.
+    [[/table]]
+    <p>Do the pilot with someone else's sequencer. It costs less, it is faster, and it tells you what your real bottleneck is. In most programmes the bottleneck turns out to be interpretation and reporting, not sequencing.</p>
+
+    <h2>Build, partner or buy</h2>
+    [[table Model | Fits when | Watch out for]]
+    Send isolates to a service or a reference laboratory | Volumes are low or uncertain, and you need results this year. | Turnaround time, the formats you get back, and whether raw reads are included.
+    Share capacity in a network or a hub | Several institutions have the same question and none has the volume alone. | Who owns the data, how costs are split, and what happens in an outbreak when everyone needs capacity at once.
+    Run your own sequencing and analysis | High and steady volume, several trained people, and a budget for maintenance and quality assessment. | Staff turnover. One trained person is not a programme.
+    [[/table]]
+
+    <h2>The people, not the machine</h2>
+    <ul class="sv-list">
+      <li><b>Laboratory staff</b> for culture, extraction and library preparation, trained for the chemistry you use.</li>
+      <li><b>Bioinformatics</b> for the pipeline, the quality control and the updates. WHO names trained personnel for both sequencing and bioinformatics as part of the minimum.[@glasswgs]</li>
+      <li><b>Epidemiology</b> to turn distances into assessments, and to say when the data do not support a conclusion.</li>
+      <li><b>A named owner</b> who keeps the scheme, the thresholds and the procedures current, and who answers the telephone when a result is disputed.</li>
+      <li><b>Deputies for all of the above.</b> The commonest reason a small programme stops is that one person left.</li>
+    </ul>
+    <p>The <a href="{p:learn}">learning page</a> lists free courses for each of these roles.</p>
+
+    <h2>What it costs</h2>
+    <p>Published costs per isolate range widely and date quickly: 35 to 300 US dollars in high-income settings in 2020 guidance,[@glasswgs] under 100 US dollars per sample including staff in a hospital programme,[@edshat] about 36 US dollars per sample for a nanopore workflow at twenty samples per run.[@neuen] For planning, use the costing tool WHO and partners updated in May 2026 rather than any single published figure.[@gct] A systematic review of economic evaluations found all nine included studies supportive of sequencing-based surveillance, while noting that they were heterogeneous and hard to compare.[@price]</p>
+
+    <div class="sv-calc" id="readiness" hidden>
+      <h3>Readiness self-check</h3>
+      <p class="sv-sub">Nine questions. Nothing is stored or sent anywhere.</p>
+      <form>
+        <fieldset><legend>Tick what is already true</legend>
+          <label><input type="checkbox" /><span>At least one written scenario says which pathogen and which trigger leads to sequencing.</span></label>
+          <label><input type="checkbox" /><span>The people who will receive the results have agreed to the plan.</span></label>
+          <label><input type="checkbox" /><span>The reference laboratory for this pathogen is known and has been contacted.</span></label>
+          <label><input type="checkbox" /><span>Isolates are stored long enough to be sequenced later.</span></label>
+          <label><input type="checkbox" /><span>The metadata fields are defined and someone fills them in.</span></label>
+          <label><input type="checkbox" /><span>Sequencing capacity is available, in house or under contract.</span></label>
+          <label><input type="checkbox" /><span>Someone can run and maintain the bioinformatics, with a deputy.</span></label>
+          <label><input type="checkbox" /><span>Scheme, thresholds and reporting format are written down.</span></label>
+          <label><input type="checkbox" /><span>Funding is secured beyond the pilot.</span></label>
+        </fieldset>
+      </form>
+      <p class="out" role="status" aria-live="polite"></p>
+    </div>
+
+    [[check c-start | Setting up]]
+    Two written scenarios with pathogen, trigger, recipient and deadline.
+    Legal duties and data protection clarified for the intended use.
+    Reference laboratory and partners contacted, before the pilot.
+    A pilot planned with a defined set of isolates and an external provider.
+    Turnaround time and cost per isolate measured, not estimated.
+    Scheme, thresholds and reporting format fixed and documented.
+    Roles filled, each with a deputy.
+    Participation in an external quality assessment scheme planned.
+    Funding secured for the first two years, not only for the pilot.
+    A review date set to decide whether to grow, continue or stop.
+    [[/check]]
+
+    <h2>Mistakes that cost the most</h2>
+    [[mistakes]]
+    Buying the instrument first | Equipment is visible and easy to fund. Staff, maintenance and quality assessment are what keep it useful.[@glasswgs]
+    One trained person | A programme that depends on a single individual ends when they take a different job.
+    A pilot without a review | Without a measured turnaround time and a measured cost, the business case for the next phase is guesswork.
+    Funding only the pilot | Short funding produces programmes that collect data for a year and then stop, leaving an uninterpretable gap.[@bludau]
+    [[/mistakes]]

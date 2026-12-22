@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<!-- Written by tools/surveillance/build.py. Edit tools/surveillance/, not this file. -->
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self';" />
+  <title>Interpret clusters | Bacterial Surveillance</title>
+  <meta name="description" content="How to read allele and SNP distances, why thresholds are working rules rather than proof, and how to combine genomic and epidemiological evidence." />
+  <link rel="icon" href="/assets/img/surveillance-icon.svg" type="image/svg+xml" />
+  <link rel="canonical" href="https://liora-bioinformatics.com/surveillance/guide/interpretation" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Bacterial Surveillance" />
+  <meta property="og:url" content="https://liora-bioinformatics.com/surveillance/guide/interpretation" />
+  <meta property="og:title" content="Interpret clusters" />
+  <meta property="og:description" content="How to read allele and SNP distances, why thresholds are working rules rather than proof, and how to combine genomic and epidemiological evidence." />
+  <meta property="og:image" content="https://liora-bioinformatics.com/assets/img/home-share.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+  <link rel="stylesheet" href="/assets/css/surveillance.css" />
+</head>
+
+<body class="sv sv-nojs">
+  <a class="sv-skip" href="#main">Skip to content</a>
+  <header class="sv-header">
+    <div class="sv-bar">
+      <a class="sv-brand" href="/surveillance/"><svg class="mark" viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#0b2545"/><path d="M12 27L19 18L29 13M19 18L27 28" stroke="#7fd3a4" stroke-width="2" fill="none"/><circle cx="12" cy="27" r="3.6" fill="#7fb2e8"/><circle cx="19" cy="18" r="4.6" fill="#7fd3a4"/><circle cx="29" cy="13" r="3.2" fill="#fff"/><circle cx="27" cy="28" r="3.2" fill="#f0a06b"/></svg><span><b>Bacterial Surveillance</b><small>by Liora Bioinformatics</small></span></a>
+      <nav aria-label="Platform">
+        <ul class="sv-nav" id="sv-nav">
+          <li><a href="/surveillance/overview">Overview</a></li>
+          <li><a href="/surveillance/guide/" aria-current="true">Guide</a></li>
+          <li><a href="/surveillance/start">Set up</a></li>
+          <li><a href="/surveillance/species">Species</a></li>
+          <li><a href="/surveillance/tools">Tools</a></li>
+          <li><a href="/surveillance/contacts">Contacts</a></li>
+          <li><a href="/surveillance/learn">Learn</a></li>
+        </ul>
+      </nav>
+      <button type="button" class="sv-search-btn" data-search hidden><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Search</span></button>
+      <button type="button" class="sv-burger" aria-label="Menu" aria-expanded="false" aria-controls="sv-nav"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+<main id="main" tabindex="-1">
+  <div class="sv-top"><div class="sv-wrap"><nav class="sv-crumbs" aria-label="Breadcrumb"><ol><li><a href="/surveillance/">Home</a></li><li><a href="/surveillance/guide/">Guide</a></li><li aria-current="page">Interpret clusters</li></ol></nav>
+    <p class="sv-stepno">Step 8 of 10</p>
+    <h1>Interpret clusters</h1><p class="lead">A distance of four alleles means nothing on its own. It means something together with the dates, the places, the exposures and what the background population of the species looks like.</p>
+    <dl class="sv-who"><div><dt>Usually done by</dt><dd>The epidemiologist and the bioinformatician together. Neither can do this step alone.</dd></div><div><dt>You end up with</dt><dd>A written assessment that states what is supported, what is possible and what is ruled out, with the threshold used and its source.</dd></div></dl></div></div>
+  <div class="sv-wrap sv-step">
+    <nav class="sv-side" aria-label="Steps"><ol><li><a href="/surveillance/guide/question"><i>1</i>Define the question</a></li><li><a href="/surveillance/guide/partners"><i>2</i>Find your partners</a></li><li><a href="/surveillance/guide/sampling"><i>3</i>Plan the sampling</a></li><li><a href="/surveillance/guide/isolate"><i>4</i>Isolate and prepare</a></li><li><a href="/surveillance/guide/sequencing"><i>5</i>Sequence</a></li><li><a href="/surveillance/guide/quality"><i>6</i>Assemble and check</a></li><li><a href="/surveillance/guide/typing"><i>7</i>Type and screen</a></li><li><a href="/surveillance/guide/interpretation" aria-current="page"><i>8</i>Interpret clusters</a></li><li><a href="/surveillance/guide/action"><i>9</i>Act and inform</a></li><li><a href="/surveillance/guide/sharing"><i>10</i>Share and learn</a></li></ol></nav>
+    <details class="sv-side-m"><summary>All ten steps</summary><ol><li><a href="/surveillance/guide/question"><i>1</i>Define the question</a></li><li><a href="/surveillance/guide/partners"><i>2</i>Find your partners</a></li><li><a href="/surveillance/guide/sampling"><i>3</i>Plan the sampling</a></li><li><a href="/surveillance/guide/isolate"><i>4</i>Isolate and prepare</a></li><li><a href="/surveillance/guide/sequencing"><i>5</i>Sequence</a></li><li><a href="/surveillance/guide/quality"><i>6</i>Assemble and check</a></li><li><a href="/surveillance/guide/typing"><i>7</i>Type and screen</a></li><li><a href="/surveillance/guide/interpretation" aria-current="page"><i>8</i>Interpret clusters</a></li><li><a href="/surveillance/guide/action"><i>9</i>Act and inform</a></li><li><a href="/surveillance/guide/sharing"><i>10</i>Share and learn</a></li></ol></details>
+    <article>
+<h2>What a threshold is and is not</h2>
+    <p>Published thresholds are working rules, derived from outbreaks where the epidemiology was known. They differ by species, by scheme and by context. The authors of the standard guidance on interpreting sequencing for enteric disease put it plainly: genomic relationships are hypotheses rather than proof, a universal cut-off would be a biological impossibility, and cut-offs cannot be used by themselves to definitively exclude cases.<sup class="sv-c"><a href="#ref-1" aria-label="Reference 1">1</a></sup></p>
+    <div class="sv-scroll" tabindex="0" role="group" aria-label="Table, scrolls sideways if it does not fit"><table class="sv-table"><thead><tr><th scope="col">Context</th><th scope="col">Figures that have been used</th><th scope="col">Source</th></tr></thead><tbody>
+<tr><th scope="row">Salmonella, working definition for cluster detection</th><td data-l="Figures that have been used">At least three cases within 60 days, within 0 to 10 alleles, with at least two of them within five</td><td data-l="Source">United States enteric surveillance practice<sup class="sv-c"><a href="#ref-1" aria-label="Reference 1">1</a></sup></td></tr>
+<tr><th scope="row">Listeria monocytogenes, European surveillance</th><td data-l="Figures that have been used">Seven allele differences used as a cluster threshold in a retrospective validation</td><td data-l="Source">validation of listeriosis surveillance in Europe<sup class="sv-c"><a href="#ref-2" aria-label="Reference 2">2</a></sup></td></tr>
+<tr><th scope="row">Listeria monocytogenes, national outbreak</th><td data-l="Figures that have been used">Ten allele differences used in a large German outbreak investigation</td><td data-l="Source">blood sausage outbreak, Germany 2018 to 2019<sup class="sv-c"><a href="#ref-3" aria-label="Reference 3">3</a></sup></td></tr>
+<tr><th scope="row">Klebsiella pneumoniae, review of published studies</th><td data-l="Figures that have been used">SNP thresholds reported up to 151, depending on the study</td><td data-l="Source">systematic review of resistance surveillance integrating sequencing<sup class="sv-c"><a href="#ref-4" aria-label="Reference 4">4</a></sup></td></tr>
+</tbody></table></div>
+    <p>The spread in that last row is the point. A threshold is only interpretable together with the method that produced it.</p>
+
+    <h2>Read the two kinds of evidence together</h2>
+    <p>Write the genomic and the epidemiological evidence in two columns and look at the combinations:</p>
+    <div class="sv-scroll" tabindex="0" role="group" aria-label="Table, scrolls sideways if it does not fit"><table class="sv-table"><thead><tr><th scope="col">Genomically close?</th><th scope="col">Epidemiological link?</th><th scope="col">Reasonable reading</th></tr></thead><tbody>
+<tr><th scope="row">Yes</th><td data-l="Epidemiological link?">Yes</td><td data-l="Reasonable reading">A common source or transmission is well supported. Act.</td></tr>
+<tr><th scope="row">Yes</th><td data-l="Epidemiological link?">None found</td><td data-l="Reasonable reading">Possible unrecognised common source, for example a food product or a transfer between facilities. Look harder before concluding anything.</td></tr>
+<tr><th scope="row">No</th><td data-l="Epidemiological link?">Yes</td><td data-l="Reasonable reading">The link probably exists but is not this strain. Consider a second source, or a strain that diversified long ago.</td></tr>
+<tr><th scope="row">No</th><td data-l="Epidemiological link?">None found</td><td data-l="Reasonable reading">Nothing supports a connection. Record that too; excluding a cluster is a result.</td></tr>
+</tbody></table></div>
+    <p>Two further questions decide how much weight the genomic column can carry. How common is this strain in your region, and how diverse is the species? A strain that is everywhere will produce close matches by chance; a species with little diversity needs a finer method before any distance is meaningful.</p>
+
+    <h2>Before you call it a cluster</h2>
+    <ol class="sv-steps">
+      <li><b>Check the quality of every genome in the comparison.</b> A contaminated isolate pulls distances in both directions.<sup class="sv-c"><a href="#ref-5" aria-label="Reference 5">5</a></sup></li>
+      <li><b>Check that all isolates were typed with the same scheme, version and software.</b> If not, the distances are not comparable.<sup class="sv-c"><a href="#ref-6" aria-label="Reference 6">6</a></sup></li>
+      <li><b>Use the threshold you fixed in step 1,</b> and name it and its source in the report.</li>
+      <li><b>Look for the isolates that are just outside it.</b> They are the ones that most often turn out to belong.</li>
+      <li><b>Write down what would change your mind.</b> A sentence on what new evidence would overturn the assessment keeps the hypothesis honest.</li>
+    </ol>
+
+    <section class="sv-check" id="c-interpretation"><div class="sv-check-head"><h3>Interpreting a cluster</h3><button type="button" class="sv-print" data-print="c-interpretation" hidden>Print</button></div>
+<ul>
+<li><label><input type="checkbox" /><span>Every genome in the comparison passed quality control.</span></label></li>
+<li><label><input type="checkbox" /><span>Scheme, version and software identical across all isolates compared.</span></label></li>
+<li><label><input type="checkbox" /><span>The threshold was fixed in advance and its source is named.</span></label></li>
+<li><label><input type="checkbox" /><span>Isolates just outside the threshold were examined deliberately.</span></label></li>
+<li><label><input type="checkbox" /><span>Time, place and exposure data were brought in for every case.</span></label></li>
+<li><label><input type="checkbox" /><span>The background diversity of the species in your setting was considered.</span></label></li>
+<li><label><input type="checkbox" /><span>The assessment states what is supported, what is possible and what is excluded.</span></label></li>
+<li><label><input type="checkbox" /><span>The report says what would change the conclusion.</span></label></li>
+</ul></section>
+
+    <h2>Mistakes that cost the most</h2>
+    <ul class="sv-mistakes">
+<li><strong>The threshold as a verdict</strong><span>A number below the cut-off is not proof of transmission, and a number above it does not definitively exclude a case.<sup class="sv-c"><a href="#ref-1" aria-label="Reference 1">1</a></sup></span></li>
+<li><strong>No background</strong><span>Without isolates from outside the suspected chain, you cannot tell a cluster from a common strain.</span></li>
+<li><strong>Distances from mixed methods</strong><span>Combining results produced with different schemes or pipelines creates differences that are technical.<sup class="sv-c"><a href="#ref-7" aria-label="Reference 7">7</a>,<a href="#ref-6" aria-label="Reference 6">6</a></sup></span></li>
+<li><strong>Waiting for certainty</strong><span>Control measures may be needed at any point in an investigation, long before the genomic picture is complete.<sup class="sv-c"><a href="#ref-8" aria-label="Reference 8">8</a></sup></span></li>
+</ul>
+<nav class="sv-pager" aria-label="Previous and next step"><a class="p" href="/surveillance/guide/typing"><small>Step 7</small>Type and screen</a><a class="x" href="/surveillance/guide/action"><small>Step 9</small>Act and inform</a></nav>
+<section class="sv-related"><h2>Continue with</h2><ul><li><a href="/surveillance/guide/action"><strong>Act and inform</strong><span>Notify, stop the source, tell those who need to know</span></a></li><li><a href="/surveillance/overview#typing"><strong>Genomic surveillance: an overview</strong><span>Why it matters, what the evidence shows, One Health, networks, policy and the situation in Germany</span></a></li><li><a href="/surveillance/glossary"><strong>Glossary</strong><span>The terms of the field in plain language</span></a></li></ul></section><section class="sv-refs" id="references"><h2>Sources</h2>
+<ol>
+<li id="ref-1">Besser JM, Carleton HA, Trees E, et al. Interpretation of whole-genome sequencing for enteric disease surveillance and outbreak investigation. <em>Foodborne Pathog Dis</em> 2019;16(7):504–512. <a href="https://doi.org/10.1089/fpd.2019.2650" target="_blank" rel="noopener">doi:10.1089/fpd.2019.2650</a>.</li>
+<li id="ref-2">Van Walle I, Björkman JT, Cormican M, et al. Retrospective validation of whole genome sequencing-enhanced surveillance of listeriosis in Europe, 2010 to 2015. <em>Euro Surveill</em> 2018;23(33):1700798. <a href="https://doi.org/10.2807/1560-7917.ES.2018.23.33.1700798" target="_blank" rel="noopener">doi:10.2807/1560-7917.ES.2018.23.33.1700798</a>.</li>
+<li id="ref-3">Halbedel S, Wilking H, Holzer A, et al. Large nationwide outbreak of invasive listeriosis associated with blood sausage, Germany, 2018–2019. <em>Emerg Infect Dis</em> 2020;26(7). <a href="https://doi.org/10.3201/eid2607.200225" target="_blank" rel="noopener">doi:10.3201/eid2607.200225</a>.</li>
+<li id="ref-4">Reichert F, Perry M, Sandfort M, et al. Surveillance of antibiotic-resistant bacteria integrating whole genome sequencing and epidemiological information – a global, systematic review, 2012–2023. <em>Antimicrob Resist Infect Control</em> 2026;15. <a href="https://doi.org/10.1186/s13756-026-01821-9" target="_blank" rel="noopener">doi:10.1186/s13756-026-01821-9</a>.</li>
+<li id="ref-5">Pightling AW, Pettengill JB, Wang Y, Rand H, Strain E. Within-species contamination of bacterial whole-genome sequence data has a greater influence on clustering analyses than between-species contamination. <em>Genome Biol</em> 2019;20:286. <a href="https://doi.org/10.1186/s13059-019-1914-x" target="_blank" rel="noopener">doi:10.1186/s13059-019-1914-x</a>.</li>
+<li id="ref-6">Forth LF, Malorny B, Bönn M, et al. An inter-laboratory study characterizes the impact of bioinformatic approaches on genome-based cluster detection for foodborne bacterial pathogens. <em>Front Microbiol</em> 2025;16:1629731. <a href="https://doi.org/10.3389/fmicb.2025.1629731" target="_blank" rel="noopener">doi:10.3389/fmicb.2025.1629731</a>.</li>
+<li id="ref-7">Uelze L, Grützke J, Borowiak M, et al. Typing methods based on whole genome sequencing data. <em>One Health Outlook</em> 2020;2:3. <a href="https://doi.org/10.1186/s42522-020-0010-1" target="_blank" rel="noopener">doi:10.1186/s42522-020-0010-1</a>.</li>
+<li id="ref-8">Centers for Disease Control and Prevention. Conducting a field investigation. In: <em>The CDC Field Epidemiology Manual</em>. <a href="https://www.cdc.gov/field-epi-manual/php/chapters/field-investigation.html" target="_blank" rel="noopener">cdc.gov</a>.</li>
+</ol>
+<p>Web pages read on 22 December 2026.</p></section><p class="sv-meta"><span>Sources checked: 22 December 2026</span><span>Expert review: pending</span><a href="/surveillance/about">How we work</a></p>
+    </article>
+  </div>
+</main>
+
+  <footer class="sv-footer">
+    <div class="sv-wrap">
+      <div class="sv-foot">
+        <div class="who">
+          <p class="nm">Bacterial Surveillance</p>
+          <p>A free reference for everyone who tracks bacterial infections. Operated by <a href="/">Liora Bioinformatics</a>, the maker of the analysis software <a href="/phylotrace">PhyloTrace</a>.</p>
+          <p><a href="/contact?src=surveillance">Report an error or suggest a source</a></p>
+        </div>
+        <div><h2>Guide</h2><ul class="two"><li><a href="/surveillance/guide/question">1. Define the question</a></li><li><a href="/surveillance/guide/partners">2. Find your partners</a></li><li><a href="/surveillance/guide/sampling">3. Plan the sampling</a></li><li><a href="/surveillance/guide/isolate">4. Isolate and prepare</a></li><li><a href="/surveillance/guide/sequencing">5. Sequence</a></li><li><a href="/surveillance/guide/quality">6. Assemble and check</a></li><li><a href="/surveillance/guide/typing">7. Type and screen</a></li><li><a href="/surveillance/guide/interpretation">8. Interpret clusters</a></li><li><a href="/surveillance/guide/action">9. Act and inform</a></li><li><a href="/surveillance/guide/sharing">10. Share and learn</a></li></ul></div>
+        <div><h2>Look up</h2><ul><li><a href="/surveillance/overview">Overview</a></li><li><a href="/surveillance/species">Species catalogue</a></li><li><a href="/surveillance/tools">Tools</a></li><li><a href="/surveillance/contacts">Contacts</a></li><li><a href="/surveillance/glossary">Glossary</a></li></ul></div>
+        <div><h2>Platform</h2><ul><li><a href="/surveillance/start">Set up a programme</a></li><li><a href="/surveillance/learn">Learn</a></li><li><a href="/surveillance/about">About and editorial policy</a></li><li><a href="/privacy">Privacy policy</a></li><li><a href="/impressum">Impressum</a></li></ul></div>
+      </div>
+      <p class="legal">General information, not medical or legal advice. National rules and your reference laboratory take precedence.</p>
+    </div>
+  </footer>
+  <dialog class="sv-dialog" id="sv-search" aria-label="Search the platform">
+    <form method="dialog" class="top"><label class="sv-sr" for="sv-q">Search the platform</label>
+      <input id="sv-q" type="search" autocomplete="off" spellcheck="false" placeholder="Species, step, tool or term" />
+      <button type="submit" aria-label="Close search">Close</button></form>
+    <p class="st" role="status" aria-live="polite"></p>
+    <ul></ul>
+  </dialog>
+
+  <script src="/assets/js/surveillance.js"></script>
+</body>
+
+</html>

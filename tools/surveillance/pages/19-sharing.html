@@ -1,0 +1,43 @@
+slug: guide/sharing
+title: Share and learn
+teaser: Data, report and lessons for the next question
+description: Sharing sequence data and metadata responsibly, external quality assessment, and feeding what you learned back into the next question.
+lead: Sharing is what makes the next outbreak easier to see. It is also the step where data protection, consent and institutional caution have to be handled rather than ignored.
+who: The laboratory and the authority that owns the data, usually with a data protection officer involved.
+result: Data deposited where they belong, a documented review, and changes carried back into step 1.
+related: guide/question, learn, overview#networks
+keywords: data sharing archives ENA NCBI metadata privacy external quality assessment lessons learned
+===
+    <h2>Why share at all</h2>
+    <p>A cluster that spans two countries is invisible to each of them alone. International guidance encourages sharing pathogen genome data and sets out principles for doing it in a way that is timely, responsible and fair to the people who generated the data.[@whoshare] National systems compare submitted genomes across countries and sectors continuously, which is how links between a human case and a food isolate on another continent get noticed.[@ncbipd]</p>
+
+    <h2>What can be shared, and how</h2>
+    <p>The practical question is which fields can leave your organisation. One national agency publishes a sharing approach in which released records carry six items: a release identifier, the month and year, the region, the sample type, the method and the pathogen; raw reads are excluded while the removal of human reads is being validated, and the residual risk is described as minimal but not zero.[@ukhsashare] That is a usable template: share the sequence and a coarse context, keep the identifying detail at home.</p>
+    <p>Public archives expect a defined metadata package rather than free text. The pathogen submission guides describe what is required, including the identifiers that let a sequence be found again.[@ena,pathcl] Submit raw reads where you can: an inter-laboratory study recommends sharing them, because assemblies alone cannot be re-analysed with a different pipeline.[@jamin]</p>
+    <p>Involve your data protection officer early, and record the legal basis. It is far easier to agree what may be shared before the data exist than afterwards.</p>
+
+    <h2>Check your own work</h2>
+    <p>External quality assessment is how a laboratory shows that its pipeline gives the right answer. In the thirteenth European scheme for typing Shiga toxin-producing <i>E. coli</i>, 22 laboratories took part; of the 19 that performed cluster identification all did so correctly, 12 of those 19 flagged a deliberately contaminated sequence, and 17 of 19 used cgMLST.[@eqa] Two things stand out: cluster identification is doable, and spotting a contaminated sequence is not automatic.</p>
+    <p>Between schemes, benchmark data sets with a known answer let you test a pipeline at any time, and data sets with annotated quality problems exist for exactly this kind of training.[@timme,qctags] The <a href="{p:learn}">learning page</a> links to both.</p>
+
+    <h2>Close the loop</h2>
+    <p>Hold a short review after every investigation, whether or not it found something. Three questions are enough: what took the longest, which decision would you make differently, and what has to change before the next one. Carry the answers back into step 1 and into your written procedures. The recommendations drawn from the German study of local public health authorities point the same way: define scenarios and objectives, optimise processes and timeframes, build the ability to interpret results, and secure funding and supportive structures.[@bludau]</p>
+
+    [[check c-sharing | Sharing and review]]
+    Legal basis and data protection assessment documented before submission.
+    Agreed which fields leave the organisation, and at what level of detail.
+    Raw reads submitted, not only assemblies, where this is possible.
+    Metadata complete according to the archive package used.
+    Accession numbers recorded and linked to the internal case identifiers.
+    Participation in an external quality assessment scheme, or a documented reason not to.
+    A benchmark data set run through the pipeline after every major change.
+    Review held, with three written lessons and an owner for each.
+    [[/check]]
+
+    <h2>Mistakes that cost the most</h2>
+    [[mistakes]]
+    Deciding about sharing at the end | Consent, legal basis and partner agreements are far harder to arrange once the data exist.
+    Assemblies only | Without raw reads nobody, including you, can re-analyse the data with a better pipeline later.[@jamin]
+    Identifying detail in the metadata | A free-text field with a ward name or an exact address does not belong in a public archive.[@ukhsashare]
+    No review | The same bottleneck appears in the next investigation, and nobody remembers that it was known.
+    [[/mistakes]]
