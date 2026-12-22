@@ -42,6 +42,12 @@
     "dna.li3": "Interdisziplinär: Biologie, Medizin, Statistik und Code",
     "dna.mapalt": "Liora Bioinformatics hat seinen Sitz in Deutschland",
 
+    "know.eyebrow": "Offene Wissensplattform",
+    "know.title": "Bacterial Surveillance: das Feld an einem Ort",
+    "know.p": "Unsere freie Plattform zur genomischen Surveillance von Bakterien: zehn Schritte von der Fragestellung bis zum geteilten Ergebnis, ein Katalog der Typisierungsschemata, Werkzeuge, Kontakte und die Evidenz dahinter. Mit Quellen.",
+    "know.cta": "Zur Plattform (auf Englisch)",
+    "pt.ch.more": "Neu im Thema? Unsere freie Plattform zur bakteriellen Surveillance erklärt die ganze Kette (auf Englisch)",
+
     "svc.eyebrow": "Was wir tun",
     "svc.title": "Vier Wege zu schnellerer Forschung.",
     "svc.lead": "Von der einzelnen Analyse bis zur voll gewarteten Plattform: Wir setzen dort an, wo Ihr Projekt steht.",
@@ -358,6 +364,7 @@
     "pt.f8.t": "Eigene Metadaten und Variablen",
     "pt.f9.t": "Analyse-Dashboard",
     "pt.f1.d": "Schnell und automatisiert: 253 Genome in 49 Minuten auf einem handelsüblichen Desktop-Rechner (<a href=\"#proof\">siehe Fallstudie</a>). cgMLST liefert eine hohe Auflösung; parallel läuft die klassische MLST für den Abgleich mit publizierten Sequenztypen. Zur Wahl stehen über 300 publizierte Schemata von fünf Anbietern oder eigene Schemata. Als neue Allele werden nur intakte kodierende Sequenzen aufgenommen – <strong>damit jeder Vergleich auf belastbaren Daten beruht und über Jahre vergleichbar bleibt.</strong>",
+    "pt.f1.cat": "Ihre Spezies im Katalog finden (auf Englisch)",
     "pt.f2.d": "In jeden Lauf integriert: NCBI AMRFinderPlus screent jedes Assembly auf Resistenzgene, Virulenzfaktoren, Stress-, Biozid- und Metalltoleranz sowie speziesspezifische Resistenzmutationen. Resistenz-Heatmaps zeigen die Ergebnisse nach Gen, Wirkstoffklasse oder Häufigkeit – <strong>damit das Resistenzprofil zu jeder Analyse gehört und neu auftretende Resistenzen in der gesamten Sammlung auffallen.</strong>",
     "pt.f3.d": "Übersichtsseiten zu Isolaten, cgMLST, MLST und Resistenz fassen Herkunft, Assembly-Qualität, Schema- und Locus-Informationen, Profilvollständigkeit, Sequenztypen und Allelvielfalt sowie die Einstellungen und Versionen jedes Laufs zusammen. Prüfungen auf Konsistenz, Vollständigkeit und Duplikate markieren Daten unzureichender Qualität – <strong>damit klar ist, was die Sammlung enthält und wie sie typisiert wurde, und unzureichende Daten die Auswertung nicht verfälschen.</strong>",
     "pt.f4.d": "Allele werden über einen Fingerprint ihrer Sequenz benannt. Partner erhalten identische Allel-IDs ohne Abstimmung: keine Neunummerierung und kein zentraler Nomenklaturserver, mit dem abgeglichen werden muss.<sup>1</sup> Datenharmonisierung ist integriert: Spezies und Schema werden beim Import abgeglichen, eine Sicherung wird automatisch erstellt und jedes Isolat wird mit seiner Herkunft gekennzeichnet; Partnerprofile erscheinen direkt in den eigenen Bäumen und MSTs. Beliebige Teilmengen von Isolaten exportieren und einzeln festlegen, welche Metadaten weitergegeben werden – <strong>damit Verwandtschaftsdaten geteilt werden und Patientenkennungen im Labor bleiben.</strong>",

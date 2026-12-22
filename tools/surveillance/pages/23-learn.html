@@ -1,0 +1,41 @@
+slug: learn
+title: Learn
+teaser: Free courses, handbooks and practice data sets
+description: Free training on bacterial genomic surveillance and antimicrobial resistance, handbooks, and benchmark data sets for testing a pipeline.
+lead: Everything listed here is free to use. The time given is the provider's own estimate, so you can plan a week of training rather than guess at one.
+related: tools, start, guide/quality
+keywords: training courses learning tutorials handbook practice datasets benchmark free education
+===
+    <h2>Courses</h2>
+    [[table Course | Provider | Time | Notes]]
+    <a href="https://www.open.edu/openlearncreate/course/view.php?id=12558">Whole genome sequencing in AMR surveillance</a> | The Open University, in the Fleming Fund collection | About 6 hours | Free, with a free digital badge. Covers when and how sequencing should be used and how to make the case for capacity. Licensed CC BY-NC-SA 4.0.
+    <a href="https://training.galaxyproject.org/training-material/learning-pathways/amr-gene-detection.html">Detecting antimicrobial resistance genes</a> | Galaxy Training Network | Four modules, about 11 hours in total | Hands-on with real data in a browser, from read quality to assembly and resistance gene detection. Material licensed CC BY 4.0.
+    <a href="https://learning.ecdc.europa.eu/">GenEpi-BioTrain virtual trainings</a> | European Centre for Disease Prevention and Control | Sessions of a few hours | Recorded workshops on genomic epidemiology, among them phylogenetic analysis for food- and water-borne disease, <i>Klebsiella pneumoniae</i>, and visualisation. Open for public enrolment.
+    <a href="https://asm.org/webinars/training-ngs-infectious-diseases">Training in NGS for infectious disease applications</a> | American Society for Microbiology | About 50 hours of recordings | Free, organised from beginner to expert, recorded in 2023 and no longer accredited for continuing education.
+    <a href="https://amr.tghn.org/training/">AMR training collection</a> | The Global Health Network | Varies | A collection of free courses and resources around antimicrobial resistance, including laboratory and surveillance topics.
+    [[/table]]
+
+    <h2>Handbooks and protocols</h2>
+    <ul class="sv-list">
+      <li><b><a href="https://biohub.org/ebook/applied-genomic-epidemiology-handbook/">Applied Genomic Epidemiology Handbook</a></b>, free online. The chapter on sample selection is the clearest short treatment of representative, targeted and contextual sampling that we know of.[@black]</li>
+      <li><b><a href="https://www.food.dtu.dk/english/-/media/institutter/foedevareinstituttet/publikationer/pub-2025/new_seqafrica-protocol-packet-for-sentinel-sites-v2-0-with-isbn.pdf">Protocol packet for sentinel sites</a></b> from SeqAfrica, 2025, PDF. Step-by-step laboratory protocols from a single isolate to reads, with concrete acceptance values.[@seqafrica]</li>
+      <li><b><a href="https://www.cdc.gov/field-epi-manual/php/chapters/field-investigation.html">The CDC Field Epidemiology Manual</a></b>, chapter on conducting a field investigation. The ten steps of an outbreak investigation, and the reminder that control measures can come at any point.[@cdcfield]</li>
+      <li><b>WHO guidance on sequencing for resistance surveillance</b>, which sets out what a programme needs besides a sequencer.[@glasswgs]</li>
+      <li><b>PHA4GE guidance documents and standards</b> for contextual data, quality control tags and harmonised resistance reporting.[@hamr,qctags]</li>
+    </ul>
+
+    <h2>Practice data</h2>
+    <p>A pipeline is only trustworthy if it gives the right answer on data where the answer is known.</p>
+    <ul class="sv-list">
+      <li><b>Benchmark data sets for phylogenomic pipeline validation.</b> Curated outbreak data sets with known structure, among them a 2014 <i>Listeria</i> outbreak linked to stone fruit, a 2012 <i>Salmonella</i> Bareilly outbreak, a 2014 <i>E. coli</i> O121 outbreak, a 2008 <i>Campylobacter jejuni</i> outbreak linked to raw milk, and a simulated set.[@timme]</li>
+      <li><b>Quality control contextual data tags.</b> Public sequence data annotated with known quality problems, meant for testing and training exactly the checks described in step 6.[@qctags]</li>
+      <li><b>External quality assessment schemes.</b> The real test. Results from the thirteenth European scheme for typing Shiga toxin-producing <i>E. coli</i> show what participants got right and where they struggled.[@eqa]</li>
+    </ul>
+
+    <h2>A suggested first week</h2>
+    <ol class="sv-steps">
+      <li><b>Day 1.</b> Read the <a href="{p:overview}">overview</a> and the <a href="{p:guide}">ten steps</a> end to end. Write down which steps your organisation already does.</li>
+      <li><b>Day 2 and 3.</b> The Open University course, for the decision framing, and the Galaxy modules for hands-on work with real data.</li>
+      <li><b>Day 4.</b> Run a benchmark data set through whatever pipeline you have access to, and compare your answer with the published one.</li>
+      <li><b>Day 5.</b> Call your reference laboratory, ask which scheme and version they use, and write down what they need from you with an isolate.</li>
+    </ol>

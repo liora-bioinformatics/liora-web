@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Content-Security-Policy. Delivered as a meta tag because GitHub Pages
+       cannot set response headers. Note that frame-ancestors is ignored in
+       meta form, so clickjacking protection still requires a real header. -->
+  <meta http-equiv="Content-Security-Policy" content="
+    default-src 'self';
+    base-uri 'self';
+    object-src 'none';
+    frame-src 'none';
+    script-src 'self';
+    style-src 'self' 'unsafe-inline';
+    img-src 'self' data:;
+    font-src 'self';
+    connect-src 'self';
+    form-action 'self';
+  " />
+  <title>Genomic Surveillance of Bacterial Pathogens: An Overview | Bacterial Surveillance</title>
+  <meta name="description" content="How whole-genome sequencing and epidemiology work together to track bacterial outbreaks, resistance and virulence: methods, evidence, One Health, networks and policy, with sources." />
+  <link rel="icon" href="/assets/img/surveillance-icon.svg" type="image/svg+xml" />
+  <link rel="canonical" href="https://liora-bioinformatics.com/surveillance/overview" />
+  <!-- Open Graph / link previews. Must stay static HTML: crawlers do not run JS. -->
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Bacterial Surveillance" />
+  <meta property="og:url" content="https://liora-bioinformatics.com/surveillance/overview" />
+  <meta property="og:title" content="Genomic Surveillance of Bacterial Pathogens: An Overview" />
+  <meta property="og:description" content="How whole-genome sequencing and epidemiology work together to track bacterial outbreaks, resistance and virulence: methods, evidence, One Health, networks and policy, with sources." />
+  <meta property="og:image" content="https://liora-bioinformatics.com/assets/img/home-share.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="627" />
+  <meta property="og:image:alt" content="Liora Bioinformatics" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <!-- Structured data for search engines. A data block, not a script, so the CSP does not apply. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Genomic Surveillance of Bacterial Pathogens: An Overview",
+    "description": "How whole-genome sequencing and epidemiology work together to track bacterial outbreaks, resistance and virulence: methods, evidence, One Health, networks and policy, with sources.",
+    "inLanguage": "en",
+    "datePublished": "2026-12-22",
+    "dateModified": "2026-12-22",
+    "mainEntityOfPage": "https://liora-bioinformatics.com/surveillance/overview",
+    "author": { "@type": "Organization", "name": "Liora Bioinformatics UG (haftungsbeschränkt)", "url": "https://liora-bioinformatics.com" },
+    "publisher": { "@type": "Organization", "name": "Liora Bioinformatics UG (haftungsbeschränkt)", "url": "https://liora-bioinformatics.com" }
+  }
+  </script>
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+  <link rel="stylesheet" href="/assets/css/surveillance.css" />
+  <link rel="stylesheet" href="/assets/css/genomic-surveillance.css" />
+</head>
+
+<body class="sv sv-nojs sv-doc">
+  <!-- shell:header -->
+  <a class="sv-skip" href="#main">Skip to content</a>
+  <header class="sv-header">
+    <div class="sv-bar">
+      <a class="sv-brand" href="/surveillance/"><svg class="mark" viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#0b2545"/><path d="M12 27L19 18L29 13M19 18L27 28" stroke="#7fd3a4" stroke-width="2" fill="none"/><circle cx="12" cy="27" r="3.6" fill="#7fb2e8"/><circle cx="19" cy="18" r="4.6" fill="#7fd3a4"/><circle cx="29" cy="13" r="3.2" fill="#fff"/><circle cx="27" cy="28" r="3.2" fill="#f0a06b"/></svg><span><b>Bacterial Surveillance</b><small>by Liora Bioinformatics</small></span></a>
+      <nav aria-label="Platform">
+        <ul class="sv-nav" id="sv-nav">
+          <li><a href="/surveillance/overview" aria-current="page">Overview</a></li>
+          <li><a href="/surveillance/guide/">Guide</a></li>
+          <li><a href="/surveillance/start">Set up</a></li>
+          <li><a href="/surveillance/species">Species</a></li>
+          <li><a href="/surveillance/tools">Tools</a></li>
+          <li><a href="/surveillance/contacts">Contacts</a></li>
+          <li><a href="/surveillance/learn">Learn</a></li>
+        </ul>
+      </nav>
+      <button type="button" class="sv-search-btn" data-search hidden><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Search</span></button>
+      <button type="button" class="sv-burger" aria-label="Menu" aria-expanded="false" aria-controls="sv-nav"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+<!-- /shell -->
+
+  <!-- Floating contents: styled by .pt-toc in styles.css, highlighted by pt-toc.js. -->
+  <nav class="pt-toc" aria-label="On this page">
+    <ol>
+      <li><a href="#why"><span class="lbl">Why it matters</span><i class="dot" aria-hidden="true"></i></a></li>
+      <li><a href="#what"><span class="lbl">What it is</span><i class="dot" aria-hidden="true"></i></a></li>
+      <li><a href="#how"><span class="lbl">From sample to action</span><i class="dot" aria-hidden="true"></i></a></li>
+      <li><a href="#typing"><span class="lbl">Typing and clusters</span><i class="dot" aria-hidden="true"></i></a></li>
+      <li><a href="#resistance"><span class="lbl">Resistance, virulence</span><i class="dot" aria-hidden="true"></i></a></li>
+      <li><a href="#evidence"><span class="lbl">Evidence</span><i class="dot" aria-hidden="true"></i></a></li>
+      <li><a href="#one-health"><span class="lbl">One Health</span><i class="dot" aria-hidden="true"></i></a></li>
+      <li><a href="#networks"><span class="lbl">Networks</span><i class="dot" aria-hidden="true"></i></a></li>
+      <li><a href="#policy"><span class="lbl">Policy</span><i class="dot" aria-hidden="true"></i></a></li>
+      <li><a href="#germany"><span class="lbl">Germany</span><i class="dot" aria-hidden="true"></i></a></li>
+      <li><a href="#practice"><span class="lbl">Limits and practice</span><i class="dot" aria-hidden="true"></i></a></li>
+      <li><a href="#references"><span class="lbl">References</span><i class="dot" aria-hidden="true"></i></a></li>
+    </ol>
+  </nav>
+
+  <!-- The page text is English only for now, whatever language the header is in. -->
+  <main id="main" tabindex="-1">
+
+  <section class="gs-hero">
+    <div class="container gs-hero-grid">
+      <div>
+        <span class="gs-chip">Knowledge overview</span>
+        <h1>Genomic surveillance of bacterial pathogens</h1>
+        <p class="gs-hero-lead">Bacteria leave a trail in their DNA. Reading it, together with where and when people fell ill, shows which infections belong together, which resistances are spreading and where an outbreak can be stopped.</p>
+        <p class="gs-hero-lead">This page explains how that works, what the evidence says, and who has made it policy.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary btn-lg" href="#what">See how it works</a>
+          <a class="btn btn-lg btn-outline-light" href="#policy">Policy and law</a>
+        </div>
+      </div>
+      <svg class="gs-hero-svg" viewBox="0 0 400 350" aria-hidden="true"><circle class="ring a" cx="118" cy="118" r="76"/><circle class="ring b" cx="292" cy="96" r="76"/><circle class="ring c" cx="236" cy="262" r="76"/><g class="ln"><line class="a" x1="118" y1="118" x2="165" y2="117"/><line class="a" x1="118" y1="118" x2="138" y2="158"/><line class="a" x1="118" y1="118" x2="107" y2="165"/><line class="a" x1="118" y1="118" x2="80" y2="144"/><line class="a" x1="118" y1="118" x2="72" y2="92"/><line class="a" x1="118" y1="118" x2="101" y2="80"/><line class="a" x1="118" y1="118" x2="142" y2="70"/><line class="b" x1="292" y1="96" x2="341" y2="96"/><line class="b" x1="292" y1="96" x2="307" y2="143"/><line class="b" x1="292" y1="96" x2="260" y2="121"/><line class="b" x1="292" y1="96" x2="255" y2="51"/><line class="b" x1="292" y1="96" x2="316" y2="51"/><line class="c" x1="236" y1="262" x2="280" y2="271"/><line class="c" x1="236" y1="262" x2="248" y2="304"/><line class="c" x1="236" y1="262" x2="221" y2="309"/><line class="c" x1="236" y1="262" x2="196" y2="256"/><line class="c" x1="236" y1="262" x2="208" y2="231"/><line class="c" x1="236" y1="262" x2="272" y2="224"/></g><circle class="a" cx="118" cy="118" r="10" style="--dx:148px;--dy:-75px;--d:0.00s"/><circle class="a" cx="165" cy="117" r="6.5" style="--dx:199px;--dy:203px;--d:0.09s"/><circle class="a" cx="138" cy="158" r="6.5" style="--dx:114px;--dy:56px;--d:0.18s"/><circle class="a" cx="107" cy="165" r="6.5" style="--dx:-24px;--dy:-130px;--d:0.27s"/><circle class="a" cx="80" cy="144" r="6.5" style="--dx:130px;--dy:-97px;--d:0.36s"/><circle class="a" cx="72" cy="92" r="6.5" style="--dx:23px;--dy:11px;--d:0.45s"/><circle class="a" cx="101" cy="80" r="6.5" style="--dx:-61px;--dy:89px;--d:0.54s"/><circle class="a" cx="142" cy="70" r="6.5" style="--dx:38px;--dy:212px;--d:0.00s"/><circle class="b" cx="292" cy="96" r="10" style="--dx:-155px;--dy:3px;--d:0.09s"/><circle class="b" cx="341" cy="96" r="6.5" style="--dx:-213px;--dy:-45px;--d:0.18s"/><circle class="b" cx="307" cy="143" r="6.5" style="--dx:-17px;--dy:7px;--d:0.27s"/><circle class="b" cx="260" cy="121" r="6.5" style="--dx:58px;--dy:25px;--d:0.36s"/><circle class="b" cx="255" cy="51" r="6.5" style="--dx:101px;--dy:233px;--d:0.45s"/><circle class="b" cx="316" cy="51" r="6.5" style="--dx:-286px;--dy:42px;--d:0.54s"/><circle class="c" cx="236" cy="262" r="10" style="--dx:-166px;--dy:-158px;--d:0.00s"/><circle class="c" cx="280" cy="271" r="6.5" style="--dx:-216px;--dy:-223px;--d:0.09s"/><circle class="c" cx="248" cy="304" r="6.5" style="--dx:53px;--dy:-220px;--d:0.18s"/><circle class="c" cx="221" cy="309" r="6.5" style="--dx:-1px;--dy:-145px;--d:0.27s"/><circle class="c" cx="196" cy="256" r="6.5" style="--dx:-101px;--dy:-7px;--d:0.36s"/><circle class="c" cx="208" cy="231" r="6.5" style="--dx:-133px;--dy:-8px;--d:0.45s"/><circle class="c" cx="272" cy="224" r="6.5" style="--dx:-202px;--dy:-68px;--d:0.54s"/><circle class="s" cx="38" cy="40" r="5.5"/><circle class="s" cx="200" cy="34" r="5.5"/><circle class="s" cx="372" cy="34" r="5.5"/><circle class="s" cx="30" cy="236" r="5.5"/><circle class="s" cx="92" cy="312" r="5.5"/><circle class="s" cx="366" cy="214" r="5.5"/><circle class="s" cx="352" cy="322" r="5.5"/><circle class="s" cx="190" cy="176" r="5.5"/><circle class="s" cx="150" cy="232" r="5.5"/></svg>
+    </div>
+  </section>
+
+  <section class="pt-sec" id="why">
+    <div class="container">
+      <div class="pt-head">
+        <span class="eyebrow">Why it matters</span>
+        <h2>Bacterial infections are a leading cause of death, and resistance makes them harder to treat.</h2>
+        <p class="lead">Surveillance is how health systems notice change early enough to act on it. The scale of the problem explains why so much effort goes into making it better.</p>
+      </div>
+      <div class="gs-stats">
+        <div class="gs-stat"><div class="num">7.7 M</div><p>deaths in 2019 were associated with 33 bacterial pathogens, 13.6&nbsp;% of all deaths worldwide<sup class="gs-c"><a href="#ref-1" aria-label="Reference 1">1</a></sup></p></div>
+        <div class="gs-stat"><div class="num">1 in 6</div><p>laboratory-confirmed bacterial infections worldwide were resistant to antibiotic treatment in 2023<sup class="gs-c"><a href="#ref-2" aria-label="Reference 2">2</a></sup></p></div>
+        <div class="gs-stat"><div class="num">866 M</div><p>illnesses a year are caused by unsafe food, counting microbial, parasitic and chemical hazards together<sup class="gs-c"><a href="#ref-3" aria-label="Reference 3">3</a></sup></p></div>
+      </div>
+      <figure class="gs-bars">
+        <figcaption><strong>Deaths linked to bacterial antimicrobial resistance</strong><span>Million deaths per year worldwide: estimate for 2021 and reference forecast for 2050<sup class="gs-c"><a href="#ref-4" aria-label="Reference 4">4</a></sup></span></figcaption>
+        <div class="gs-bar-group">
+          <h3>Attributable to resistance</h3>
+          <p>Would not have occurred had the infection been susceptible.</p>
+          <div class="gs-bar"><span>2021</span><i style="--v:1.14"></i><b>1.14</b></div>
+          <div class="gs-bar"><span>2050</span><i class="fc" style="--v:1.91"></i><b>1.91</b></div>
+        </div>
+        <div class="gs-bar-group">
+          <h3>Associated with resistance</h3>
+          <p>Would not have occurred without the drug-resistant infection.</p>
+          <div class="gs-bar"><span>2021</span><i style="--v:4.71"></i><b>4.71</b></div>
+          <div class="gs-bar"><span>2050</span><i class="fc" style="--v:8.22"></i><b>8.22</b></div>
+        </div>
+        <p class="gs-bars-note"><span class="gs-key"></span>Estimate <span class="gs-key fc"></span>Forecast. For 2025 to 2050 the same study forecasts 39.1&nbsp;million deaths attributable to resistance.</p>
+      </figure>
+    </div>
+  </section>
+
+  <section class="pt-sec bg-soft" id="what">
+    <div class="container">
+      <div class="pt-head">
+        <span class="eyebrow">What it is</span>
+        <h2>Two kinds of evidence, read together.</h2>
+        <p class="lead">Integrated genomic surveillance is the joint analysis of whole-genome sequences from pathogens and classical epidemiological data.<sup class="gs-c"><a href="#ref-5" aria-label="Reference 5">5</a></sup> Each answers a question the other cannot.</p>
+      </div>
+      <div class="gs-equation">
+        <div><h3>Genomes</h3><p>How closely related are these bacteria? Which resistance and virulence genes do they carry?</p></div>
+        <span class="op" aria-hidden="true">+</span>
+        <div><h3>Epidemiology</h3><p>Who fell ill, when and where? What did they eat, where were they treated, where did they travel?</p></div>
+        <span class="op" aria-hidden="true">=</span>
+        <div class="res"><h3>A signal to act on</h3><p>Which cases share a source or a chain of transmission, and where can it be interrupted?</p></div>
+      </div>
+
+      <div class="gs-demo" id="demo-layers">
+        <div class="gs-demo-text">
+          <h3>One list of cases, three readings</h3>
+          <div class="gs-steps" role="group" aria-label="Add a layer of information">
+            <button type="button" data-step="1" aria-pressed="true">Cases</button>
+            <button type="button" data-step="2" aria-pressed="false">+ Genomes</button>
+            <button type="button" data-step="3" aria-pressed="false">+ Epidemiology</button>
+          </div>
+          <div class="gs-step-texts" aria-live="polite">
+            <div data-text="1" class="on"><p><strong>24 infections with the same species in 12 weeks.</strong></p><p>The weekly count rises a little. One outbreak, several, or coincidence? Counting cases alone cannot tell.</p></div>
+            <div data-text="2"><p><strong>The genomes separate the cases.</strong></p><p>Eight isolates are nearly identical, and so are six others. The remaining ten are unrelated to anything else on the list.</p></div>
+            <div data-text="3"><p><strong>Place and time suggest the route.</strong></p><p>The blue cluster starts in hospital A and continues in hospital B: look for a transferred patient. The orange cluster is scattered across the community at the same time: look for a shared product.</p></div>
+          </div>
+          <button type="button" class="gs-play" data-play>Play all three</button>
+        </div>
+        <div class="gs-demo-fig">
+          <svg id="layers-svg" viewBox="0 0 380 300" role="img" aria-label="Diagram of 24 invented cases, shown as a weekly count, as genetic clusters, or by place and week"></svg>
+          <p class="gs-cap">Illustration with invented data.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pt-sec" id="how">
+    <div class="container">
+      <div class="pt-head">
+        <span class="eyebrow">From sample to action</span>
+        <h2>Six steps, and the last one is the point.</h2>
+        <p class="lead">The sequencer is only one part of the chain. Health authorities also need results quickly, and people who can interpret them.<sup class="gs-c"><a href="#ref-5" aria-label="Reference 5">5</a></sup></p>
+        <p class="sv-xlink"><a href="/surveillance/guide/">The ten steps, from the question to the shared result</a></p>
+      </div>
+      <ol class="gs-flow">
+        <li><h3>Collect</h3><p>Isolates from patients, food, animals or the environment, chosen by a defined sampling plan and recorded with date, place and source.</p></li>
+        <li><h3>Sequence</h3><p>Short-read platforms dominate. Long reads can also reconstruct structures such as resistance plasmids, which short reads generally cannot.<sup class="gs-c"><a href="#ref-6" aria-label="Reference 6">6</a></sup></p></li>
+        <li><h3>Assemble and check</h3><p>Reads are joined into a draft genome. Contaminated or incomplete genomes are removed, because they distort every later comparison.</p></li>
+        <li><h3>Type and screen</h3><p>The genome is compared with others to measure relatedness, and searched for known resistance and virulence genes.</p></li>
+        <li><h3>Interpret</h3><p>Genetic clusters are laid over time, place and exposure. Only this step turns similarity into a plausible route of transmission.</p></li>
+        <li><h3>Act</h3><p>Isolate, trace, clean, recall a product, change practice. Then keep watching to see whether the cluster stops growing.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="pt-sec bg-soft" id="typing">
+    <div class="container">
+      <div class="pt-head">
+        <span class="eyebrow">Typing and clusters</span>
+        <h2>How similar is similar enough?</h2>
+        <p class="lead">All typing methods count differences between isolates. They differ in how much of the genome they look at. The fewer the differences, the more recently two strains are likely to have diverged.<sup class="gs-c"><a href="#ref-6" aria-label="Reference 6">6</a></sup></p>
+        <p class="sv-xlink"><a href="/surveillance/guide/typing">Step 7: choosing a scheme, and screening for resistance</a></p>
+      </div>
+      <div class="gs-res">
+        <div class="gs-res-card">
+          <div class="gs-genome" data-fill="mlst" aria-hidden="true"></div>
+          <h3>MLST</h3><p class="k">A few housekeeping genes</p>
+          <p>Introduced in 1998 with the promise that sequence data are portable between laboratories.<sup class="gs-c"><a href="#ref-7" aria-label="Reference 7">7</a></sup> Coarse, but still the common language for naming lineages.</p>
+        </div>
+        <div class="gs-res-card">
+          <div class="gs-genome" data-fill="cgmlst" aria-hidden="true"></div>
+          <h3>cgMLST</h3><p class="k">Thousands of core genes</p>
+          <p>Compares every gene in a fixed, species-specific list, allele by allele.<sup class="gs-c"><a href="#ref-6" aria-label="Reference 6">6</a></sup> The fixed list, called a scheme, is what makes results comparable.</p>
+        </div>
+        <div class="gs-res-card">
+          <div class="gs-genome" data-fill="snp" aria-hidden="true"></div>
+          <h3>SNP analysis</h3><p class="k">Single positions across the genome</p>
+          <p>The highest resolution for closely related isolates.<sup class="gs-c"><a href="#ref-6" aria-label="Reference 6">6</a></sup> In one international <em>Salmonella</em> outbreak, SNP-based and allele-based workflows of six European authorities found concordant clusters.<sup class="gs-c"><a href="#ref-8" aria-label="Reference 8">8</a></sup></p>
+        </div>
+      </div>
+
+      <div class="gs-demo rev" id="demo-threshold">
+        <div class="gs-demo-text">
+          <h3>Move the threshold, change the outbreak</h3>
+          <p>Each dot is an isolate. The number on a line is how many alleles differ. Isolates linked at or below the threshold form a cluster.</p>
+          <label class="gs-range" for="gs-thr"><span>Cluster threshold</span><output id="gs-thr-out" for="gs-thr">10 alleles</output></label>
+          <input type="range" id="gs-thr" min="0" max="24" step="1" value="10" />
+          <p class="gs-result" id="gs-thr-res" aria-live="polite">3 clusters, 2 isolates on their own</p>
+          <p class="gs-small">There is no universal cut-off. For <em>Listeria monocytogenes</em>, one European evaluation used 7 alleles<sup class="gs-c"><a href="#ref-9" aria-label="Reference 9">9</a></sup> and the German outbreak investigation below used 10.<sup class="gs-c"><a href="#ref-10" aria-label="Reference 10">10</a></sup> Published SNP thresholds for <em>Klebsiella pneumoniae</em> reach as high as 151.<sup class="gs-c"><a href="#ref-6" aria-label="Reference 6">6</a></sup></p>
+        </div>
+        <div class="gs-demo-fig">
+          <svg id="thr-svg" viewBox="0 0 380 270" role="img" aria-label="Minimum spanning tree of 14 invented isolates with allele differences on the branches"></svg>
+          <p class="gs-cap">Illustration with invented data.</p>
+        </div>
+      </div>
+
+      <div class="gs-note">
+        <h3>Why the same allele can have two names</h3>
+        <p>Allele numbers are handed out in the order alleles are discovered. Local copies of one scheme therefore quickly drift apart unless they synchronise with a central server. The alternative is to derive the name from the sequence itself with a hash: two laboratories that find the same allele then get the same identifier without contacting each other.<sup class="gs-c"><a href="#ref-11" aria-label="Reference 11">11</a></sup></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="pt-sec" id="resistance">
+    <div class="container">
+      <div class="pt-head">
+        <span class="eyebrow">Resistance and virulence</span>
+        <h2>The same genome also shows what the strain can do.</h2>
+        <p class="lead">Relatedness tells you which isolates belong together. Screening the sequence against curated gene catalogues tells you why it matters.</p>
+      </div>
+      <div class="gs-genes">
+        <svg viewBox="0 0 400 150" role="img" aria-label="Schematic of a bacterial chromosome with a point mutation and virulence genes, and a plasmid with acquired resistance genes">
+          <text x="8" y="20">Chromosome</text>
+          <rect x="8" y="74" width="246" height="16" rx="8" class="bb"/>
+          <rect x="34" y="74" width="24" height="16" class="g"/><rect x="66" y="74" width="16" height="16" class="g"/>
+          <rect x="98" y="74" width="34" height="16" class="g"/><rect x="113" y="67" width="4" height="30" class="b"/>
+          <rect x="154" y="74" width="22" height="16" class="c"/><rect x="181" y="74" width="18" height="16" class="c"/>
+          <rect x="212" y="74" width="22" height="16" class="g"/>
+          <text x="294" y="20">Plasmid</text>
+          <circle cx="340" cy="86" r="38" class="pl"/>
+          <path d="M340 48 A38 38 0 0 1 372.9 67" class="pa"/><path d="M378 86 A38 38 0 0 1 359 118.9" class="pa"/>
+        </svg>
+        <dl>
+          <div><dt><i class="a"></i>Acquired resistance genes</dt><dd>Genes picked up from other bacteria, often carried on plasmids that move between strains.</dd></div>
+          <div><dt><i class="b"></i>Point mutations</dt><dd>Small changes in the strain’s own genes that make a drug less effective. Which ones count depends on the species.<sup class="gs-c"><a href="#ref-12" aria-label="Reference 12">12</a></sup></dd></div>
+          <div><dt><i class="c"></i>Virulence genes</dt><dd>Factors that help the bacterium cause disease, such as the siderophore aerobactin in <em>Klebsiella pneumoniae</em>.<sup class="gs-c"><a href="#ref-13" aria-label="Reference 13">13</a></sup></dd></div>
+        </dl>
+      </div>
+      <div class="gs-two">
+        <div class="gs-box">
+          <h3>When both meet</h3>
+          <p>Hypervirulent <em>Klebsiella pneumoniae</em> can cause severe infections in healthy people. Strains of its lineage ST23 that also carry carbapenemase genes raise the possibility of untreatable infections. Since the 2021 assessment, the number of EU/EEA countries reporting ST23 has risen from four to ten.<sup class="gs-c"><a href="#ref-14" aria-label="Reference 14">14</a></sup></p>
+        </div>
+        <div class="gs-box">
+          <h3>A gene is not a test result</h3>
+          <p>Laboratory susceptibility testing shows whether bacteria grow in the presence of a drug. Sequencing explains the mechanism and complements it.<sup class="gs-c"><a href="#ref-15" aria-label="Reference 15">15</a></sup> In 2017 a EUCAST expert group found too little evidence to guide clinical decisions by sequence-based prediction alone.<sup class="gs-c"><a href="#ref-16" aria-label="Reference 16">16</a></sup></p>
+        </div>
+      </div>
+      <p class="gs-after">Which bacteria deserve the most attention? The WHO priority list of 2024 names 24 pathogens from 15 families of antibiotic-resistant bacteria and sorts them into critical, high and medium priority.<sup class="gs-c"><a href="#ref-17" aria-label="Reference 17">17</a></sup></p>
+    </div>
+  </section>
+
+  <section class="pt-sec gs-dark" id="evidence">
+    <div class="container">
+      <div class="pt-head">
+        <span class="eyebrow">Evidence</span>
+        <h2>What it has changed in real investigations.</h2>
+        <p class="lead">Six published examples from hospitals, food chains and national programmes.</p>
+      </div>
+      <div class="gs-cases">
+        <article><p class="t">Food &middot; Germany 2018–2019</p><div class="n">112 cases, one product</div><p>A nationwide <em>Listeria</em> cluster was recognised by genome typing. Interviews and food isolates led to a blood sausage, and withdrawing it ended the outbreak.<sup class="gs-c"><a href="#ref-10" aria-label="Reference 10">10</a></sup></p></article>
+        <article><p class="t">Food &middot; United States</p><div class="n">2 &rarr; 9 outbreaks solved</div><p>In the year before nationwide <em>Listeria</em> sequencing, 2 outbreaks were traced to a food source. In the first and second year with it, 5 and 9.<sup class="gs-c"><a href="#ref-18" aria-label="Reference 18">18</a></sup></p></article>
+        <article><p class="t">Food &middot; EU/EEA 2010–2015</p><div class="n">75 to 154 days earlier</div><p>In a retrospective study, pooling European <em>Listeria</em> genomes would have revealed larger multi-country clusters this much sooner on average than national data alone, depending on the cut-off.<sup class="gs-c"><a href="#ref-9" aria-label="Reference 9">9</a></sup></p></article>
+        <article><p class="t">Hospital &middot; United States 2011</p><div class="n">3 hidden transmissions</div><p>18 patients acquired carbapenem-resistant <em>Klebsiella</em>, and six deaths were attributed to it. Genomes traced the outbreak to one patient who had been discharged three weeks before the next case appeared.<sup class="gs-c"><a href="#ref-19" aria-label="Reference 19">19</a></sup></p></article>
+        <article><p class="t">Hospital &middot; United States 2021–2023</p><div class="n">62 infections averted</div><p>One hospital sequenced isolates every week and found 172 outbreaks. The authors’ model estimates 62 infections averted and net savings of about US$&nbsp;0.7&nbsp;million over two years.<sup class="gs-c"><a href="#ref-20" aria-label="Reference 20">20</a></sup></p></article>
+        <article><p class="t">National &middot; Germany 2022–2023</p><div class="n">77 % in clusters</div><p>Of 424 cases with the most frequent types of NDM-1-producing <em>Klebsiella</em>, 326 fell into 61 clusters. Linked notification data separated spread abroad from spread within German hospitals.<sup class="gs-c"><a href="#ref-21" aria-label="Reference 21">21</a></sup></p></article>
+      </div>
+      <p class="gs-after">Does it pay off? A systematic review found nine economic evaluations, and all of them supported sequencing for surveillance. The authors caution that the studies differ widely, and call for real-world data and for analyses relevant to low- and middle-income countries.<sup class="gs-c"><a href="#ref-22" aria-label="Reference 22">22</a></sup></p>
+    </div>
+  </section>
+
+  <section class="pt-sec" id="one-health">
+    <div class="container gs-oh">
+      <div>
+        <div class="pt-head">
+          <span class="eyebrow">One Health</span>
+          <h2>Bacteria do not stop at the hospital door.</h2>
+          <p class="lead">One Health is “an integrated, unifying approach that aims to sustainably balance and optimize the health of people, animals, and ecosystems.”<sup class="gs-c"><a href="#ref-23" aria-label="Reference 23">23</a></sup></p>
+        </div>
+        <p>Genomes make this practical, because an isolate from a patient, a chicken and a river can be compared on the same scale. An international expert group concluded that establishing surveillance across these sectors will require clear, beneficial use cases.<sup class="gs-c"><a href="#ref-24" aria-label="Reference 24">24</a></sup></p>
+        <p>The gap is real. A review of national and regional systems that combine genomes and epidemiology for resistant bacteria found none that also reported animal or environmental samples.<sup class="gs-c"><a href="#ref-6" aria-label="Reference 6">6</a></sup></p>
+        <p>Wastewater is one place where this is changing. The revised EU Urban Wastewater Treatment Directive calls for monitoring antimicrobial resistance in wastewater of agglomerations of 100,000 person equivalents or more. The methods are still being defined.<sup class="gs-c"><a href="#ref-25" aria-label="Reference 25">25</a></sup></p>
+      </div>
+      <svg class="gs-oh-svg" viewBox="0 0 400 400" role="img" aria-label="People, animals, food and the environment exchange bacteria in all directions">
+        <g class="e"><path id="oh1" d="M200 62 Q318 82 338 200"/><path id="oh2" d="M338 200 Q318 318 200 338"/><path id="oh3" d="M200 338 Q82 318 62 200"/><path id="oh4" d="M62 200 Q82 82 200 62"/><path id="oh5" d="M200 62 L200 338"/><path id="oh6" d="M62 200 L338 200"/></g>
+        <g class="m"><circle r="6" class="a" style="offset-path:path('M200 62 Q318 82 338 200');--d:0s"/><circle r="6" class="b" style="offset-path:path('M338 200 Q318 318 200 338');--d:0.8s"/><circle r="6" class="a" style="offset-path:path('M200 338 Q82 318 62 200');--d:1.6s"/><circle r="6" class="b" style="offset-path:path('M62 200 Q82 82 200 62');--d:0.4s"/><circle r="6" class="b" style="offset-path:path('M200 338 L200 62');--d:1.2s"/><circle r="6" class="a" style="offset-path:path('M62 200 L338 200');--d:2s"/></g>
+        <g class="n"><circle cx="200" cy="62" r="56"/><circle cx="338" cy="200" r="56"/><circle cx="200" cy="338" r="56"/><circle cx="62" cy="200" r="56"/></g>
+        <g class="l"><text x="200" y="67">People</text><text x="338" y="205">Animals</text><text x="200" y="343">Environment</text><text x="62" y="205">Food</text></g>
+      </svg>
+    </div>
+  </section>
+
+  <section class="pt-sec bg-soft" id="networks">
+    <div class="container">
+      <div class="pt-head">
+        <span class="eyebrow">Networks</span>
+        <h2>Who is sharing what.</h2>
+        <p class="lead">Clusters cross borders, so the value of a genome grows with the number of others it can be compared with.</p>
+        <p class="sv-xlink"><a href="/surveillance/contacts">Contacts: reference laboratories, authorities and networks</a></p>
+      </div>
+      <div class="gs-nets">
+        <article><p class="t">Global &middot; Food</p><h3>PulseNet International</h3><p>Laboratory networks for food-borne disease in 86 countries (2017), with the shared aim of standardised whole-genome sequencing in all public health laboratories.<sup class="gs-c"><a href="#ref-26" aria-label="Reference 26">26</a></sup></p></article>
+        <article><p class="t">Global &middot; Resistance</p><h3>GLASS</h3><p>The WHO system for antimicrobial resistance data. Participation grew from 25 countries in 2016 to 104 in 2023.<sup class="gs-c"><a href="#ref-2" aria-label="Reference 2">2</a></sup></p></article>
+        <article><p class="t">Global &middot; Capacity</p><h3>IPSN</h3><p>The International Pathogen Surveillance Network connects pathogen genomics groups worldwide. Its secretariat is at the WHO Hub in Berlin.<sup class="gs-c"><a href="#ref-27" aria-label="Reference 27">27</a></sup></p></article>
+        <article><p class="t">Europe &middot; One Health</p><h3>EFSA and ECDC One Health WGS System</h3><p>Two linked platforms for genomes from food, animals and people, in operation since July 2022.<sup class="gs-c"><a href="#ref-28" aria-label="Reference 28">28</a></sup></p></article>
+        <article><p class="t">Europe &middot; Hospitals</p><h3>EURGen-Net</h3><p>Set up in 2017 to support the European survey of carbapenem- and colistin-resistant Enterobacterales in 37 countries, and now also used for cross-border outbreaks.<sup class="gs-c"><a href="#ref-29" aria-label="Reference 29">29</a></sup></p></article>
+        <article><p class="t">United States &middot; Open data</p><h3>GenomeTrakr and NCBI Pathogen Detection</h3><p>GenomeTrakr counts 89 laboratories.<sup class="gs-c"><a href="#ref-30" aria-label="Reference 30">30</a></sup> NCBI clusters submitted genomes automatically and screens them for resistance genes.<sup class="gs-c"><a href="#ref-31" aria-label="Reference 31">31</a></sup></p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="pt-sec" id="policy">
+    <div class="container">
+      <div class="pt-head">
+        <span class="eyebrow">Policy</span>
+        <h2>From good idea to legal duty.</h2>
+        <p class="lead">Within a few years, pathogen genomics has moved from research projects into strategies, political targets and binding law.</p>
+      </div>
+      <ol class="gs-time">
+        <li><time>July 2017</time><div><h3>Germany creates a legal basis</h3><p>An amendment to the Infection Protection Act opens the way for molecular surveillance.<sup class="gs-c"><a href="#ref-32" aria-label="Reference 32">32</a></sup> <a href="#germany">More on Germany</a></p></div></li>
+        <li><time>March 2022</time><div><h3>WHO global genomic surveillance strategy</h3><p>A ten-year plan with five objectives: access to tools, workforce, data sharing, connectivity and readiness.<sup class="gs-c"><a href="#ref-33" aria-label="Reference 33">33</a></sup></p></div></li>
+        <li><time>September 2024</time><div><h3>UN political declaration on antimicrobial resistance</h3><p>World leaders commit to cutting deaths associated with bacterial resistance by 10&nbsp;% by 2030, and are encouraged to report quality surveillance data by then.<sup class="gs-c"><a href="#ref-34" aria-label="Reference 34">34</a></sup></p></div></li>
+        <li><time>May 2026</time><div><h3>New global action plan</h3><p>The World Health Assembly adopts the Global Action Plan on Antimicrobial Resistance 2026–2036, built on a One Health framework.<sup class="gs-c"><a href="#ref-35" aria-label="Reference 35">35</a></sup></p></div></li>
+        <li class="hl"><time>August 2026</time><div><h3>Sequencing becomes mandatory in EU food-borne outbreaks</h3><p>Since 23 August 2026, authorities investigating a food-borne outbreak must sequence at least one isolate of each type of <em>Salmonella enterica</em>, <em>Listeria monocytogenes</em>, <em>Escherichia coli</em>, <em>Campylobacter jejuni</em> and <em>Campylobacter coli</em> linked to it, and send the results to EFSA without undue delay.<sup class="gs-c"><a href="#ref-36" aria-label="Reference 36">36</a></sup></p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="pt-sec bg-soft" id="germany">
+    <div class="container">
+      <div class="pt-head">
+        <span class="eyebrow">Germany in focus</span>
+        <h2>Integrated Genomic Surveillance at the Robert Koch Institute.</h2>
+        <p class="lead">The Robert Koch Institute (RKI) links pathogen genomes with notification data to detect unusual spread nationwide and in time.<sup class="gs-c"><a href="#ref-32" aria-label="Reference 32">32</a></sup></p>
+      </div>
+      <div class="gs-path" role="list" aria-label="Path of samples and data">
+        <div role="listitem"><strong>Local laboratory</strong><span>detects the pathogen and passes on the isolate</span></div>
+        <div role="listitem"><strong>Reference or consultant laboratory</strong><span>specialised typing and sequencing</span></div>
+        <div role="listitem"><strong>RKI</strong><span>merges sequences with notification data</span></div>
+        <div role="listitem"><strong>Health authorities</strong><span>investigate and act</span></div>
+      </div>
+      <p class="gs-cap">Simplified from the sample and data flow described by the RKI.<sup class="gs-c"><a href="#ref-32" aria-label="Reference 32">32</a></sup></p>
+      <div class="gs-two">
+        <div class="gs-box">
+          <h3>What the law says</h3>
+          <p>Section 13 of the Infection Protection Act (IfSG) provides for “molecular and virological surveillance”. The words “integrated genomic surveillance” do not appear there.<sup class="gs-c"><a href="#ref-37" aria-label="Reference 37">37</a></sup> According to the RKI, the term used in the Act includes genomic surveillance.<sup class="gs-c"><a href="#ref-32" aria-label="Reference 32">32</a></sup></p>
+          <ul>
+            <li>Laboratories <strong>may</strong> send isolates to specialist laboratories, together with pseudonymised case data.</li>
+            <li>The Federal Ministry of Health is empowered to make submission <strong>mandatory</strong> by regulation.</li>
+            <li>Results may be linked, under a pseudonym, to a notified case.</li>
+            <li>Human genetic analysis of the samples is prohibited.<sup class="gs-c"><a href="#ref-37" aria-label="Reference 37">37</a></sup></li>
+          </ul>
+        </div>
+        <div class="gs-box">
+          <h3>Where it stands</h3>
+          <p>The RKI began building its system in 2014 and ranks pathogens by priority. Bacteria in the top group include EHEC, <em>Listeria</em>, <em>Salmonella</em> Enteritidis and Typhimurium, tuberculosis, gonorrhoea and carbapenem-resistant Enterobacterales.<sup class="gs-c"><a href="#ref-32" aria-label="Reference 32">32</a></sup></p>
+          <p>The second action plan of the German antibiotic resistance strategy, DART 2030, continues the programme.<sup class="gs-c"><a href="#ref-38" aria-label="Reference 38">38</a></sup></p>
+          <p>Local use is uneven. In a 2023 survey of 60 local health authorities in three federal states, about half reported using it. The most common difficulties were unclear criteria for when to sequence, funding and turnaround time.<sup class="gs-c"><a href="#ref-5" aria-label="Reference 5">5</a></sup></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pt-sec" id="practice">
+    <div class="container">
+      <div class="pt-head">
+        <span class="eyebrow">Limits and good practice</span>
+        <h2>What it cannot do, and what makes it work.</h2>
+        <p class="sv-xlink"><a href="/surveillance/start">Setting up a programme where there is none yet</a></p>
+      </div>
+      <div class="gs-two">
+        <div class="gs-box plain">
+          <h3>Know the limits</h3>
+          <ul class="x">
+            <li><strong>A cluster is not proof of transmission.</strong> Similar genomes suggest a common origin. The route has to come from epidemiology.</li>
+            <li><strong>Metadata are often thin.</strong> Surveillance systems frequently collect little about exposure, which weakens every conclusion drawn from the genomes.<sup class="gs-c"><a href="#ref-6" aria-label="Reference 6">6</a></sup></li>
+            <li><strong>You only see what you sample.</strong> Which cases are tested, and which isolates are sent in, shapes the picture.</li>
+            <li><strong>Capacity is unequal.</strong> A shortage of trained bioinformatics staff, funding and supply chains hold back low- and middle-income countries in particular.<sup class="gs-c"><a href="#ref-39" aria-label="Reference 39">39</a></sup></li>
+          </ul>
+        </div>
+        <div class="gs-box plain">
+          <h3>Get the basics right</h3>
+          <ul class="c">
+            <li><strong>Decide what triggers sequencing.</strong> A German study with health authorities identified a clearly defined sampling strategy as a key factor.<sup class="gs-c"><a href="#ref-5" aria-label="Reference 5">5</a></sup></li>
+            <li><strong>Agree on method and threshold.</strong> Use a published scheme and report its version with every result.</li>
+            <li><strong>Shorten the way back.</strong> The same study names fast turnaround and the ability to interpret results.<sup class="gs-c"><a href="#ref-5" aria-label="Reference 5">5</a></sup></li>
+            <li><strong>Settle data sharing early.</strong> Agreed standards are a crucial early step,<sup class="gs-c"><a href="#ref-39" aria-label="Reference 39">39</a></sup> and expert groups recommend hub-and-spoke models to build capacity.<sup class="gs-c"><a href="#ref-40" aria-label="Reference 40">40</a></sup></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="gs-pt">
+    <div class="container">
+      <div class="gs-pt-card">
+        <img src="/assets/img/PhyloTrace_3d.webp" width="865" height="994" alt="" loading="lazy" />
+        <div>
+          <h2>Doing this in your own laboratory</h2>
+          <p>PhyloTrace is our open-source platform for the steps after assembly: cgMLST typing, resistance and virulence screening, and trees, maps and epidemic curves alongside your own metadata. It runs on your own hardware, without programming.</p>
+          <p class="ruo">For research use only. Not a medical device.</p>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn-light" href="/phylotrace">About PhyloTrace</a>
+          <a class="btn btn-outline-light" href="/contact?src=surveillance">Ask us a question</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pt-sec" id="references">
+    <div class="container">
+      <div class="pt-head">
+        <span class="eyebrow">References</span>
+        <h2>Sources</h2>
+        <p>Last reviewed on 22 December 2026. Found an error or a newer source? <a href="/contact?src=surveillance">Tell us</a>. This page is general information and not medical or legal advice.</p>
+      </div>
+      <ol class="gs-refs">
+        <li id="ref-1">GBD 2019 Antimicrobial Resistance Collaborators. Global mortality associated with 33 bacterial pathogens in 2019: a systematic analysis for the Global Burden of Disease Study 2019. <em>Lancet</em> 2022;400:2221–2248. <a href="https://doi.org/10.1016/S0140-6736(22)02185-7" target="_blank" rel="noopener">doi:10.1016/S0140-6736(22)02185-7</a></li>
+        <li id="ref-2">World Health Organization. WHO warns of widespread resistance to common antibiotics worldwide. News release on the <em>Global antibiotic resistance surveillance report 2025</em>, 13 October 2025. <a href="https://www.who.int/news/item/13-10-2025-who-warns-of-widespread-resistance-to-common-antibiotics-worldwide" target="_blank" rel="noopener">who.int</a>. Accessed 22 December 2026.</li>
+        <li id="ref-3">World Health Organization. Unsafe food causes 866 million illnesses and 1.5 million deaths annually, young children at highest risk. News release, 4 June 2026. <a href="https://www.who.int/news/item/04-06-2026-unsafe-food-causes-866-million-illnesses-and-1.5-million-deaths-annually--young-children-at-highest-risk" target="_blank" rel="noopener">who.int</a>. Accessed 22 December 2026.</li>
+        <li id="ref-4">GBD 2021 Antimicrobial Resistance Collaborators. Global burden of bacterial antimicrobial resistance 1990–2021: a systematic analysis with forecasts to 2050. <em>Lancet</em> 2024;404:1199–1226. <a href="https://doi.org/10.1016/S0140-6736(24)01867-1" target="_blank" rel="noopener">doi:10.1016/S0140-6736(24)01867-1</a></li>
+        <li id="ref-5">Bludau A, Jack A, Fischer N, et al. Use of integrated genomic surveillance by local public health authorities: recommendations based on a mixed-methods study of current adoption, applications and success factors, Germany, 2023. <em>Euro Surveill</em> 2025;30(13):2400508. <a href="https://doi.org/10.2807/1560-7917.ES.2025.30.13.2400508" target="_blank" rel="noopener">doi:10.2807/1560-7917.ES.2025.30.13.2400508</a></li>
+        <li id="ref-6">Reichert F, Perry M, Sandfort M, et al. Surveillance of antibiotic-resistant bacteria integrating whole genome sequencing and epidemiological information – a global, systematic review, 2012–2023. <em>Antimicrob Resist Infect Control</em> 2026;15. <a href="https://doi.org/10.1186/s13756-026-01821-9" target="_blank" rel="noopener">doi:10.1186/s13756-026-01821-9</a></li>
+        <li id="ref-7">Maiden MCJ, Bygraves JA, Feil E, et al. Multilocus sequence typing: a portable approach to the identification of clones within populations of pathogenic microorganisms. <em>Proc Natl Acad Sci USA</em> 1998;95(6):3140–3145. <a href="https://pubmed.ncbi.nlm.nih.gov/9501229/" target="_blank" rel="noopener">PubMed 9501229</a></li>
+        <li id="ref-8">Coipan CE, Dallman TJ, Brown D, et al. Concordance of SNP- and allele-based typing workflows in the context of a large-scale international <em>Salmonella</em> Enteritidis outbreak investigation. <em>Microb Genom</em> 2020;6(3):000318. <a href="https://doi.org/10.1099/mgen.0.000318" target="_blank" rel="noopener">doi:10.1099/mgen.0.000318</a></li>
+        <li id="ref-9">Van Walle I, Björkman JT, Cormican M, et al. Retrospective validation of whole genome sequencing-enhanced surveillance of listeriosis in Europe, 2010 to 2015. <em>Euro Surveill</em> 2018;23(33):1700798. <a href="https://doi.org/10.2807/1560-7917.ES.2018.23.33.1700798" target="_blank" rel="noopener">doi:10.2807/1560-7917.ES.2018.23.33.1700798</a></li>
+        <li id="ref-10">Halbedel S, Wilking H, Holzer A, et al. Large nationwide outbreak of invasive listeriosis associated with blood sausage, Germany, 2018–2019. <em>Emerg Infect Dis</em> 2020;26(7). <a href="https://doi.org/10.3201/eid2607.200225" target="_blank" rel="noopener">doi:10.3201/eid2607.200225</a></li>
+        <li id="ref-11">Deneke C, Uelze L, Brendebach H, Tausch SH, Malorny B. Decentralized investigation of bacterial outbreaks based on hashed cgMLST. <em>Front Microbiol</em> 2021;12:649517. <a href="https://doi.org/10.3389/fmicb.2021.649517" target="_blank" rel="noopener">doi:10.3389/fmicb.2021.649517</a></li>
+        <li id="ref-12">Feldgarden M, Brover V, Gonzalez-Escalona N, et al. AMRFinderPlus and the Reference Gene Catalog facilitate examination of the genomic links among antimicrobial resistance, stress response, and virulence. <em>Sci Rep</em> 2021;11:12728. <a href="https://doi.org/10.1038/s41598-021-91456-0" target="_blank" rel="noopener">doi:10.1038/s41598-021-91456-0</a></li>
+        <li id="ref-13">Lam MMC, Wick RR, Watts SC, et al. A genomic surveillance framework and genotyping tool for <em>Klebsiella pneumoniae</em> and its related species complex. <em>Nat Commun</em> 2021;12:4188. <a href="https://doi.org/10.1038/s41467-021-24448-3" target="_blank" rel="noopener">doi:10.1038/s41467-021-24448-3</a></li>
+        <li id="ref-14">European Centre for Disease Prevention and Control. Risk assessment: emergence of hypervirulent <em>Klebsiella pneumoniae</em> ST23 carrying carbapenemase genes in the EU/EEA. First update, 14 February 2024. <a href="https://www.ecdc.europa.eu/en/publications-data/risk-assessment-emergence-hypervirulent-klebsiella-pneumoniae-eu-eea" target="_blank" rel="noopener">ecdc.europa.eu</a>. Accessed 22 December 2026.</li>
+        <li id="ref-15">NIHR Global Health Research Unit on Genomic Surveillance of AMR. Whole-genome sequencing as part of national and international surveillance programmes for antimicrobial resistance: a roadmap. <em>BMJ Glob Health</em> 2020;5(11):e002244. <a href="https://doi.org/10.1136/bmjgh-2019-002244" target="_blank" rel="noopener">doi:10.1136/bmjgh-2019-002244</a></li>
+        <li id="ref-16">Ellington MJ, Ekelund O, Aarestrup FM, et al. The role of whole genome sequencing in antimicrobial susceptibility testing of bacteria: report from the EUCAST Subcommittee. <em>Clin Microbiol Infect</em> 2017;23(1):2–22. <a href="https://doi.org/10.1016/j.cmi.2016.11.012" target="_blank" rel="noopener">doi:10.1016/j.cmi.2016.11.012</a></li>
+        <li id="ref-17">World Health Organization. <em>WHO bacterial priority pathogens list, 2024</em>. <a href="https://www.who.int/publications/i/item/9789240093461" target="_blank" rel="noopener">who.int</a>. Accessed 22 December 2026.</li>
+        <li id="ref-18">Jackson BR, Tarr C, Strain E, et al. Implementation of nationwide real-time whole-genome sequencing to enhance listeriosis outbreak detection and investigation. <em>Clin Infect Dis</em> 2016;63(3):380–386. <a href="https://doi.org/10.1093/cid/ciw242" target="_blank" rel="noopener">doi:10.1093/cid/ciw242</a></li>
+        <li id="ref-19">Snitkin ES, Zelazny AM, Thomas PJ, et al. Tracking a hospital outbreak of carbapenem-resistant <em>Klebsiella pneumoniae</em> with whole-genome sequencing. <em>Sci Transl Med</em> 2012;4(148):148ra116. <a href="https://doi.org/10.1126/scitranslmed.3004129" target="_blank" rel="noopener">doi:10.1126/scitranslmed.3004129</a></li>
+        <li id="ref-20">Sundermann AJ, et al. Genomic surveillance for enhanced healthcare outbreak detection and control. <em>medRxiv</em> 2024 (source of the figures shown). <a href="https://doi.org/10.1101/2024.09.19.24313985" target="_blank" rel="noopener">doi:10.1101/2024.09.19.24313985</a>. Peer-reviewed version: <em>Clin Infect Dis</em> 2025. <a href="https://doi.org/10.1093/cid/ciaf216" target="_blank" rel="noopener">doi:10.1093/cid/ciaf216</a></li>
+        <li id="ref-21">Sandfort M, Eisfeld J, Hans JB, et al. International spread or local outbreak? Epidemiologic analyses of transmission patterns of NDM-1-producing <em>Klebsiella pneumoniae</em> based on genomic surveillance data, Germany, January 2022 to February 2023. <em>Euro Surveill</em> 2026;31(1):2500378. <a href="https://doi.org/10.2807/1560-7917.ES.2026.31.1.2500378" target="_blank" rel="noopener">doi:10.2807/1560-7917.ES.2026.31.1.2500378</a></li>
+        <li id="ref-22">Price V, Ngwira LG, Lewis JM, et al. A systematic review of economic evaluations of whole-genome sequencing for the surveillance of bacterial pathogens. <em>Microb Genom</em> 2023;9(2):000947. <a href="https://doi.org/10.1099/mgen.0.000947" target="_blank" rel="noopener">doi:10.1099/mgen.0.000947</a></li>
+        <li id="ref-23">One Health High-Level Expert Panel (OHHLEP), Adisasmito WB, Almuhairi S, et al. One Health: a new definition for a sustainable and healthy future. <em>PLoS Pathog</em> 2022;18(6):e1010537. <a href="https://doi.org/10.1371/journal.ppat.1010537" target="_blank" rel="noopener">doi:10.1371/journal.ppat.1010537</a></li>
+        <li id="ref-24">Muloi DM, Jauneikaite E, Anjum MF, et al. Exploiting genomics for antimicrobial resistance surveillance at One Health interfaces. <em>Lancet Microbe</em> 2023;4(12):e1056–e1062. <a href="https://doi.org/10.1016/S2666-5247(23)00284-7" target="_blank" rel="noopener">doi:10.1016/S2666-5247(23)00284-7</a></li>
+        <li id="ref-25">Hock L, Luiken R, Valério E, et al. Integrating AMR surveillance into wastewater monitoring systems in 2025: a position on the implementation of Article 17 of the Urban Wastewater Treatment Directive (UWWTD). <em>Euro Surveill</em> 2026;31(3):2500289. <a href="https://doi.org/10.2807/1560-7917.ES.2026.31.3.2500289" target="_blank" rel="noopener">doi:10.2807/1560-7917.ES.2026.31.3.2500289</a></li>
+        <li id="ref-26">Nadon C, Van Walle I, Gerner-Smidt P, et al. PulseNet International: vision for the implementation of whole genome sequencing (WGS) for global food-borne disease surveillance. <em>Euro Surveill</em> 2017;22(23):30544. <a href="https://doi.org/10.2807/1560-7917.ES.2017.22.23.30544" target="_blank" rel="noopener">doi:10.2807/1560-7917.ES.2017.22.23.30544</a></li>
+        <li id="ref-27">World Health Organization. International Pathogen Surveillance Network (IPSN). <a href="https://www.who.int/initiatives/international-pathogen-surveillance-network" target="_blank" rel="noopener">who.int</a>. Accessed 22 December 2026.</li>
+        <li id="ref-28">European Food Safety Authority. Whole genome sequencing in foodborne outbreaks. <a href="https://www.efsa.europa.eu/en/topics/topic/molecular-typing" target="_blank" rel="noopener">efsa.europa.eu</a>. Accessed 22 December 2026.</li>
+        <li id="ref-29">Kohlenberg A, Linkevicius M, Alm E, et al. From structured surveys to outbreak investigations: advancing genomic surveillance of carbapenem-resistant Enterobacterales within the European Antimicrobial Resistance Genes Surveillance Network. <em>Front Public Health</em> 2025;13:1671769. <a href="https://doi.org/10.3389/fpubh.2025.1671769" target="_blank" rel="noopener">doi:10.3389/fpubh.2025.1671769</a></li>
+        <li id="ref-30">U.S. Food and Drug Administration. GenomeTrakr fast facts. <a href="https://www.fda.gov/food/whole-genome-sequencing-wgs-program/genometrakr-fast-facts" target="_blank" rel="noopener">fda.gov</a>. Accessed 22 December 2026.</li>
+        <li id="ref-31">National Center for Biotechnology Information. About the NCBI Pathogen Detection system. <a href="https://ncbi.nlm.nih.gov/pathogens/about/" target="_blank" rel="noopener">ncbi.nlm.nih.gov</a>. Accessed 22 December 2026.</li>
+        <li id="ref-32">Robert Koch Institute. Integrated Genomic Surveillance (IGS). <a href="https://www.rki.de/EN/Topics/Research-and-data/Surveillance-panel/IGS/integrated-genomic-surveillance-node.html" target="_blank" rel="noopener">rki.de</a>. Accessed 22 December 2026.</li>
+        <li id="ref-33">Carter LL, Yu MA, Sacks JA, et al. Global genomic surveillance strategy for pathogens with pandemic and epidemic potential 2022–2032. <em>Bull World Health Organ</em> 2022;100(4):239–239A. <a href="https://doi.org/10.2471/BLT.22.288220" target="_blank" rel="noopener">doi:10.2471/BLT.22.288220</a></li>
+        <li id="ref-34">World Health Organization. World leaders commit to decisive action on antimicrobial resistance. News release, 26 September 2024. <a href="https://www.who.int/news/item/26-09-2024-world-leaders-commit-to-decisive-action-on-antimicrobial-resistance" target="_blank" rel="noopener">who.int</a>. Accessed 22 December 2026.</li>
+        <li id="ref-35">World Health Organization. The World Health Assembly adopts updated Global Action Plan on Antimicrobial Resistance (2026–2036). News release, 25 May 2026. <a href="https://www.who.int/news/item/25-05-2026-the-world-health-assembly-adopts-updated-global-action-plan-on-antimicrobial-resistance-(2026-2036)" target="_blank" rel="noopener">who.int</a>. Accessed 22 December 2026.</li>
+        <li id="ref-36">Commission Implementing Regulation (EU) 2025/179 on the collection and transmission of molecular analytical data within the frame of epidemiological investigations of food-borne outbreaks in accordance with Directive 2003/99/EC. <a href="https://eur-lex.europa.eu/eli/reg_impl/2025/179/oj" target="_blank" rel="noopener">EUR-Lex</a>. Accessed 22 December 2026.</li>
+        <li id="ref-37">Infektionsschutzgesetz (IfSG), § 13 Weitere Formen der epidemiologischen Überwachung; Verordnungsermächtigung. <a href="https://www.gesetze-im-internet.de/ifsg/__13.html" target="_blank" rel="noopener">gesetze-im-internet.de</a> (in German). Accessed 22 December 2026.</li>
+        <li id="ref-38">Bundesministerium für Gesundheit. 2. Aktionsplan zur DART 2030, 2026–2028. <a href="https://www.bundesgesundheitsministerium.de/fileadmin/Dateien/3_Downloads/A/Antibiotika-Resistenz-Strategie/2._Aktionsplan_DART_2030.pdf" target="_blank" rel="noopener">bundesgesundheitsministerium.de</a> (PDF, in German). Accessed 22 December 2026.</li>
+        <li id="ref-39">Baker KS, Jauneikaite E, Hopkins KL, et al. Genomics for public health and international surveillance of antimicrobial resistance. <em>Lancet Microbe</em> 2023;4(12). <a href="https://doi.org/10.1016/S2666-5247(23)00283-5" target="_blank" rel="noopener">doi:10.1016/S2666-5247(23)00283-5</a></li>
+        <li id="ref-40">Jauneikaite E, Baker KS, Nunn JG, et al. Genomics for antimicrobial resistance surveillance to support infection prevention and control in health-care facilities. <em>Lancet Microbe</em> 2023;4(12):e1040–e1046. <a href="https://doi.org/10.1016/S2666-5247(23)00282-3" target="_blank" rel="noopener">doi:10.1016/S2666-5247(23)00282-3</a></li>
+      </ol>
+    </div>
+  </section>
+
+  </main>
+
+  <!-- shell:footer -->
+  <footer class="sv-footer">
+    <div class="sv-wrap">
+      <div class="sv-foot">
+        <div class="who">
+          <p class="nm">Bacterial Surveillance</p>
+          <p>A free reference for everyone who tracks bacterial infections. Operated by <a href="/">Liora Bioinformatics</a>, the maker of the analysis software <a href="/phylotrace">PhyloTrace</a>.</p>
+          <p><a href="/contact?src=surveillance">Report an error or suggest a source</a></p>
+        </div>
+        <div><h2>Guide</h2><ul class="two"><li><a href="/surveillance/guide/question">1. Define the question</a></li><li><a href="/surveillance/guide/partners">2. Find your partners</a></li><li><a href="/surveillance/guide/sampling">3. Plan the sampling</a></li><li><a href="/surveillance/guide/isolate">4. Isolate and prepare</a></li><li><a href="/surveillance/guide/sequencing">5. Sequence</a></li><li><a href="/surveillance/guide/quality">6. Assemble and check</a></li><li><a href="/surveillance/guide/typing">7. Type and screen</a></li><li><a href="/surveillance/guide/interpretation">8. Interpret clusters</a></li><li><a href="/surveillance/guide/action">9. Act and inform</a></li><li><a href="/surveillance/guide/sharing">10. Share and learn</a></li></ul></div>
+        <div><h2>Look up</h2><ul><li><a href="/surveillance/overview">Overview</a></li><li><a href="/surveillance/species">Species catalogue</a></li><li><a href="/surveillance/tools">Tools</a></li><li><a href="/surveillance/contacts">Contacts</a></li><li><a href="/surveillance/glossary">Glossary</a></li></ul></div>
+        <div><h2>Platform</h2><ul><li><a href="/surveillance/start">Set up a programme</a></li><li><a href="/surveillance/learn">Learn</a></li><li><a href="/surveillance/about">About and editorial policy</a></li><li><a href="/privacy">Privacy policy</a></li><li><a href="/impressum">Impressum</a></li></ul></div>
+      </div>
+      <p class="legal">General information, not medical or legal advice. National rules and your reference laboratory take precedence.</p>
+    </div>
+  </footer>
+  <dialog class="sv-dialog" id="sv-search" aria-label="Search the platform">
+    <form method="dialog" class="top"><label class="sv-sr" for="sv-q">Search the platform</label>
+      <input id="sv-q" type="search" autocomplete="off" spellcheck="false" placeholder="Species, step, tool or term" />
+      <button type="submit" aria-label="Close search">Close</button></form>
+    <p class="st" role="status" aria-live="polite"></p>
+    <ul></ul>
+  </dialog>
+<!-- /shell -->
+  <script src="/assets/js/surveillance.js"></script>
+  <script src="/assets/js/pt-toc.js"></script>
+  <script src="/assets/js/genomic-surveillance.js"></script>
+</body>
+
+</html>

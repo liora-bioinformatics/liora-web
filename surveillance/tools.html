@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<!-- Written by tools/surveillance/build.py. Edit tools/surveillance/, not this file. -->
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self';" />
+  <title>Tools | Bacterial Surveillance</title>
+  <meta name="description" content="A directory of software for bacterial genomic surveillance: read quality, assembly, quality control, typing, resistance screening, trees and visualisation, with licences and what each one is for." />
+  <link rel="icon" href="/assets/img/surveillance-icon.svg" type="image/svg+xml" />
+  <link rel="canonical" href="https://liora-bioinformatics.com/surveillance/tools" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Bacterial Surveillance" />
+  <meta property="og:url" content="https://liora-bioinformatics.com/surveillance/tools" />
+  <meta property="og:title" content="Tools" />
+  <meta property="og:description" content="A directory of software for bacterial genomic surveillance: read quality, assembly, quality control, typing, resistance screening, trees and visualisation, with licences and what each one is for." />
+  <meta property="og:image" content="https://liora-bioinformatics.com/assets/img/home-share.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+  <link rel="stylesheet" href="/assets/css/surveillance.css" />
+</head>
+
+<body class="sv sv-nojs">
+  <a class="sv-skip" href="#main">Skip to content</a>
+  <header class="sv-header">
+    <div class="sv-bar">
+      <a class="sv-brand" href="/surveillance/"><svg class="mark" viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#0b2545"/><path d="M12 27L19 18L29 13M19 18L27 28" stroke="#7fd3a4" stroke-width="2" fill="none"/><circle cx="12" cy="27" r="3.6" fill="#7fb2e8"/><circle cx="19" cy="18" r="4.6" fill="#7fd3a4"/><circle cx="29" cy="13" r="3.2" fill="#fff"/><circle cx="27" cy="28" r="3.2" fill="#f0a06b"/></svg><span><b>Bacterial Surveillance</b><small>by Liora Bioinformatics</small></span></a>
+      <nav aria-label="Platform">
+        <ul class="sv-nav" id="sv-nav">
+          <li><a href="/surveillance/overview">Overview</a></li>
+          <li><a href="/surveillance/guide/">Guide</a></li>
+          <li><a href="/surveillance/start">Set up</a></li>
+          <li><a href="/surveillance/species">Species</a></li>
+          <li><a href="/surveillance/tools" aria-current="page">Tools</a></li>
+          <li><a href="/surveillance/contacts">Contacts</a></li>
+          <li><a href="/surveillance/learn">Learn</a></li>
+        </ul>
+      </nav>
+      <button type="button" class="sv-search-btn" data-search hidden><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Search</span></button>
+      <button type="button" class="sv-burger" aria-label="Menu" aria-expanded="false" aria-controls="sv-nav"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+<main id="main" tabindex="-1">
+  <div class="sv-top"><div class="sv-wrap"><nav class="sv-crumbs" aria-label="Breadcrumb"><ol><li><a href="/surveillance/">Home</a></li><li aria-current="page">Tools</li></ol></nav>
+    <h1>Tools</h1><p class="lead">Software for every step of the chain, listed by task. Licences are named because they decide what you may do with the results, in particular in a commercial or service setting.</p></div></div>
+  <div class="sv-wrap sv-page">
+<p>This list is a starting point, not a recommendation of one tool over another. Which tool fits depends on your species, your volume and the people who will run it. Judge every entry by the same three questions: is it maintained, does its licence allow what you intend, and do the laboratories you compare results with use it.</p>
+    <p class="sv-caveat">Licences change. The licence shown is the one the project stated when this page was last checked, and it is not legal advice. Read the project's own terms before you build a service on it. One entry, PhyloTrace, is made by the operator of this site; it is listed under the same criteria as the rest.</p>
+
+    <div class="sv-filter" id="tool-filter" hidden><div class="chips" role="group" aria-label="Task"><button type="button" data-f="reads" aria-pressed="false">Read quality</button><button type="button" data-f="assembly" aria-pressed="false">Assembly</button><button type="button" data-f="qc" aria-pressed="false">Genome check</button><button type="button" data-f="typing" aria-pressed="false">Typing</button><button type="button" data-f="amr" aria-pressed="false">Resistance and virulence</button><button type="button" data-f="tree" aria-pressed="false">Trees and clusters</button><button type="button" data-f="viz" aria-pressed="false">Visualisation</button><button type="button" data-f="pipeline" aria-pressed="false">Whole pipeline</button></div><label><span>How you use it</span><select><option value="">Any</option><option value="cmd">Command line, free</option><option value="desktop">Desktop program, free</option><option value="web">Web service, free account</option><option value="commercial">Commercial licence</option></select></label><p role="status" aria-live="polite"></p></div>
+<ul class="sv-tools" id="tool-list">
+<li data-step="reads" data-use="cmd"><h3><a href="https://github.com/OpenGene/fastp" target="_blank" rel="noopener">fastp</a></h3><p>Trims adapters and low-quality ends of short reads and writes a report.</p><dl><div><dt>Use</dt><dd>Command line, free</dd></div><div><dt>Licence</dt><dd>MIT</dd></div></dl></li>
+<li data-step="reads" data-use="cmd"><h3><a href="https://www.bioinformatics.babraham.ac.uk/projects/fastqc/" target="_blank" rel="noopener">FastQC</a></h3><p>Looks at raw reads and flags the usual problems, such as adapter content and quality drops.</p><dl><div><dt>Use</dt><dd>Command line, free</dd></div><div><dt>Licence</dt><dd>GPL</dd></div></dl></li>
+<li data-step="reads" data-use="cmd"><h3><a href="https://seqera.io/multiqc/" target="_blank" rel="noopener">MultiQC</a></h3><p>Collects the reports of many samples and tools into one page, which makes outliers easy to see.</p><dl><div><dt>Use</dt><dd>Command line, free</dd></div><div><dt>Licence</dt><dd>GPL-3.0</dd></div></dl></li>
+<li data-step="qc" data-use="cmd"><h3><a href="https://ccb.jhu.edu/software/kraken2/" target="_blank" rel="noopener">Kraken2</a></h3><p>Assigns reads to taxa, so you notice when a sample is not the species you expected.</p><dl><div><dt>Use</dt><dd>Command line, free</dd></div><div><dt>Licence</dt><dd>GPL-3.0</dd></div></dl></li>
+<li data-step="qc" data-use="cmd"><h3><a href="https://github.com/OLC-Bioinformatics/ConFindr" target="_blank" rel="noopener">ConFindr</a></h3><p>Finds contamination with a second strain of the same species, which taxonomic tools miss.</p><dl><div><dt>Use</dt><dd>Command line, free</dd></div><div><dt>Licence</dt><dd>MIT</dd></div></dl></li>
+<li data-step="qc" data-use="cmd"><h3><a href="https://github.com/chklovski/CheckM2" target="_blank" rel="noopener">CheckM2</a></h3><p>Estimates how complete and how contaminated an assembly is.</p><dl><div><dt>Use</dt><dd>Command line, free</dd></div><div><dt>Licence</dt><dd>GPL-3.0</dd></div></dl></li>
+<li data-step="qc" data-use="cmd"><h3><a href="https://quast.sourceforge.net/" target="_blank" rel="noopener">QUAST</a></h3><p>Reports assembly size, number of contigs, N50 and related numbers.</p><dl><div><dt>Use</dt><dd>Command line, free</dd></div><div><dt>Licence</dt><dd>custom, free for academic use</dd></div></dl></li>
+<li data-step="assembly" data-use="cmd"><h3><a href="https://github.com/ablab/spades" target="_blank" rel="noopener">SPAdes</a></h3><p>Assembles short reads; widely used for bacterial isolates.</p><dl><div><dt>Use</dt><dd>Command line, free</dd></div><div><dt>Licence</dt><dd>GPL-2.0</dd></div></dl></li>
+<li data-step="assembly" data-use="cmd"><h3><a href="https://github.com/ncbi/SKESA" target="_blank" rel="noopener">SKESA</a></h3><p>Fast, conservative short-read assembler used in public health pipelines.</p><dl><div><dt>Use</dt><dd>Command line, free</dd></div><div><dt>Licence</dt><dd>public domain</dd></div></dl></li>
+<li data-step="assembly" data-use="cmd"><h3><a href="https://github.com/tseemann/shovill" target="_blank" rel="noopener">Shovill</a></h3><p>Wraps SPAdes or SKESA with the usual pre- and post-processing steps.</p><dl><div><dt>Use</dt><dd>Command line, free</dd></div><div><dt>Licence</dt><dd>GPL-2.0</dd></div></dl></li>
+<li data-step="assembly" data-use="cmd"><h3><a href="https://github.com/mikolmogorov/Flye" target="_blank" rel="noopener">Flye</a></h3><p>Assembles long reads from nanopore or PacBio data.</p><dl><div><dt>Use</dt><dd>Command line, free</dd></div><div><dt>Licence</dt><dd>BSD-3-Clause</dd></div></dl></li>
+<li data-step="assembly" data-use="cmd"><h3><a href="https://github.com/rrwick/Autocycler" target="_blank" rel="noopener">Autocycler</a></h3><p>Builds a consensus long-read assembly from several assemblers to reduce single-tool errors.</p><dl><div><dt>Use</dt><dd>Command line, free</dd></div><div><dt>Licence</dt><dd>GPL-3.0</dd></div></dl></li>
+<li data-step="assembly" data-use="cmd"><h3><a href="https://github.com/rrwick/Unicycler" target="_blank" rel="noopener">Unicycler</a></h3><p>Assembles short reads alone or short and long reads together.</p><dl><div><dt>Use</dt><dd>Command line, free</dd></div><div><dt>Licence</dt><dd>GPL-3.0</dd></div></dl></li>
+<li data-step="assembly" data-use="cmd"><h3><a href="https://github.com/nanoporetech/medaka" target="_blank" rel="noopener">medaka</a></h3><p>Polishes nanopore assemblies with a trained model.</p><dl><div><dt>Use</dt><dd>Command line, free</dd></div><div><dt>Licence</dt><dd>Oxford Nanopore Technologies licence</dd></div></dl></li>
+<li data-step="typing" data-use="cmd"><h3><a href="https://github.com/tseemann/mlst" target="_blank" rel="noopener">mlst</a></h3><p>Calls classical seven-gene MLST from assemblies against PubMLST schemes.</p><dl><div><dt>Use</dt><dd>Command line, free</dd></div><div><dt>Licence</dt><dd>GPL-2.0</dd></div></dl></li>
+<li data-step="typing" data-use="cmd"><h3><a href="https://github.com/B-UMMI/chewBBACA" target="_blank" rel="noopener">chewBBACA</a></h3><p>Creates and calls cgMLST and wgMLST schemes, and runs behind Chewie-NS.</p><dl><div><dt>Use</dt><dd>Command line, free</dd></div><div><dt>Licence</dt><dd>GPL-3.0</dd></div></dl></li>
+<li data-step="typing" data-use="cmd"><h3><a href="https://github.com/bvalot/pyMLST" target="_blank" rel="noopener">pyMLST</a></h3><p>Calls cgMLST and wgMLST from assemblies and keeps the results in a local database.</p><dl><div><dt>Use</dt><dd>Command line, free</dd></div><div><dt>Licence</dt><dd>GPL-3.0</dd></div></dl></li>
+<li data-step="tree" data-use="cmd"><h3><a href="https://github.com/tseemann/cgmlst-dists" target="_blank" rel="noopener">cgmlst-dists</a></h3><p>Turns a table of allele calls into a pairwise distance matrix.</p><dl><div><dt>Use</dt><dd>Command line, free</dd></div><div><dt>Licence</dt><dd>GPL-3.0</dd></div></dl></li>
+<li data-step="typing" data-use="cmd"><h3><a href="https://github.com/tseemann/snippy" target="_blank" rel="noopener">Snippy</a></h3><p>Finds single-nucleotide variants against a reference and builds a core alignment.</p><dl><div><dt>Use</dt><dd>Command line, free</dd></div><div><dt>Licence</dt><dd>GPL-2.0</dd></div></dl></li>
+<li data-step="typing" data-use="cmd"><h3><a href="https://github.com/CFSAN-Biostatistics/snp-pipeline" target="_blank" rel="noopener">CFSAN SNP Pipeline</a></h3><p>Reference-based SNP pipeline developed for food-borne outbreak work.</p><dl><div><dt>Use</dt><dd>Command line, free</dd></div><div><dt>Licence</dt><dd>BSD</dd></div></dl></li>
+<li data-step="tree" data-use="cmd"><h3><a href="https://iqtree.org/" target="_blank" rel="noopener">IQ-TREE</a></h3><p>Builds maximum-likelihood phylogenies with model selection and branch support.</p><dl><div><dt>Use</dt><dd>Command line, free</dd></div><div><dt>Licence</dt><dd>GPL-2.0</dd></div></dl></li>
+<li data-step="tree" data-use="cmd"><h3><a href="https://github.com/nickjcroucher/gubbins" target="_blank" rel="noopener">Gubbins</a></h3><p>Masks recombined regions before a tree is built from a core alignment.</p><dl><div><dt>Use</dt><dd>Command line, free</dd></div><div><dt>Licence</dt><dd>GPL-2.0</dd></div></dl></li>
+<li data-step="amr" data-use="cmd"><h3><a href="https://github.com/ncbi/amr" target="_blank" rel="noopener">AMRFinderPlus</a></h3><p>Screens for resistance, stress and virulence genes, and for point mutations in the species it curates.</p><dl><div><dt>Use</dt><dd>Command line, free</dd></div><div><dt>Licence</dt><dd>public domain</dd></div></dl></li>
+<li data-step="amr" data-use="web"><h3><a href="https://genepi.food.dtu.dk/resfinder" target="_blank" rel="noopener">ResFinder</a></h3><p>Finds acquired resistance genes and chromosomal mutations; web service and command line.</p><dl><div><dt>Use</dt><dd>Web service, free account</dd></div><div><dt>Licence</dt><dd>Apache-2.0</dd></div></dl></li>
+<li data-step="amr" data-use="web"><h3><a href="https://card.mcmaster.ca/" target="_blank" rel="noopener">RGI and CARD</a></h3><p>Predicts the resistome against a curated ontology. Commercial use needs written permission.</p><dl><div><dt>Use</dt><dd>Web service, free account</dd></div><div><dt>Licence</dt><dd>see the CARD terms of use</dd></div></dl></li>
+<li data-step="amr" data-use="cmd"><h3><a href="https://github.com/tseemann/abricate" target="_blank" rel="noopener">ABRicate</a></h3><p>Mass screening of assemblies against several gene databases at once.</p><dl><div><dt>Use</dt><dd>Command line, free</dd></div><div><dt>Licence</dt><dd>GPL-2.0</dd></div></dl></li>
+<li data-step="amr" data-use="cmd"><h3><a href="https://kleborate.readthedocs.io/" target="_blank" rel="noopener">Kleborate</a></h3><p>Typing, virulence and resistance for the Klebsiella pneumoniae species complex.</p><dl><div><dt>Use</dt><dd>Command line, free</dd></div><div><dt>Licence</dt><dd>GPL-3.0</dd></div></dl></li>
+<li data-step="amr" data-use="cmd"><h3><a href="https://github.com/pha4ge/hAMRonization" target="_blank" rel="noopener">hAMRonization</a></h3><p>Brings the output of different resistance tools into one shared format.</p><dl><div><dt>Use</dt><dd>Command line, free</dd></div><div><dt>Licence</dt><dd>LGPL-3.0</dd></div></dl></li>
+<li data-step="amr" data-use="cmd"><h3><a href="https://github.com/jodyphelan/TBProfiler" target="_blank" rel="noopener">TB-Profiler</a></h3><p>Lineage and drug-resistance prediction for Mycobacterium tuberculosis.</p><dl><div><dt>Use</dt><dd>Command line, free</dd></div><div><dt>Licence</dt><dd>GPL-3.0</dd></div></dl></li>
+<li data-step="typing" data-use="cmd"><h3><a href="https://github.com/phac-nml/sistr_cmd" target="_blank" rel="noopener">SISTR</a></h3><p>Predicts Salmonella serovars from assemblies.</p><dl><div><dt>Use</dt><dd>Command line, free</dd></div><div><dt>Licence</dt><dd>Apache-2.0</dd></div></dl></li>
+<li data-step="typing" data-use="cmd"><h3><a href="https://github.com/denglab/SeqSero2" target="_blank" rel="noopener">SeqSero2</a></h3><p>Salmonella serotyping from reads or assemblies.</p><dl><div><dt>Use</dt><dd>Command line, free</dd></div><div><dt>Licence</dt><dd>GPL-2.0</dd></div></dl></li>
+<li data-step="typing" data-use="cmd"><h3><a href="https://github.com/phac-nml/ectyper" target="_blank" rel="noopener">ECTyper</a></h3><p>Determines the O and H types of Escherichia coli.</p><dl><div><dt>Use</dt><dd>Command line, free</dd></div><div><dt>Licence</dt><dd>Apache-2.0</dd></div></dl></li>
+<li data-step="amr" data-use="cmd"><h3><a href="https://pypi.org/project/mob-suite/" target="_blank" rel="noopener">MOB-suite</a></h3><p>Reconstructs and types plasmids, which matters when resistance travels on them.</p><dl><div><dt>Use</dt><dd>Command line, free</dd></div><div><dt>Licence</dt><dd>Apache-2.0</dd></div></dl></li>
+<li data-step="amr" data-use="web"><h3><a href="https://www.genomicepidemiology.org/services/" target="_blank" rel="noopener">PlasmidFinder and VirulenceFinder</a></h3><p>Web services for plasmid replicons and virulence genes.</p><dl><div><dt>Use</dt><dd>Web service, free account</dd></div><div><dt>Licence</dt><dd>Apache-2.0</dd></div></dl></li>
+<li data-step="viz" data-use="web"><h3><a href="https://pathogen.watch/" target="_blank" rel="noopener">Pathogenwatch</a></h3><p>Upload assemblies and get typing, resistance prediction and trees in the browser, with public collections.</p><dl><div><dt>Use</dt><dd>Web service, free account</dd></div><div><dt>Licence</dt><dd>free web service, free account</dd></div></dl></li>
+<li data-step="viz" data-use="web"><h3><a href="https://microreact.org/" target="_blank" rel="noopener">Microreact</a></h3><p>Shows a tree, a map and a timeline side by side, and makes a project link you can share.</p><dl><div><dt>Use</dt><dd>Web service, free account</dd></div><div><dt>Licence</dt><dd>free web service</dd></div></dl></li>
+<li data-step="viz" data-use="cmd"><h3><a href="https://github.com/achtman-lab/GrapeTree" target="_blank" rel="noopener">GrapeTree</a></h3><p>Draws minimum spanning trees of allele profiles for large data sets.</p><dl><div><dt>Use</dt><dd>Command line, free</dd></div><div><dt>Licence</dt><dd>GPL-3.0</dd></div></dl></li>
+<li data-step="viz" data-use="cmd"><h3><a href="https://github.com/nextstrain/auspice" target="_blank" rel="noopener">Auspice</a></h3><p>The viewer behind Nextstrain, for interactive phylogenies with metadata.</p><dl><div><dt>Use</dt><dd>Command line, free</dd></div><div><dt>Licence</dt><dd>AGPL-3.0</dd></div></dl></li>
+<li data-step="pipeline" data-use="desktop"><h3><a href="https://github.com/liora-bioinformatics/PhyloTrace" target="_blank" rel="noopener">PhyloTrace</a></h3><p>Desktop application for cgMLST and MLST typing, resistance screening, trees, maps and epidemic curves. Made by the operator of this site. For research use only.</p><dl><div><dt>Use</dt><dd>Desktop program, free</dd></div><div><dt>Licence</dt><dd>GPL-3.0</dd></div></dl></li>
+<li data-step="pipeline" data-use="cmd"><h3><a href="https://bactopia.github.io/" target="_blank" rel="noopener">Bactopia</a></h3><p>Nextflow pipeline that runs the usual steps from reads to typing and resistance.</p><dl><div><dt>Use</dt><dd>Command line, free</dd></div><div><dt>Licence</dt><dd>MIT</dd></div></dl></li>
+<li data-step="pipeline" data-use="cmd"><h3><a href="https://gitlab.com/bfr_bioinformatics/AQUAMIS" target="_blank" rel="noopener">AQUAMIS</a></h3><p>Assembly and quality pipeline written for official food and veterinary laboratories.</p><dl><div><dt>Use</dt><dd>Command line, free</dd></div><div><dt>Licence</dt><dd>BSD-3-Clause</dd></div></dl></li>
+<li data-step="pipeline" data-use="commercial"><h3><a href="https://www.ridom.de/" target="_blank" rel="noopener">MBioSEQ Ridom Typer</a></h3><p>Commercial desktop software for assembly, quality control, cgMLST and resistance screening. Formerly SeqSphere+.</p><dl><div><dt>Use</dt><dd>Commercial licence</dd></div><div><dt>Licence</dt><dd>commercial, time-limited licence</dd></div></dl></li>
+</ul>
+
+    <h2>Choosing between them</h2>
+    <ul class="sv-list">
+      <li><b>Follow your comparison partners.</b> Reproducibility between laboratories depends more on using the same schema and software than on which of them is best; an inter-laboratory study of seventeen laboratories found both shaped cluster detection.<sup class="sv-c"><a href="#ref-1" aria-label="Reference 1">1</a></sup></li>
+      <li><b>Record versions.</b> Tool version, database version and scheme version belong in every result. Different assemblers on the same reads produced differences of up to 150 single-nucleotide variants in one study.<sup class="sv-c"><a href="#ref-2" aria-label="Reference 2">2</a></sup></li>
+      <li><b>Prefer what a pipeline already wires together</b> if you have no bioinformatics staff. A chain of twelve tools maintained by hand is a liability.</li>
+      <li><b>Check the terms before commercial use.</b> Some resistance databases and some typing scheme providers restrict commercial use or require written permission.<sup class="sv-c"><a href="#ref-3" aria-label="Reference 3">3</a></sup></li>
+      <li><b>Validate after every change.</b> A benchmark data set with a known answer takes an afternoon and catches silent regressions.<sup class="sv-c"><a href="#ref-4" aria-label="Reference 4">4</a></sup></li>
+    </ul>
+    <p>Most of the command-line entries can be installed from the Bioconda channel, whose package metadata was used to check the licences and home pages listed here.<sup class="sv-c"><a href="#ref-5" aria-label="Reference 5">5</a></sup></p>
+<section class="sv-related"><h2>Continue with</h2><ul><li><a href="/surveillance/guide/quality"><strong>Assemble and check</strong><span>From reads to a genome you can trust</span></a></li><li><a href="/surveillance/guide/typing"><strong>Type and screen</strong><span>The right scheme, resistance and virulence genes</span></a></li><li><a href="/surveillance/learn"><strong>Learn</strong><span>Free courses, handbooks and practice data sets</span></a></li></ul></section><section class="sv-refs" id="references"><h2>Sources</h2>
+<ol>
+<li id="ref-1">Forth LF, Malorny B, Bönn M, et al. An inter-laboratory study characterizes the impact of bioinformatic approaches on genome-based cluster detection for foodborne bacterial pathogens. <em>Front Microbiol</em> 2025;16:1629731. <a href="https://doi.org/10.3389/fmicb.2025.1629731" target="_blank" rel="noopener">doi:10.3389/fmicb.2025.1629731</a>.</li>
+<li id="ref-2">Jamin C, De Koster S, van Koeveringe S, et al. Harmonization of whole-genome sequencing for outbreak surveillance of <em>Enterobacteriaceae</em> and <em>Enterococci</em>. <em>Microb Genom</em> 2021. <a href="https://doi.org/10.1099/mgen.0.000567" target="_blank" rel="noopener">doi:10.1099/mgen.0.000567</a>.</li>
+<li id="ref-3">Comprehensive Antibiotic Resistance Database (CARD), McMaster University. About, including terms of use. <a href="https://card.mcmaster.ca/about" target="_blank" rel="noopener">card.mcmaster.ca</a>.</li>
+<li id="ref-4">Timme RE, Rand H, Shumway M, et al. Benchmark datasets for phylogenomic pipeline validation, applications for foodborne pathogen surveillance. <em>PeerJ</em> 2017;5:e3893. <a href="https://doi.org/10.7717/peerj.3893" target="_blank" rel="noopener">doi:10.7717/peerj.3893</a>.</li>
+<li id="ref-5">Bioconda. Package metadata, read on 22 December 2026. <a href="https://bioconda.github.io/" target="_blank" rel="noopener">bioconda.github.io</a>.</li>
+</ol>
+<p>Web pages read on 22 December 2026.</p></section><p class="sv-meta"><span>Sources checked: 22 December 2026</span><span>Expert review: pending</span><a href="/surveillance/about">How we work</a></p>
+  </div>
+</main>
+
+  <footer class="sv-footer">
+    <div class="sv-wrap">
+      <div class="sv-foot">
+        <div class="who">
+          <p class="nm">Bacterial Surveillance</p>
+          <p>A free reference for everyone who tracks bacterial infections. Operated by <a href="/">Liora Bioinformatics</a>, the maker of the analysis software <a href="/phylotrace">PhyloTrace</a>.</p>
+          <p><a href="/contact?src=surveillance">Report an error or suggest a source</a></p>
+        </div>
+        <div><h2>Guide</h2><ul class="two"><li><a href="/surveillance/guide/question">1. Define the question</a></li><li><a href="/surveillance/guide/partners">2. Find your partners</a></li><li><a href="/surveillance/guide/sampling">3. Plan the sampling</a></li><li><a href="/surveillance/guide/isolate">4. Isolate and prepare</a></li><li><a href="/surveillance/guide/sequencing">5. Sequence</a></li><li><a href="/surveillance/guide/quality">6. Assemble and check</a></li><li><a href="/surveillance/guide/typing">7. Type and screen</a></li><li><a href="/surveillance/guide/interpretation">8. Interpret clusters</a></li><li><a href="/surveillance/guide/action">9. Act and inform</a></li><li><a href="/surveillance/guide/sharing">10. Share and learn</a></li></ul></div>
+        <div><h2>Look up</h2><ul><li><a href="/surveillance/overview">Overview</a></li><li><a href="/surveillance/species">Species catalogue</a></li><li><a href="/surveillance/tools">Tools</a></li><li><a href="/surveillance/contacts">Contacts</a></li><li><a href="/surveillance/glossary">Glossary</a></li></ul></div>
+        <div><h2>Platform</h2><ul><li><a href="/surveillance/start">Set up a programme</a></li><li><a href="/surveillance/learn">Learn</a></li><li><a href="/surveillance/about">About and editorial policy</a></li><li><a href="/privacy">Privacy policy</a></li><li><a href="/impressum">Impressum</a></li></ul></div>
+      </div>
+      <p class="legal">General information, not medical or legal advice. National rules and your reference laboratory take precedence.</p>
+    </div>
+  </footer>
+  <dialog class="sv-dialog" id="sv-search" aria-label="Search the platform">
+    <form method="dialog" class="top"><label class="sv-sr" for="sv-q">Search the platform</label>
+      <input id="sv-q" type="search" autocomplete="off" spellcheck="false" placeholder="Species, step, tool or term" />
+      <button type="submit" aria-label="Close search">Close</button></form>
+    <p class="st" role="status" aria-live="polite"></p>
+    <ul></ul>
+  </dialog>
+
+  <script src="/assets/js/surveillance.js"></script>
+</body>
+
+</html>

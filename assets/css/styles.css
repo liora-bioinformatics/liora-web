@@ -4254,3 +4254,52 @@ a.pt-doc:hover {
 @media (max-width: 520px) {
   .pt-kpis { grid-template-columns: 1fr; }
 }
+
+/* Links to the genomic surveillance overview (home page card, PhyloTrace page line) */
+.know-card {
+  overflow-wrap: anywhere;
+  display: block;
+  background: var(--accent-soft);
+  border: 1px solid #c5e3d1;
+  border-radius: 18px;
+  padding: 32px;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+
+.know-card:hover {
+  border-color: var(--accent);
+  box-shadow: var(--shadow-md);
+}
+
+.know-card .eyebrow {
+  color: var(--accent-dark);
+  margin-bottom: 8px;
+}
+
+.know-card strong,
+.know-card .d,
+.know-card .more {
+  display: block;
+}
+
+.know-card strong {
+  color: var(--blue-900);
+  font-size: 1.5rem;
+  line-height: 1.25;
+}
+
+.know-card .d {
+  color: var(--slate);
+  max-width: 70ch;
+  margin: 8px 0 14px;
+}
+
+.know-card .more {
+  color: var(--accent-dark);
+  font-weight: 650;
+}
+
+.pt-more {
+  margin: 12px 0 0;
+  font-weight: 600;
+}

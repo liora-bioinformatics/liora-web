@@ -1,0 +1,33 @@
+{
+  "regions": {
+    "de": "Germany",
+    "at": "Austria",
+    "ch": "Switzerland",
+    "uk": "United Kingdom",
+    "eu": "European Union",
+    "global": "Worldwide"
+  },
+  "sectors": {
+    "human": "Human health",
+    "food": "Food and veterinary",
+    "network": "Network or data platform"
+  },
+  "entries": [
+    {"name": "National Reference Centres and Consultant Laboratories", "region": "de", "sectors": ["human"], "url": "https://www.rki.de/EN/Topics/Research-and-data/National-Reference-Centres-and-Consultant-Laboratories/national-reference-centres-and-consultant-laboratories-node.html", "what": "The Robert Koch Institute lists which laboratory is responsible for which pathogen in Germany. Start here when you need confirmation, fine typing or advice on a human isolate."},
+    {"name": "Integrated Genomic Surveillance at the Robert Koch Institute", "region": "de", "sectors": ["human", "network"], "url": "https://www.rki.de/EN/Topics/Research-and-data/Surveillance-panel/IGS/integrated-genomic-surveillance-node.html", "what": "The German programme that brings sequence data and notification data together, with the legal basis and the pathogens covered."},
+    {"name": "National reference laboratories at the BfR", "region": "de", "sectors": ["food"], "url": "https://www.bfr.bund.de/en/about-us/institutions-at-the-bfr/reference-laboratories/", "what": "The German Federal Institute for Risk Assessment hosts the national reference laboratories for Salmonella, Listeria monocytogenes, Campylobacter, E. coli including VTEC and coagulase-positive staphylococci."},
+    {"name": "Local public health authority", "region": "de", "sectors": ["human"], "url": "https://tools.rki.de/PLZTool/en-GB", "what": "Notifications under the Infection Protection Act go to the public health authority responsible for the place of residence. The Robert Koch Institute offers a search by postcode."},
+    {"name": "National reference centres and laboratories at AGES", "region": "at", "sectors": ["human", "food"], "url": "https://www.ages.at/ages/referenzzentralen-labors", "what": "The Austrian Agency for Health and Food Safety lists the reference centres for human pathogens and the national reference laboratories for food. In German."},
+    {"name": "National reference laboratories in Switzerland", "region": "ch", "sectors": ["food"], "url": "https://www.blv.admin.ch/dam/de/sd-web/Npr8UiSdPFFP/042-liste-nationale-referenzlaboratorien-schweiz-de.pdf", "what": "The list of the Federal Food Safety and Veterinary Office names the laboratory for each pathogen, among them Salmonella and Campylobacter at the University of Zurich and Listeria at Agroscope. In German, PDF."},
+    {"name": "Swiss Pathogen Surveillance Platform", "region": "ch", "sectors": ["network"], "url": "https://spsp.sib.swiss/", "what": "The Swiss platform for sharing genomes and metadata of bacteria, viruses and fungi across human and veterinary medicine."},
+    {"name": "Gastrointestinal Bacteria Reference Unit", "region": "uk", "sectors": ["human", "food"], "url": "https://www.gov.uk/guidance/gbru-reference-and-diagnostic-services", "what": "The UK Health Security Agency unit for Salmonella, Shigella, E. coli including STEC, Listeria and other gastrointestinal bacteria."},
+    {"name": "EU Reference Laboratories for public health", "region": "eu", "sectors": ["human"], "url": "https://www.ecdc.europa.eu/en/microbiology/european-reference-laboratories", "what": "Six consortia support the human health laboratories of the Member States, among them antimicrobial resistance, food- and water-borne diseases and high-risk bacterial pathogens."},
+    {"name": "EU Reference Laboratories for food and feed", "region": "eu", "sectors": ["food"], "url": "https://food.ec.europa.eu/horizontal-topics/european-union-reference-laboratories_en", "what": "The reference laboratories for Salmonella, Listeria monocytogenes, E. coli, Campylobacter, staphylococci and antimicrobial resistance along the food chain."},
+    {"name": "ECDC and EFSA One Health WGS System", "region": "eu", "sectors": ["network"], "url": "https://www.ecdc.europa.eu/en/one-health/ecdc-efsa-whole-genome-sequencing", "what": "The shared system in which human, food, animal and environmental sequences are compared across the European Union."},
+    {"name": "PulseNet International", "region": "global", "sectors": ["network", "food"], "url": "https://www.cdc.gov/pulsenet/php/program-participants/index.html", "what": "The network of regional laboratory networks for food-borne disease, with contact points for Africa, Asia Pacific, Canada, Eastern Europe and Central Asia, Latin America and the Caribbean, the Middle East and the United States."},
+    {"name": "International Pathogen Surveillance Network", "region": "global", "sectors": ["network"], "url": "https://www.who.int/initiatives/international-pathogen-surveillance-network", "what": "The WHO network that connects countries building pathogen genomic surveillance and runs a catalytic grant fund."},
+    {"name": "SeqAfrica sequencing service", "region": "global", "sectors": ["network"], "url": "https://www.food.dtu.dk/english/topics/antimicrobial-resistance/seqafrica/whole-genome-sequencing-services", "what": "Sequencing of isolates for laboratories in Fleming Fund projects and African research laboratories, with protocols for sentinel sites."},
+    {"name": "NCBI Pathogen Detection", "region": "global", "sectors": ["network"], "url": "https://www.ncbi.nlm.nih.gov/pathogens/", "what": "Daily clustering of submitted genomes across countries and sectors, with resistance gene calls. Submission is public."},
+    {"name": "European Nucleotide Archive", "region": "global", "sectors": ["network"], "url": "https://ena-docs.readthedocs.io/en/latest/faq/pathogen-subs-guide.html", "what": "Where European submitters deposit reads and assemblies. The pathogen guide explains the metadata that is expected."}
+  ]
+}

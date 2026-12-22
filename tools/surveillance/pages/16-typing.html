@@ -1,0 +1,47 @@
+slug: guide/typing
+title: Type and screen
+teaser: The right scheme, resistance and virulence genes
+description: Choosing between MLST, cgMLST, wgMLST and SNP analysis, where the schemes come from, and how to screen for resistance and virulence genes.
+lead: Typing turns a genome into something comparable. Which method you pick decides whom you can compare with, today and in five years.
+who: The bioinformatics staff, with the reference laboratory for the choice of scheme.
+result: Typing results with the scheme, its version and the software recorded, plus the resistance and virulence screening.
+related: species, guide/interpretation, tools
+keywords: cgMLST MLST wgMLST SNP scheme allele typing AMR screening virulence serotype
+===
+    <h2>The four approaches</h2>
+    [[table Method | What it does | Where it fits | What to watch]]
+    MLST | About seven housekeeping genes give a sequence type. | Broad classification, comparison with decades of literature, a quick sanity check. | Far too coarse for outbreak questions. The gene-by-gene idea behind it is what later schemes extend.[@maiden]
+    cgMLST | A fixed set of loci present in nearly all members of the species, typically one to four thousand, each typed as an allele. | The usual choice for comparing isolates of one species between laboratories. | Results are tied to the scheme and version. Schemes from different providers are not directly comparable.[@uelze]
+    wgMLST | cgMLST plus accessory loci that only some isolates carry. | Highest resolution within a laboratory or a close network. | Comparability between laboratories drops as the accessory genome differs.
+    SNP analysis | Single-nucleotide differences against a reference genome. | Fine resolution, well suited to species with a small core genome and to deep investigation of one cluster. | Depends on the reference, the masking of recombination and the pipeline; different pipelines give different numbers.[@jamin]
+    [[/table]]
+    <p>In practice many programmes run MLST and cgMLST together: the sequence type to say what you are looking at, the allele profile to say how close the isolates are. Hashing the allele calls allows comparison between laboratories without exchanging sequences, which some decentralised networks rely on.[@deneke]</p>
+
+    <h2>Choose a scheme and stay with it</h2>
+    <p>A scheme is only useful if the people you want to compare with use the same one. Ask the reference laboratory for your pathogen which scheme they use before you choose. Then record the scheme, its version and the software version with every result; the inter-laboratory study of German laboratories found that both the schema and the software shaped cluster detection, and that low-resolution cgMLST schemas were unsuitable for <i>Campylobacter jejuni</i>.[@forth]</p>
+    [[include scheme-finder]]
+    <p>The <a href="{p:species}">species catalogue</a> lists the public databases that publish schemes for each species, and the terms each provider sets. Several of them restrict commercial use, so read the terms before you build a service on them.</p>
+
+    <h2>Resistance and virulence</h2>
+    <p>Screening an assembly for acquired resistance genes is routine and well supported. Point mutations are the harder half: only some species are curated for them, and tools differ in which ones they cover. The reference gene catalogue behind one widely used screening tool is curated for exactly this purpose.[@amrfinder] The species catalogue marks which species have curated point-mutation support.</p>
+    <p>Interpretation needs care. A gene that is present is not always expressed, and a resistance phenotype can exist without a known gene. Expert guidance treats genotypic prediction as complementary to susceptibility testing rather than a replacement for it in routine clinical reporting.[@eucast] Where resistance sits on a plasmid, the plasmid is what spreads, and tracking it needs its own analysis.</p>
+    <p>Different tools report the same finding in different formats, which makes comparison tedious. Shared formats exist for bringing them together.[@hamr]</p>
+
+    [[check c-typing | Typing and screening]]
+    The scheme is the one your reference laboratory and comparison partners use.
+    Scheme name, version and software version are recorded with every result.
+    The proportion of loci successfully called is checked per isolate, and poor calls are investigated.
+    Missing or truncated loci are counted, not silently treated as differences.
+    Resistance screening covers acquired genes and, where curated, point mutations.
+    Virulence screening is included where it changes the assessment.
+    The terms of use of the scheme provider have been read.
+    Results are stored so that the same analysis can be repeated in a year.
+    [[/check]]
+
+    <h2>Mistakes that cost the most</h2>
+    [[mistakes]]
+    Comparing numbers from different schemes | Allele differences from two different cgMLST schemes are different quantities. They cannot be compared directly.[@uelze]
+    Missing loci counted as differences | A poorly assembled genome produces missing calls. Depending on the setting, they can look like real differences and inflate the distance.
+    A scheme nobody else uses | A high-resolution scheme that your partners do not share makes your results unusable outside your own laboratory.
+    Treating a gene hit as a resistance report | Genotype supports the assessment; the susceptibility test remains the measurement.[@eucast]
+    [[/mistakes]]

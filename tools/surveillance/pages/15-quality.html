@@ -1,0 +1,67 @@
+slug: guide/quality
+title: Assemble and check
+teaser: From reads to a genome you can trust
+description: Assembly and quality control for bacterial genomes: species check, contamination, depth, contig count and assembly size, and the published acceptance thresholds.
+lead: Quality control is not paperwork. Nearly every wrong cluster that has been investigated afterwards came from a genome that should not have passed this step.
+who: Whoever runs the bioinformatics, in your laboratory or at the provider.
+result: Assemblies with a documented quality result, and a clear decision for every isolate that failed.
+related: guide/typing, tools, guide/sequencing
+keywords: assembly quality control contamination coverage contigs N50 thresholds QC checkm quast
+===
+    <h2>What this step is about</h2>
+    <p>Five questions decide whether a genome may go on: is it the species you think it is, is anything else in there, is there enough data, is the assembly the expected size, and is it fragmented beyond use. An inter-laboratory study of seventeen German laboratories found intra-species contamination to be the main driver of variability in cluster detection, ahead of the choice of tools.[@forth]</p>
+
+    <h2>Thresholds you can start from</h2>
+    <p class="sv-caveat">Acceptance thresholds depend on species and purpose. The figures below come from published requirements for a defined context. Use them as a starting point, write down what you adopt, and follow your reference laboratory where it has set values for your species.</p>
+    [[table Check | A published value | Where it comes from]]
+    Depth of coverage | At least 30 times, 100 times recommended | EFSA requirements for microorganisms intentionally used in the food chain[@efsa2021]
+    Reads from an unexpected organism | Under 5 per cent | the same requirements[@efsa2021]
+    Number of contigs | Fewer than 500 | the same requirements[@efsa2021]
+    Assembly size | Within 20 per cent of the expected size for the species | the same requirements[@efsa2021]
+    Within-species contamination | Screened for explicitly, not only by taxonomic assignment | contamination analysis of public data[@pightling]
+    Species-specific thresholds for zoonotic bacteria | Published separately by the EU reference laboratories | inter-EURL dry-lab quality control guidelines[@eurlqc]
+    [[/table]]
+    <p>If your laboratory is working towards accreditation, the inter-EURL guidance on validating whole-genome sequencing for accreditation sets out what a validation has to cover; it excludes cluster analysis from its scope.[@eurlval] The general requirements for whole-genome sequencing of bacteria along the food chain, from culture handling and DNA isolation through library preparation, sequencing, bioinformatics, validation and metadata, are in ISO 23418.[@iso23418]</p>
+
+    <h2>A workable order</h2>
+    <ol class="sv-steps">
+      <li><b>Look at the raw reads.</b> Adapter content, quality drop at the ends, yield per isolate. Trim what needs trimming.</li>
+      <li><b>Check the species.</b> Taxonomic assignment of the reads catches mix-ups and foreign-species contamination.</li>
+      <li><b>Check for a second strain of the same species.</b> This needs a dedicated tool; taxonomic classifiers will not see it.[@pightling]</li>
+      <li><b>Assemble.</b> Use the same assembler and version for everything you will compare, and record both. Different assemblers on the same data produced differences of up to 150 single-nucleotide variants in one three-laboratory study.[@jamin]</li>
+      <li><b>Measure the assembly.</b> Size, contig count, N50, completeness and contamination estimates.</li>
+      <li><b>Decide, and write the decision down.</b> Pass, repeat the analysis, re-sequence, or exclude. An isolate excluded for quality reasons is still part of the investigation and belongs in the report.</li>
+    </ol>
+    <p>The <a href="{p:tools}">tools page</a> lists free programs for each of these, with licences.</p>
+
+    <div class="sv-calc" id="qc-check" hidden>
+      <h3>Quick check against the published values</h3>
+      <form>
+        <label><span>Depth of coverage</span><input type="number" data-k="depth" min="0" step="1" placeholder="e.g. 62" /></label>
+        <label><span>Number of contigs</span><input type="number" data-k="contigs" min="0" step="1" placeholder="e.g. 148" /></label>
+        <label><span>Assembly size in Mb</span><input type="number" data-k="size" min="0" step="0.01" placeholder="e.g. 4.85" /></label>
+        <label><span>Expected size in Mb</span><input type="number" data-k="exp" min="0" step="0.01" placeholder="e.g. 4.9" /></label>
+        <label><span>Reads from another organism, per cent</span><input type="number" data-k="foreign" min="0" max="100" step="0.1" placeholder="e.g. 1.2" /></label>
+      </form>
+      <ul class="out" role="status" aria-live="polite"></ul>
+      <p class="sv-caveat">Compares your numbers with the EFSA values quoted above, which were written for microorganisms intentionally used in the food chain.[@efsa2021] Nothing is stored or sent anywhere; the check runs in your browser.</p>
+    </div>
+
+    [[check c-quality | Quality control]]
+    Read quality and yield checked per isolate, not as a run average.
+    Species confirmed from the sequence data.
+    Within-species contamination screened for with a dedicated tool.
+    Assembler and version recorded, and identical across everything you compare.
+    Assembly size, contig count and N50 against defined thresholds.
+    Thresholds written down, with the source you took them from.
+    Failed isolates have a documented decision and are named in the report.
+    Raw reads archived so the analysis can be repeated.
+    [[/check]]
+
+    <h2>Mistakes that cost the most</h2>
+    [[mistakes]]
+    Only checking for foreign species | A second strain of your own species passes every taxonomic filter and changes the allele calls.[@pightling]
+    Mixed pipeline versions | Half the isolates assembled last year with an older version, half today. Differences then come from the software.[@jamin,forth]
+    Thresholds nobody wrote down | If the criteria live in one person's head, results are not reproducible and not defensible.
+    Quietly dropping failures | Excluded isolates change what the cluster looks like. Report them.
+    [[/mistakes]]

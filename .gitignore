@@ -12,3 +12,7 @@ desktop.ini
 # Logs and local scratch
 *.log
 .cache/
+
+# Python
+__pycache__/
+*.pyc

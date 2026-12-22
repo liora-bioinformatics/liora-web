@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<!-- Written by tools/surveillance/build.py. Edit tools/surveillance/, not this file. -->
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self';" />
+  <title>Assemble and check | Bacterial Surveillance</title>
+  <meta name="description" content="Assembly and quality control for bacterial genomes: species check, contamination, depth, contig count and assembly size, and the published acceptance thresholds." />
+  <link rel="icon" href="/assets/img/surveillance-icon.svg" type="image/svg+xml" />
+  <link rel="canonical" href="https://liora-bioinformatics.com/surveillance/guide/quality" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Bacterial Surveillance" />
+  <meta property="og:url" content="https://liora-bioinformatics.com/surveillance/guide/quality" />
+  <meta property="og:title" content="Assemble and check" />
+  <meta property="og:description" content="Assembly and quality control for bacterial genomes: species check, contamination, depth, contig count and assembly size, and the published acceptance thresholds." />
+  <meta property="og:image" content="https://liora-bioinformatics.com/assets/img/home-share.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+  <link rel="stylesheet" href="/assets/css/surveillance.css" />
+</head>
+
+<body class="sv sv-nojs">
+  <a class="sv-skip" href="#main">Skip to content</a>
+  <header class="sv-header">
+    <div class="sv-bar">
+      <a class="sv-brand" href="/surveillance/"><svg class="mark" viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#0b2545"/><path d="M12 27L19 18L29 13M19 18L27 28" stroke="#7fd3a4" stroke-width="2" fill="none"/><circle cx="12" cy="27" r="3.6" fill="#7fb2e8"/><circle cx="19" cy="18" r="4.6" fill="#7fd3a4"/><circle cx="29" cy="13" r="3.2" fill="#fff"/><circle cx="27" cy="28" r="3.2" fill="#f0a06b"/></svg><span><b>Bacterial Surveillance</b><small>by Liora Bioinformatics</small></span></a>
+      <nav aria-label="Platform">
+        <ul class="sv-nav" id="sv-nav">
+          <li><a href="/surveillance/overview">Overview</a></li>
+          <li><a href="/surveillance/guide/" aria-current="true">Guide</a></li>
+          <li><a href="/surveillance/start">Set up</a></li>
+          <li><a href="/surveillance/species">Species</a></li>
+          <li><a href="/surveillance/tools">Tools</a></li>
+          <li><a href="/surveillance/contacts">Contacts</a></li>
+          <li><a href="/surveillance/learn">Learn</a></li>
+        </ul>
+      </nav>
+      <button type="button" class="sv-search-btn" data-search hidden><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Search</span></button>
+      <button type="button" class="sv-burger" aria-label="Menu" aria-expanded="false" aria-controls="sv-nav"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+<main id="main" tabindex="-1">
+  <div class="sv-top"><div class="sv-wrap"><nav class="sv-crumbs" aria-label="Breadcrumb"><ol><li><a href="/surveillance/">Home</a></li><li><a href="/surveillance/guide/">Guide</a></li><li aria-current="page">Assemble and check</li></ol></nav>
+    <p class="sv-stepno">Step 6 of 10</p>
+    <h1>Assemble and check</h1><p class="lead">Quality control is not paperwork. Nearly every wrong cluster that has been investigated afterwards came from a genome that should not have passed this step.</p>
+    <dl class="sv-who"><div><dt>Usually done by</dt><dd>Whoever runs the bioinformatics, in your laboratory or at the provider.</dd></div><div><dt>You end up with</dt><dd>Assemblies with a documented quality result, and a clear decision for every isolate that failed.</dd></div></dl></div></div>
+  <div class="sv-wrap sv-step">
+    <nav class="sv-side" aria-label="Steps"><ol><li><a href="/surveillance/guide/question"><i>1</i>Define the question</a></li><li><a href="/surveillance/guide/partners"><i>2</i>Find your partners</a></li><li><a href="/surveillance/guide/sampling"><i>3</i>Plan the sampling</a></li><li><a href="/surveillance/guide/isolate"><i>4</i>Isolate and prepare</a></li><li><a href="/surveillance/guide/sequencing"><i>5</i>Sequence</a></li><li><a href="/surveillance/guide/quality" aria-current="page"><i>6</i>Assemble and check</a></li><li><a href="/surveillance/guide/typing"><i>7</i>Type and screen</a></li><li><a href="/surveillance/guide/interpretation"><i>8</i>Interpret clusters</a></li><li><a href="/surveillance/guide/action"><i>9</i>Act and inform</a></li><li><a href="/surveillance/guide/sharing"><i>10</i>Share and learn</a></li></ol></nav>
+    <details class="sv-side-m"><summary>All ten steps</summary><ol><li><a href="/surveillance/guide/question"><i>1</i>Define the question</a></li><li><a href="/surveillance/guide/partners"><i>2</i>Find your partners</a></li><li><a href="/surveillance/guide/sampling"><i>3</i>Plan the sampling</a></li><li><a href="/surveillance/guide/isolate"><i>4</i>Isolate and prepare</a></li><li><a href="/surveillance/guide/sequencing"><i>5</i>Sequence</a></li><li><a href="/surveillance/guide/quality" aria-current="page"><i>6</i>Assemble and check</a></li><li><a href="/surveillance/guide/typing"><i>7</i>Type and screen</a></li><li><a href="/surveillance/guide/interpretation"><i>8</i>Interpret clusters</a></li><li><a href="/surveillance/guide/action"><i>9</i>Act and inform</a></li><li><a href="/surveillance/guide/sharing"><i>10</i>Share and learn</a></li></ol></details>
+    <article>
+<h2>What this step is about</h2>
+    <p>Five questions decide whether a genome may go on: is it the species you think it is, is anything else in there, is there enough data, is the assembly the expected size, and is it fragmented beyond use. An inter-laboratory study of seventeen German laboratories found intra-species contamination to be the main driver of variability in cluster detection, ahead of the choice of tools.<sup class="sv-c"><a href="#ref-1" aria-label="Reference 1">1</a></sup></p>
+
+    <h2>Thresholds you can start from</h2>
+    <p class="sv-caveat">Acceptance thresholds depend on species and purpose. The figures below come from published requirements for a defined context. Use them as a starting point, write down what you adopt, and follow your reference laboratory where it has set values for your species.</p>
+    <div class="sv-scroll" tabindex="0" role="group" aria-label="Table, scrolls sideways if it does not fit"><table class="sv-table"><thead><tr><th scope="col">Check</th><th scope="col">A published value</th><th scope="col">Where it comes from</th></tr></thead><tbody>
+<tr><th scope="row">Depth of coverage</th><td data-l="A published value">At least 30 times, 100 times recommended</td><td data-l="Where it comes from">EFSA requirements for microorganisms intentionally used in the food chain<sup class="sv-c"><a href="#ref-2" aria-label="Reference 2">2</a></sup></td></tr>
+<tr><th scope="row">Reads from an unexpected organism</th><td data-l="A published value">Under 5 per cent</td><td data-l="Where it comes from">the same requirements<sup class="sv-c"><a href="#ref-2" aria-label="Reference 2">2</a></sup></td></tr>
+<tr><th scope="row">Number of contigs</th><td data-l="A published value">Fewer than 500</td><td data-l="Where it comes from">the same requirements<sup class="sv-c"><a href="#ref-2" aria-label="Reference 2">2</a></sup></td></tr>
+<tr><th scope="row">Assembly size</th><td data-l="A published value">Within 20 per cent of the expected size for the species</td><td data-l="Where it comes from">the same requirements<sup class="sv-c"><a href="#ref-2" aria-label="Reference 2">2</a></sup></td></tr>
+<tr><th scope="row">Within-species contamination</th><td data-l="A published value">Screened for explicitly, not only by taxonomic assignment</td><td data-l="Where it comes from">contamination analysis of public data<sup class="sv-c"><a href="#ref-3" aria-label="Reference 3">3</a></sup></td></tr>
+<tr><th scope="row">Species-specific thresholds for zoonotic bacteria</th><td data-l="A published value">Published separately by the EU reference laboratories</td><td data-l="Where it comes from">inter-EURL dry-lab quality control guidelines<sup class="sv-c"><a href="#ref-4" aria-label="Reference 4">4</a></sup></td></tr>
+</tbody></table></div>
+    <p>If your laboratory is working towards accreditation, the inter-EURL guidance on validating whole-genome sequencing for accreditation sets out what a validation has to cover; it excludes cluster analysis from its scope.<sup class="sv-c"><a href="#ref-5" aria-label="Reference 5">5</a></sup> The general requirements for whole-genome sequencing of bacteria along the food chain, from culture handling and DNA isolation through library preparation, sequencing, bioinformatics, validation and metadata, are in ISO 23418.<sup class="sv-c"><a href="#ref-6" aria-label="Reference 6">6</a></sup></p>
+
+    <h2>A workable order</h2>
+    <ol class="sv-steps">
+      <li><b>Look at the raw reads.</b> Adapter content, quality drop at the ends, yield per isolate. Trim what needs trimming.</li>
+      <li><b>Check the species.</b> Taxonomic assignment of the reads catches mix-ups and foreign-species contamination.</li>
+      <li><b>Check for a second strain of the same species.</b> This needs a dedicated tool; taxonomic classifiers will not see it.<sup class="sv-c"><a href="#ref-3" aria-label="Reference 3">3</a></sup></li>
+      <li><b>Assemble.</b> Use the same assembler and version for everything you will compare, and record both. Different assemblers on the same data produced differences of up to 150 single-nucleotide variants in one three-laboratory study.<sup class="sv-c"><a href="#ref-7" aria-label="Reference 7">7</a></sup></li>
+      <li><b>Measure the assembly.</b> Size, contig count, N50, completeness and contamination estimates.</li>
+      <li><b>Decide, and write the decision down.</b> Pass, repeat the analysis, re-sequence, or exclude. An isolate excluded for quality reasons is still part of the investigation and belongs in the report.</li>
+    </ol>
+    <p>The <a href="/surveillance/tools">tools page</a> lists free programs for each of these, with licences.</p>
+
+    <div class="sv-calc" id="qc-check" hidden>
+      <h3>Quick check against the published values</h3>
+      <form>
+        <label><span>Depth of coverage</span><input type="number" data-k="depth" min="0" step="1" placeholder="e.g. 62" /></label>
+        <label><span>Number of contigs</span><input type="number" data-k="contigs" min="0" step="1" placeholder="e.g. 148" /></label>
+        <label><span>Assembly size in Mb</span><input type="number" data-k="size" min="0" step="0.01" placeholder="e.g. 4.85" /></label>
+        <label><span>Expected size in Mb</span><input type="number" data-k="exp" min="0" step="0.01" placeholder="e.g. 4.9" /></label>
+        <label><span>Reads from another organism, per cent</span><input type="number" data-k="foreign" min="0" max="100" step="0.1" placeholder="e.g. 1.2" /></label>
+      </form>
+      <ul class="out" role="status" aria-live="polite"></ul>
+      <p class="sv-caveat">Compares your numbers with the EFSA values quoted above, which were written for microorganisms intentionally used in the food chain.<sup class="sv-c"><a href="#ref-2" aria-label="Reference 2">2</a></sup> Nothing is stored or sent anywhere; the check runs in your browser.</p>
+    </div>
+
+    <section class="sv-check" id="c-quality"><div class="sv-check-head"><h3>Quality control</h3><button type="button" class="sv-print" data-print="c-quality" hidden>Print</button></div>
+<ul>
+<li><label><input type="checkbox" /><span>Read quality and yield checked per isolate, not as a run average.</span></label></li>
+<li><label><input type="checkbox" /><span>Species confirmed from the sequence data.</span></label></li>
+<li><label><input type="checkbox" /><span>Within-species contamination screened for with a dedicated tool.</span></label></li>
+<li><label><input type="checkbox" /><span>Assembler and version recorded, and identical across everything you compare.</span></label></li>
+<li><label><input type="checkbox" /><span>Assembly size, contig count and N50 against defined thresholds.</span></label></li>
+<li><label><input type="checkbox" /><span>Thresholds written down, with the source you took them from.</span></label></li>
+<li><label><input type="checkbox" /><span>Failed isolates have a documented decision and are named in the report.</span></label></li>
+<li><label><input type="checkbox" /><span>Raw reads archived so the analysis can be repeated.</span></label></li>
+</ul></section>
+
+    <h2>Mistakes that cost the most</h2>
+    <ul class="sv-mistakes">
+<li><strong>Only checking for foreign species</strong><span>A second strain of your own species passes every taxonomic filter and changes the allele calls.<sup class="sv-c"><a href="#ref-3" aria-label="Reference 3">3</a></sup></span></li>
+<li><strong>Mixed pipeline versions</strong><span>Half the isolates assembled last year with an older version, half today. Differences then come from the software.<sup class="sv-c"><a href="#ref-7" aria-label="Reference 7">7</a>,<a href="#ref-1" aria-label="Reference 1">1</a></sup></span></li>
+<li><strong>Thresholds nobody wrote down</strong><span>If the criteria live in one person's head, results are not reproducible and not defensible.</span></li>
+<li><strong>Quietly dropping failures</strong><span>Excluded isolates change what the cluster looks like. Report them.</span></li>
+</ul>
+<nav class="sv-pager" aria-label="Previous and next step"><a class="p" href="/surveillance/guide/sequencing"><small>Step 5</small>Sequence</a><a class="x" href="/surveillance/guide/typing"><small>Step 7</small>Type and screen</a></nav>
+<section class="sv-related"><h2>Continue with</h2><ul><li><a href="/surveillance/guide/typing"><strong>Type and screen</strong><span>The right scheme, resistance and virulence genes</span></a></li><li><a href="/surveillance/tools"><strong>Tools</strong><span>Free and commercial software for every step, with licences</span></a></li><li><a href="/surveillance/guide/sequencing"><strong>Sequence</strong><span>In your own laboratory or as a service, short or long reads</span></a></li></ul></section><section class="sv-refs" id="references"><h2>Sources</h2>
+<ol>
+<li id="ref-1">Forth LF, Malorny B, Bönn M, et al. An inter-laboratory study characterizes the impact of bioinformatic approaches on genome-based cluster detection for foodborne bacterial pathogens. <em>Front Microbiol</em> 2025;16:1629731. <a href="https://doi.org/10.3389/fmicb.2025.1629731" target="_blank" rel="noopener">doi:10.3389/fmicb.2025.1629731</a>.</li>
+<li id="ref-2">European Food Safety Authority. EFSA statement on the requirements for whole genome sequence analysis of microorganisms intentionally used in the food chain. <em>EFSA J</em> 2021;19(7):e06506. <a href="https://doi.org/10.2903/j.efsa.2021.6506" target="_blank" rel="noopener">doi:10.2903/j.efsa.2021.6506</a>.</li>
+<li id="ref-3">Pightling AW, Pettengill JB, Wang Y, Rand H, Strain E. Within-species contamination of bacterial whole-genome sequence data has a greater influence on clustering analyses than between-species contamination. <em>Genome Biol</em> 2019;20:286. <a href="https://doi.org/10.1186/s13059-019-1914-x" target="_blank" rel="noopener">doi:10.1186/s13059-019-1914-x</a>.</li>
+<li id="ref-4">Inter-EURLs Working Group on NGS. Guidelines for dry-lab quality control metrics and acceptance thresholds in short-read WGS of zoonotic and indicator bacteria. 2025. <a href="https://doi.org/10.5281/zenodo.17937564" target="_blank" rel="noopener">doi:10.5281/zenodo.17937564</a>.</li>
+<li id="ref-5">Inter-EURLs Working Group on NGS. Guidelines for the validation of whole genome sequencing for accreditation. 2026. <a href="https://doi.org/10.5281/zenodo.19336455" target="_blank" rel="noopener">doi:10.5281/zenodo.19336455</a>.</li>
+<li id="ref-6">ISO 23418:2022. Microbiology of the food chain – Whole genome sequencing for typing and genomic characterization of bacteria – General requirements and guidance. <a href="https://www.iso.org/standard/75509.html" target="_blank" rel="noopener">iso.org</a>.</li>
+<li id="ref-7">Jamin C, De Koster S, van Koeveringe S, et al. Harmonization of whole-genome sequencing for outbreak surveillance of <em>Enterobacteriaceae</em> and <em>Enterococci</em>. <em>Microb Genom</em> 2021. <a href="https://doi.org/10.1099/mgen.0.000567" target="_blank" rel="noopener">doi:10.1099/mgen.0.000567</a>.</li>
+</ol>
+<p>Web pages read on 22 December 2026.</p></section><p class="sv-meta"><span>Sources checked: 22 December 2026</span><span>Expert review: pending</span><a href="/surveillance/about">How we work</a></p>
+    </article>
+  </div>
+</main>
+
+  <footer class="sv-footer">
+    <div class="sv-wrap">
+      <div class="sv-foot">
+        <div class="who">
+          <p class="nm">Bacterial Surveillance</p>
+          <p>A free reference for everyone who tracks bacterial infections. Operated by <a href="/">Liora Bioinformatics</a>, the maker of the analysis software <a href="/phylotrace">PhyloTrace</a>.</p>
+          <p><a href="/contact?src=surveillance">Report an error or suggest a source</a></p>
+        </div>
+        <div><h2>Guide</h2><ul class="two"><li><a href="/surveillance/guide/question">1. Define the question</a></li><li><a href="/surveillance/guide/partners">2. Find your partners</a></li><li><a href="/surveillance/guide/sampling">3. Plan the sampling</a></li><li><a href="/surveillance/guide/isolate">4. Isolate and prepare</a></li><li><a href="/surveillance/guide/sequencing">5. Sequence</a></li><li><a href="/surveillance/guide/quality">6. Assemble and check</a></li><li><a href="/surveillance/guide/typing">7. Type and screen</a></li><li><a href="/surveillance/guide/interpretation">8. Interpret clusters</a></li><li><a href="/surveillance/guide/action">9. Act and inform</a></li><li><a href="/surveillance/guide/sharing">10. Share and learn</a></li></ul></div>
+        <div><h2>Look up</h2><ul><li><a href="/surveillance/overview">Overview</a></li><li><a href="/surveillance/species">Species catalogue</a></li><li><a href="/surveillance/tools">Tools</a></li><li><a href="/surveillance/contacts">Contacts</a></li><li><a href="/surveillance/glossary">Glossary</a></li></ul></div>
+        <div><h2>Platform</h2><ul><li><a href="/surveillance/start">Set up a programme</a></li><li><a href="/surveillance/learn">Learn</a></li><li><a href="/surveillance/about">About and editorial policy</a></li><li><a href="/privacy">Privacy policy</a></li><li><a href="/impressum">Impressum</a></li></ul></div>
+      </div>
+      <p class="legal">General information, not medical or legal advice. National rules and your reference laboratory take precedence.</p>
+    </div>
+  </footer>
+  <dialog class="sv-dialog" id="sv-search" aria-label="Search the platform">
+    <form method="dialog" class="top"><label class="sv-sr" for="sv-q">Search the platform</label>
+      <input id="sv-q" type="search" autocomplete="off" spellcheck="false" placeholder="Species, step, tool or term" />
+      <button type="submit" aria-label="Close search">Close</button></form>
+    <p class="st" role="status" aria-live="polite"></p>
+    <ul></ul>
+  </dialog>
+
+  <script src="/assets/js/surveillance.js"></script>
+</body>
+
+</html>

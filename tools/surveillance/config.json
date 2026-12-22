@@ -1,0 +1,25 @@
+{
+ "name": "Bacterial Surveillance",
+ "site": "https://liora-bioinformatics.com",
+ "base": "/surveillance",
+ "report": "/contact?src=surveillance",
+ "checked": "22 December 2026",
+ "review": "pending",
+ "nav": [["overview", "Overview"], ["guide", "Guide"], ["start", "Set up"], ["species", "Species"], ["tools", "Tools"], ["contacts", "Contacts"], ["learn", "Learn"]],
+ "steps": [
+  {"slug": "question", "title": "Define the question", "short": "What do you need to know, and is sequencing the way to find out?"},
+  {"slug": "partners", "title": "Find your partners", "short": "Health authority, reference laboratory, clinic, food inspection"},
+  {"slug": "sampling", "title": "Plan the sampling", "short": "Which isolates, how many, and which data travel with them"},
+  {"slug": "isolate", "title": "Isolate and prepare", "short": "Pure culture, susceptibility test, DNA, safe shipping"},
+  {"slug": "sequencing", "title": "Sequence", "short": "In your own laboratory or as a service, short or long reads"},
+  {"slug": "quality", "title": "Assemble and check", "short": "From reads to a genome you can trust"},
+  {"slug": "typing", "title": "Type and screen", "short": "The right scheme, resistance and virulence genes"},
+  {"slug": "interpretation", "title": "Interpret clusters", "short": "Genetic distance meets time, place and exposure"},
+  {"slug": "action", "title": "Act and inform", "short": "Notify, stop the source, tell those who need to know"},
+  {"slug": "sharing", "title": "Share and learn", "short": "Data, report and lessons for the next question"}
+ ],
+ "handmade": {
+  "overview": {"title": "Genomic surveillance: an overview", "teaser": "Why it matters, what the evidence shows, One Health, networks, policy and the situation in Germany", "keywords": "why evidence policy law IfSG WHO One Health networks Germany RKI IGS burden deaths resistance GLASS PulseNet"},
+  "species": {"title": "Species catalogue", "teaser": "Which public databases offer cgMLST, wgMLST and MLST schemes for a species", "keywords": "scheme schema database PubMLST cgMLST.org Pasteur EnteroBase Chewie-NS AMRFinderPlus"}
+ }
+}

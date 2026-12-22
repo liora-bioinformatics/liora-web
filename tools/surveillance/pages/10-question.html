@@ -1,0 +1,82 @@
+slug: guide/question
+title: Define the question
+teaser: What do you need to know, and is sequencing the way to find out?
+description: How to decide whether whole-genome sequencing answers your question, who decides it, and how to write the question down before any isolate is shipped.
+lead: Before any isolate is shipped, write down what you want to know and what you will do with each possible answer. Everything after this step is cheaper and faster when this one is done properly.
+who: The person who owns the question: a public health authority, infection control, a food safety authority, or the laboratory that noticed something unusual.
+result: One written question, a defined set of isolates, and an agreement on who acts on which answer.
+related: guide/partners, start, overview#how
+keywords: indication trigger when to sequence objective question scope outbreak definition purpose
+===
+    <h2>What this step is about</h2>
+    <p>Sequencing is a method, not a goal. The useful question is never "should we sequence this?" but "what decision will the result change?". A result that would not change what you do next is an expensive way to produce a number.</p>
+    <p>This is also the step that is skipped most often. In a mixed-methods study of local public health authorities in Germany, an unclear indication for sequencing was the obstacle named most frequently, by 46.9 per cent of the experienced respondents. Among the recommendations the authors derived were to define scenarios and objectives for the use of sequencing in advance, and to secure funding for them.[@bludau]</p>
+    <p>WHO reached the same conclusion for resistance surveillance: the decision to use sequencing should be based on clearly defined objectives, and sequencing is an addition to phenotypic surveillance rather than a replacement for it.[@glasswgs]</p>
+
+    <h2>What sequencing answers well, and what it does not</h2>
+    [[table Question | Can sequencing answer it? | What you need besides the sequence]]
+    Are these cases part of one chain of transmission? | Yes, this is its strongest use. It can also separate cases that looked connected. | Time, place and exposure data for every case.[@besser]
+    Where did the strain come from? | Often, if comparable genomes from the suspected source exist. | Isolates or public data from food, animals or the environment.
+    Which resistance genes does this isolate carry? | Yes for acquired genes and for point mutations in the species that are curated for it. | A susceptibility test. Sequencing is not a substitute for phenotypic methods for detecting resistance for public health purposes.[@glasswgs,eucast]
+    How resistant is this isolate in practice? | Not reliably. Prediction from genotype is good for some species and drug classes and poor for others. | Phenotypic susceptibility testing.[@eucast]
+    Is this a new or unusually virulent variant? | Often, through typing and virulence gene screening. | A comparison set, and clinical information.
+    How many people are affected? | No. | Case finding and notification data.
+    [[/table]]
+
+    <h2>Decide these four things</h2>
+    <ol class="sv-steps">
+      <li><b>The question, in one sentence.</b> For example: "Are the five <i>Klebsiella pneumoniae</i> isolates from ward 3 since October one cluster, and does it include the isolate from the patient transferred in September?" A question with a date range, a place and a species can be answered. "Let us look at the resistant ones" cannot.</li>
+      <li><b>Which isolates are in and which are out.</b> Write the inclusion rule down before you see any result, and write down the comparison isolates you will need. Step 3 covers how to choose them.</li>
+      <li><b>What each answer means for your actions.</b> If the isolates turn out to be one cluster, what happens? If they do not, what happens? If both answers lead to the same action, the result is not worth waiting for.</li>
+      <li><b>Who receives the answer and by when.</b> Name the people, not the institutions, and agree on a date. A result that arrives after the ward has been reorganised is a publication, not an intervention.</li>
+    </ol>
+
+    <h2>A rough decision aid</h2>
+    <p class="sv-caveat">This is our own summary of the published guidance below, not an official algorithm. Where national rules, your reference laboratory or your outbreak plan say otherwise, they take precedence.</p>
+    <div class="sv-tree" id="when-to-sequence">
+      <details open>
+        <summary>Do you suspect transmission or a common source between two or more cases?</summary>
+        <div>
+          <p><b>Yes.</b> Sequencing is likely to help, because reconstructing transmission chains is where it adds most.[@glasswgs] Go on to the next question.</p>
+          <p><b>No, it is a single unusual isolate.</b> Sequencing can still be worth it for characterisation, for example a suspected new resistance mechanism or an unexpected virulence profile. Ask your reference laboratory first, since they may already have the comparison data.[@rkinrz]</p>
+        </div>
+      </details>
+      <details>
+        <summary>Will you have isolates or data to compare against?</summary>
+        <div>
+          <p><b>Yes.</b> Contemporary isolates from the same setting, earlier isolates of the same species, food or animal isolates, or public data. Continue.</p>
+          <p><b>No.</b> A genome with nothing to compare it to rarely answers an epidemiological question. Arrange the comparison set first, or send the isolate to a laboratory that holds one.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Is there a notification duty or a legal requirement that already applies?</summary>
+        <div>
+          <p>In Germany, two or more nosocomial infections with a probable or suspected epidemic link must be notified, as must two or more similar food-borne or gastrointestinal illnesses with a suspected link.[@ifsg6] In the European Union, official laboratories must collect and transmit sequence data for the bacteria behind food-borne outbreaks from 23 August 2026.[@eu179] These duties run regardless of what you decide here.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Can you act on the answer in time?</summary>
+        <div>
+          <p>Ask what the realistic turnaround is, from shipping the isolate to a result you understand. A hospital programme in the United States reported about ten days from sample to reporting for 48 samples a week in a preprint describing its methods.[@edshat] If your turnaround is several weeks, sequencing may still be worth it for the long view, but plan your control measures without waiting for it.</p>
+        </div>
+      </details>
+    </div>
+
+    [[check c-question | Before you commission any sequencing]]
+    The question is written down in one sentence, with species, place and time range.
+    The inclusion rule for isolates is written down, and someone has checked that those isolates still exist.
+    Comparison isolates or public data sets are identified.
+    Both possible answers have been matched to an action.
+    The recipients of the result are named, with a date.
+    The notification duties that apply have been checked separately from this decision.
+    The scheme and the software to be used are agreed with whoever will compare the results later.
+    Funding and a budget holder for this batch are clear.
+    [[/check]]
+
+    <h2>Mistakes that cost the most</h2>
+    [[mistakes]]
+    Sequencing first, asking later | Isolates are sent because sequencing capacity exists, and the question is formed around whatever comes back. The result then rarely fits any decision.
+    No comparison set | Five outbreak isolates on their own cannot show whether the strain is rare or common in the region. Published thresholds assume you have context.
+    A threshold chosen after the result | Deciding what counts as a cluster once you have seen the distances invites the answer you were hoping for. Fix the working threshold in advance and record it.
+    Treating the genetic answer as the whole answer | Genomic relatedness supports a hypothesis about transmission. It does not prove one, and a universal cut-off that separates related from unrelated isolates has been described as a biological impossibility.[@besser]
+    [[/mistakes]]

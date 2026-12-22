@@ -1,0 +1,70 @@
+slug: guide/sequencing
+title: Sequence
+teaser: In your own laboratory or as a service, short or long reads
+description: Short reads or long reads, your own sequencer or a service, how much data an isolate needs and what it costs, with the published evidence on nanopore typing accuracy.
+lead: The sequencing itself is the most standardised part of the chain. The decisions that matter are made around it: which technology, who runs it, how much data per isolate, and how fast you get the result back.
+who: The sequencing laboratory, whether that is your own or a service provider.
+result: Reads of the agreed depth and quality for every isolate, with their run information.
+related: guide/quality, start, guide/isolate
+keywords: illumina nanopore long reads short reads coverage depth cost per isolate service provider
+===
+    <h2>Your own sequencer or a service</h2>
+    <p>A sequencer is the visible part of a programme and the smaller part of its cost. WHO advises that for many laboratories it may be preferable to send isolates to a central sequencing laboratory, and notes that having a sequencer is insufficient if the other elements, including trained personnel for sequencing and bioinformatics, are missing.[@glasswgs]</p>
+    <p>Three honest questions decide this: how many isolates per week will you run, who will keep the instrument and the pipeline running when that person is on leave, and how quickly do you need results. Low volumes on your own instrument are expensive per isolate and slow, because runs wait to be filled.</p>
+
+    <h2>Short reads or long reads</h2>
+    <p>Short-read sequencing is still the reference for allele-based typing, and most published thresholds were derived from it. Long reads resolve repeats and plasmids and can be much cheaper per sample, but their typing accuracy depends on chemistry, basecalling model and species:</p>
+    <ul class="sv-list">
+      <li>A multicentre study found strain-specific errors in nanopore-based genotyping in all four species examined, linked to methylation, and concluded that the approach was not yet generally applicable at the time of writing; newer methods reduced the problem, with 4 of 77 isolates still showing three or more allele mismatches.[@dabernig]</li>
+      <li>A clinical evaluation found classical MLST concordant throughout, while cgMLST results for vancomycin-resistant enterococci depended on the extraction kit and the analysis settings. The newest basecalling models together with a PCR-based kit reproduced the Illumina results, at roughly 36 US dollars per sample against about 117 for short reads at twenty samples per run.[@neuen]</li>
+      <li>A multi-country pilot with six laboratories in four countries and 25 isolates found cgMLST reproducible across different short-read workflows, with zero to two allele differences, while nanopore results were species-dependent in the data available to it.[@hera]</li>
+    </ul>
+    <p>A reasonable reading: long reads are usable for typing if you validate your own combination of kit, basecaller and scheme against short-read data for your species, and repeat that validation when the chemistry changes.</p>
+
+    <h2>How much data per isolate</h2>
+    <p>Depth is read data divided by genome size. Thirty times is the common minimum for variant calling, and higher depth is often recommended; the EFSA requirements for microorganisms intentionally used in the food chain ask for at least 30 times and recommend 100 times.[@efsa2021] Those requirements were written for a different purpose than outbreak typing, so treat them as a reference point rather than a rule for clinical isolates.</p>
+    <div class="sv-calc" id="coverage" hidden>
+      <h3>How many bases do you need?</h3>
+      <form>
+        <label><span>Species</span>
+          <select data-k="genome">
+            <option value="2.9">Listeria monocytogenes, about 2.9 Mb</option>
+            <option value="4.9" selected>Salmonella enterica, about 4.9 Mb</option>
+            <option value="4.6">Escherichia coli K-12, about 4.6 Mb</option>
+            <option value="5.5">Escherichia coli, pathogenic, about 5.5 Mb</option>
+            <option value="5.7">Klebsiella pneumoniae, about 5.7 Mb</option>
+            <option value="2.8">Staphylococcus aureus, about 2.8 Mb</option>
+            <option value="1.6">Campylobacter jejuni, about 1.6 Mb</option>
+            <option value="4.4">Mycobacterium tuberculosis, about 4.4 Mb</option>
+            <option value="6.3">Pseudomonas aeruginosa, about 6.3 Mb</option>
+          </select></label>
+        <label><span>Genome size in Mb</span><input type="number" data-k="size" value="4.9" min="0.5" max="15" step="0.1" /></label>
+        <label><span>Target depth</span><input type="number" data-k="depth" value="50" min="10" max="300" step="5" /></label>
+        <label><span>Isolates per run</span><input type="number" data-k="n" value="24" min="1" max="384" step="1" /></label>
+      </form>
+      <p class="out" role="status" aria-live="polite"></p>
+      <p class="sv-caveat">Genome sizes are rounded figures for common reference strains and vary between isolates. The calculation assumes that all data are usable, so plan a margin for reads that fail quality control.</p>
+    </div>
+    <noscript><p class="sv-note">Without JavaScript the calculator is not shown. The arithmetic is simple: genome size times target depth gives the bases per isolate, and that times the number of isolates gives the output a run has to deliver. A 5 Mb genome at 50 times needs about 250 million bases.</p></noscript>
+
+    <h2>What it costs</h2>
+    <p>Published figures differ by an order of magnitude and date quickly. WHO guidance in 2020 gave a range of 35 to 300 US dollars per isolate in high-income settings.[@glasswgs] A hospital programme reported under 100 US dollars per sample including staff time for 48 samples a week.[@edshat] A clinical evaluation of nanopore workflows gave about 36 US dollars per sample at twenty samples per run.[@neuen] For planning rather than comparison, WHO and partners publish a genomics costing tool, updated in May 2026.[@gct] Reagents are the part everyone quotes; staff, maintenance, storage and quality assessment are the part that decides whether the programme survives.</p>
+
+    [[check c-sequencing | Before the run]]
+    The technology is chosen for the question, not only for the price per base.
+    Where long reads are used for typing, the kit, basecaller and scheme have been validated against short-read data for this species.
+    The target depth per isolate is agreed, with a margin for failures.
+    The run includes the controls the laboratory has defined.
+    Sample sheet and identifiers match the metadata exactly.
+    It is agreed what the provider delivers: reads, assembly, typing, and in which formats.
+    Raw reads are kept, not only assemblies.
+    Turnaround time and the contact for failed samples are in writing.
+    [[/check]]
+
+    <h2>Mistakes that cost the most</h2>
+    [[mistakes]]
+    Changing technology mid-study | Comparing nanopore results with earlier Illumina results without a validation invites allele differences that are technical, not biological.[@dabernig]
+    Only assemblies delivered | Without raw reads you cannot re-analyse later, cannot check contamination properly, and cannot submit to public archives. An inter-laboratory study recommends sharing raw reads for exactly this reason.[@jamin]
+    Depth averaged over the run | A run can average 80 times while three isolates sit at 12. Check per isolate.
+    Budgeting reagents only | Staff, maintenance and quality assessment dominate the real cost of a small programme.
+    [[/mistakes]]

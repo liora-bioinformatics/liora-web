@@ -1,0 +1,57 @@
+slug: guide/interpretation
+title: Interpret clusters
+teaser: Genetic distance meets time, place and exposure
+description: How to read allele and SNP distances, why thresholds are working rules rather than proof, and how to combine genomic and epidemiological evidence.
+lead: A distance of four alleles means nothing on its own. It means something together with the dates, the places, the exposures and what the background population of the species looks like.
+who: The epidemiologist and the bioinformatician together. Neither can do this step alone.
+result: A written assessment that states what is supported, what is possible and what is ruled out, with the threshold used and its source.
+related: guide/action, overview#typing, glossary
+keywords: cluster threshold allele distance SNP interpretation epidemiology evidence transmission
+===
+    <h2>What a threshold is and is not</h2>
+    <p>Published thresholds are working rules, derived from outbreaks where the epidemiology was known. They differ by species, by scheme and by context. The authors of the standard guidance on interpreting sequencing for enteric disease put it plainly: genomic relationships are hypotheses rather than proof, a universal cut-off would be a biological impossibility, and cut-offs cannot be used by themselves to definitively exclude cases.[@besser]</p>
+    [[table Context | Figures that have been used | Source]]
+    Salmonella, working definition for cluster detection | At least three cases within 60 days, within 0 to 10 alleles, with at least two of them within five | United States enteric surveillance practice[@besser]
+    Listeria monocytogenes, European surveillance | Seven allele differences used as a cluster threshold in a retrospective validation | validation of listeriosis surveillance in Europe[@vanwalle]
+    Listeria monocytogenes, national outbreak | Ten allele differences used in a large German outbreak investigation | blood sausage outbreak, Germany 2018 to 2019[@halbedel]
+    Klebsiella pneumoniae, review of published studies | SNP thresholds reported up to 151, depending on the study | systematic review of resistance surveillance integrating sequencing[@reichert]
+    [[/table]]
+    <p>The spread in that last row is the point. A threshold is only interpretable together with the method that produced it.</p>
+
+    <h2>Read the two kinds of evidence together</h2>
+    <p>Write the genomic and the epidemiological evidence in two columns and look at the combinations:</p>
+    [[table Genomically close? | Epidemiological link? | Reasonable reading]]
+    Yes | Yes | A common source or transmission is well supported. Act.
+    Yes | None found | Possible unrecognised common source, for example a food product or a transfer between facilities. Look harder before concluding anything.
+    No | Yes | The link probably exists but is not this strain. Consider a second source, or a strain that diversified long ago.
+    No | None found | Nothing supports a connection. Record that too; excluding a cluster is a result.
+    [[/table]]
+    <p>Two further questions decide how much weight the genomic column can carry. How common is this strain in your region, and how diverse is the species? A strain that is everywhere will produce close matches by chance; a species with little diversity needs a finer method before any distance is meaningful.</p>
+
+    <h2>Before you call it a cluster</h2>
+    <ol class="sv-steps">
+      <li><b>Check the quality of every genome in the comparison.</b> A contaminated isolate pulls distances in both directions.[@pightling]</li>
+      <li><b>Check that all isolates were typed with the same scheme, version and software.</b> If not, the distances are not comparable.[@forth]</li>
+      <li><b>Use the threshold you fixed in step 1,</b> and name it and its source in the report.</li>
+      <li><b>Look for the isolates that are just outside it.</b> They are the ones that most often turn out to belong.</li>
+      <li><b>Write down what would change your mind.</b> A sentence on what new evidence would overturn the assessment keeps the hypothesis honest.</li>
+    </ol>
+
+    [[check c-interpretation | Interpreting a cluster]]
+    Every genome in the comparison passed quality control.
+    Scheme, version and software identical across all isolates compared.
+    The threshold was fixed in advance and its source is named.
+    Isolates just outside the threshold were examined deliberately.
+    Time, place and exposure data were brought in for every case.
+    The background diversity of the species in your setting was considered.
+    The assessment states what is supported, what is possible and what is excluded.
+    The report says what would change the conclusion.
+    [[/check]]
+
+    <h2>Mistakes that cost the most</h2>
+    [[mistakes]]
+    The threshold as a verdict | A number below the cut-off is not proof of transmission, and a number above it does not definitively exclude a case.[@besser]
+    No background | Without isolates from outside the suspected chain, you cannot tell a cluster from a common strain.
+    Distances from mixed methods | Combining results produced with different schemes or pipelines creates differences that are technical.[@uelze,forth]
+    Waiting for certainty | Control measures may be needed at any point in an investigation, long before the genomic picture is complete.[@cdcfield]
+    [[/mistakes]]

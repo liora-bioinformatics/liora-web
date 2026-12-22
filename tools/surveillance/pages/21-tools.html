@@ -1,0 +1,22 @@
+slug: tools
+title: Tools
+teaser: Free and commercial software for every step, with licences
+description: A directory of software for bacterial genomic surveillance: read quality, assembly, quality control, typing, resistance screening, trees and visualisation, with licences and what each one is for.
+lead: Software for every step of the chain, listed by task. Licences are named because they decide what you may do with the results, in particular in a commercial or service setting.
+related: guide/quality, guide/typing, learn
+keywords: software tools pipelines assembler typing AMR screening visualisation licence open source
+===
+    <p>This list is a starting point, not a recommendation of one tool over another. Which tool fits depends on your species, your volume and the people who will run it. Judge every entry by the same three questions: is it maintained, does its licence allow what you intend, and do the laboratories you compare results with use it.</p>
+    <p class="sv-caveat">Licences change. The licence shown is the one the project stated when this page was last checked, and it is not legal advice. Read the project's own terms before you build a service on it. One entry, PhyloTrace, is made by the operator of this site; it is listed under the same criteria as the rest.</p>
+
+    [[include tools]]
+
+    <h2>Choosing between them</h2>
+    <ul class="sv-list">
+      <li><b>Follow your comparison partners.</b> Reproducibility between laboratories depends more on using the same schema and software than on which of them is best; an inter-laboratory study of seventeen laboratories found both shaped cluster detection.[@forth]</li>
+      <li><b>Record versions.</b> Tool version, database version and scheme version belong in every result. Different assemblers on the same reads produced differences of up to 150 single-nucleotide variants in one study.[@jamin]</li>
+      <li><b>Prefer what a pipeline already wires together</b> if you have no bioinformatics staff. A chain of twelve tools maintained by hand is a liability.</li>
+      <li><b>Check the terms before commercial use.</b> Some resistance databases and some typing scheme providers restrict commercial use or require written permission.[@card]</li>
+      <li><b>Validate after every change.</b> A benchmark data set with a known answer takes an afternoon and catches silent regressions.[@timme]</li>
+    </ul>
+    <p>Most of the command-line entries can be installed from the Bioconda channel, whose package metadata was used to check the licences and home pages listed here.[@bioconda]</p>
