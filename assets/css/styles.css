@@ -4257,6 +4257,7 @@ a.pt-doc:hover {
 
 /* Links to the genomic surveillance overview (home page card, PhyloTrace page line) */
 .know-card {
+  overflow-wrap: anywhere;
   display: block;
   background: var(--accent-soft);
   border: 1px solid #c5e3d1;
