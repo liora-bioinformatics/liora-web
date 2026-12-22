@@ -1,0 +1,344 @@
+{
+ "_about": "Pictures from the PhyloTrace repository cleared for this website. Author, licence and subject were compared with each Wikimedia Commons file page on 2026-12-22. Left out: Xanthomonas citri (the file page says the leaves show citrus leaf miner damage, not canker), Mycobacterium chimaera (shows M. avium-intracellulare) and the second Citrobacter plate (not needed). Keys are the 'abb' values of species_metadata.json.",
+ "images": {
+  "Abaumannii": {
+   "author": "CDC / Janice Carr",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Acinetobacter_baumannii,_SEM,_9330_lores.JPG"
+  },
+  "Banthracis": {
+   "author": "CDC",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Gram_Stain_Anthrax.jpg",
+   "caption": "Bacillus anthracis (purple rods) in cerebrospinal fluid, Gram stain"
+  },
+  "Bpertussis": {
+   "author": "CDC / Dan Higgins",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:23237_lores.jpg",
+   "caption": "Medical illustration"
+  },
+  "Bmelitensis": {
+   "author": "CDC",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:BrucellaMelitensis.jpg"
+  },
+  "Brucella": {
+   "author": "CDC / Larry Stauffer, Oregon State Public Health Laboratory",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Brucella_spp.JPG"
+  },
+  "Bmallei_rki": {
+   "author": "CDC / Todd Parker, Audra Marsh",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Burkholderia_mallei.tif"
+  },
+  "Bpseudomallei": {
+   "author": "CDC / Larry Stauffer, Oregon State Public Health Laboratory",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Burkholderia_pseudomallei_01.jpg"
+  },
+  "Cjejuni_complex": {
+   "author": "CDC / Sheila Mitchell",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:15985_lores.jpg"
+  },
+  "Cauris": {
+   "author": "CDC / Shawn Lockhart",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Candida-auris_2016-250px.jpg"
+  },
+  "Cdifficile": {
+   "author": "CDC / Janice Carr",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:9999_lores.jpg"
+  },
+  "Cperfringens": {
+   "author": "CDC / Jennifer Oosthuizen",
+   "license": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:21913_lores.jpg",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "caption": "Computer-generated illustration"
+  },
+  "Cdiphtheriae": {
+   "author": "Microrao",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Corynebacterium_diphtheriae.jpg",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "Cpseudotuberculosis": {
+   "author": "Kaoutar El Montacer",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Lymphad%C3%A9nite_cas%C3%A9euse_-_Ovin.jpg",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "caption": "Sheep with an abscess caused by caseous lymphadenitis"
+  },
+  "Csakazakii_complex": {
+   "author": "CDC",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Enterobacter_sakazakii.tif"
+  },
+  "Dcongolensis": {
+   "author": "CDC",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Dermatophilus.jpg"
+  },
+  "Efaecalis": {
+   "author": "Dr. Sahay",
+   "license": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Enterococcus_faecalis.jpg",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "Efaecium": {
+   "author": "Ajay Kumar Chaurasiya",
+   "license": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Enterococcus_faecium_in_Gram_Staining_of_culture.jpg",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "Ecoli": {
+   "author": "NIAID",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:E._coli_Bacteria_(7316101966).jpg"
+  },
+  "Ftularensis": {
+   "author": "CDC / Larry Stauffer, Oregon State Public Health Laboratory",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Francisella_tularensis_01.jpg"
+  },
+  "Koxytoca_complex": {
+   "author": "Riraq25",
+   "license": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Klebsiella_oxytoca.jpg",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "Kpneumoniae_complex": {
+   "author": "CDC / Janice Carr",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Klebsiella-pneumoniae.jpg"
+  },
+  "Lpneumophila": {
+   "author": "CDC / Janice Haney Carr",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:11108_lores.jpg"
+  },
+  "Lmonocytogenes": {
+   "author": "NIAID",
+   "license": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Listeria_Bacterium_01.jpg",
+   "license_url": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "Mtuberculosis_complex": {
+   "author": "Ajay Kumar Chaurasiya",
+   "license": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Classic_serpentine_cording_of_Mycobacterium_tuberculosis_complex_(MTBC).jpg",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "caption": "Mycobacterium tuberculosis complex, Ziehl-Neelsen stain"
+  },
+  "Mgallisepticum": {
+   "author": "M.H.B. Catroxo, A.M.C.R.P.F. Martins",
+   "license": "CC BY 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Mycoplasma_gallisepticum.jpg",
+   "license_url": "https://creativecommons.org/licenses/by/3.0/"
+  },
+  "Plarvae": {
+   "author": "Tanarus",
+   "license": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Paenibacillus_larvae.jpg",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "caption": "Ropy thread test for American foulbrood in a honeycomb"
+  },
+  "Paeruginosa": {
+   "author": "Y_tambe",
+   "license": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Pseudomonas_aeruginosa_Gram.jpg",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "Senterica": {
+   "author": "Rocky Mountain Laboratories, NIAID, NIH",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:SalmonellaNIAID.jpg",
+   "caption": "Salmonella Typhimurium (red) invading human cells"
+  },
+  "Smarcescens": {
+   "author": "Brudersohn (German Wikipedia)",
+   "license": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Serratia_marcescens.jpg",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "Saureus": {
+   "author": "CDC / Matthew J. Arduino, Janice Carr",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Staphylococcus_aureus_01.jpg"
+  },
+  "Scapitis": {
+   "author": "Paulo Henrique Orlandi Mourao",
+   "license": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:CSF_S_capitis_2013-11-08.JPG",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "caption": "Cerebrospinal fluid with Staphylococcus capitis"
+  },
+  "Spyogenes": {
+   "author": "NIAID",
+   "license": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Streptococcus_Pyogenes_(Group_A_Strep)_(52606801786).jpg",
+   "license_url": "https://creativecommons.org/licenses/by/2.0/",
+   "caption": "Group A Streptococcus (orange) and a human neutrophil"
+  },
+  "Yenterocolitica": {
+   "author": "CDC",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Yersinia_enterocolitica_(BAP).jpg"
+  },
+  "Cfreundii": {
+   "author": "Riraq25",
+   "license": "CC BY 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Citrobacter_freundii_Gram_stain_slide.jpg",
+   "license_url": "https://creativecommons.org/licenses/by/3.0/"
+  },
+  "Mmorganii": {
+   "author": "Maryrose94",
+   "license": "CC BY 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Morganella_morganii_st._MM_1.tif",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "Pmirabilis": {
+   "author": "CDC",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:ProteusMirabilis_Schw%C3%A4rmen.jpg"
+  },
+  "Axylosoxidans": {
+   "author": "CDC / Rodney M. Donlan, Janice Haney Carr",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Achromobacter_xylosoxidans.tif"
+  },
+  "Bcereus": {
+   "author": "CDC / William A. Clark",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:BacillusCereus.jpg"
+  },
+  "Bcepacia": {
+   "author": "CDC / Janice Carr",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Burkholderia_cepacia.jpg"
+  },
+  "Ctrachomatis": {
+   "author": "CDC / E. Arum, N. Jacobs",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Chlamydia_trachomatis.tif",
+   "caption": "McCoy cells with Chlamydia trachomatis inclusion bodies"
+  },
+  "Culcerans": {
+   "author": "CDC / W. A. Clark",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Corynebacterium_ulcerans_01.jpg"
+  },
+  "Ecloacae": {
+   "author": "CDC",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Enterobacter_cloacae_01.png"
+  },
+  "Hinfluenzae": {
+   "author": "CDC / William B. Cherry",
+   "license": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:23029_lores.jpg",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "Mavium": {
+   "author": "CDC / Edwin P. Ewing, Jr.",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Mycobacterium_avium-intracellulare_01.png",
+   "caption": "Lymph node infected with Mycobacterium avium-intracellulare"
+  },
+  "Mintracellulare": {
+   "author": "CDC / Edwin P. Ewing, Jr.",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Mycobacterium_avium-intracellulare_01.png",
+   "caption": "Lymph node infected with Mycobacterium avium-intracellulare"
+  },
+  "Ngonorrhoeae": {
+   "author": "NIAID",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Neisseriagonorrhoeae.jpg"
+  },
+  "Nlactamica": {
+   "author": "CDC, Division of STD Prevention",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Neisseria_lactamica_culture.jpg"
+  },
+  "Nmeningitidis": {
+   "author": "CDC / Dan Higgins",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:22881_lores.jpg",
+   "caption": "Computer-generated illustration"
+  },
+  "Pmultocida": {
+   "author": "Vetmag79",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%B8%D0%BA%D1%80%D0%BE%D1%84%D0%BE%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%8F_%D1%83%D0%BB%D1%8C%D1%82%D1%80%D0%B0%D1%82%D0%BE%D0%BD%D0%BA%D0%B8%D1%85_%D1%81%D1%80%D0%B5%D0%B7%D0%BE%D0%B2_%D0%B1%D0%B0%D0%BA%D1%82%D0%B5%D1%80%D0%B8%D0%B9_P._multocida_8_%D1%87%D0%B0%D1%81%D0%BE%D0%B2_%D0%BA%D1%83%D0%BB%D1%8C%D1%82%D0%B8%D0%B2%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F.jpg",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "Sepidermidis": {
+   "author": "CDC / Segrid McAllister, Janice Carr",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Staphylococcus_epidermidis_01.png"
+  },
+  "Sagalactiae": {
+   "author": "Blueiridium",
+   "license": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:CAMP_test.JPG",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "caption": "Positive CAMP test"
+  },
+  "Spneumoniae": {
+   "author": "CDC / Richard Facklam, Janice Carr",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Streptococcus_pneumoniae.jpg"
+  },
+  "Vcholerae": {
+   "author": "Tom Kirn, Ron Taylor, Louisa Howard, Dartmouth Electron Microscope Facility",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Vibrio_cholerae.jpg"
+  },
+  "Vparahaemolyticus": {
+   "author": "CDC / Janice Carr",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Vibrio_parahaemolyticus_01.jpg"
+  },
+  "Ypestis": {
+   "author": "Rocky Mountain Laboratories, NIAID, NIH",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Yersinia_pestis.jpg",
+   "caption": "Yersinia pestis in the foregut of a flea"
+  },
+  "Ypseudotuberculosis": {
+   "author": "CDC",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Yersinia_pseudotuberculosis_bacteria,.jpg"
+  },
+  "Borrelia": {
+   "author": "CDC",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Borrelia_burgdorferi_(CDC-PHIL_-6631)_lores.jpg",
+   "caption": "Borrelia burgdorferi, darkfield micrograph"
+  },
+  "Elizabethkingia": {
+   "author": "Dr.saptarshi",
+   "license": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Elizabethkingia_meningoseptica_Blood_agar_plate.JPG",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "caption": "Elizabethkingia meningoseptica on blood agar"
+  },
+  "Leptospira": {
+   "author": "CDC / Rob Weyant",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Leptospira_scanning_micrograph.jpg"
+  },
+  "Shewanella": {
+   "author": "Gross L, PLoS Biology 4(8): e282 (2006)",
+   "license": "CC BY 2.5",
+   "source": "https://commons.wikimedia.org/wiki/File:Shewanella_oneidensis.png",
+   "license_url": "https://creativecommons.org/licenses/by/2.5/",
+   "caption": "Shewanella oneidensis MR-1"
+  }
+ }
+}
