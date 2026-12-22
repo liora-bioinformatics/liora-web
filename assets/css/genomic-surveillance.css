@@ -1,0 +1,1283 @@
+/* =========================================================
+   Genomic surveillance overview (genomic-surveillance.html)
+   Page-only styles. Shared pieces (.pt-sec, .pt-head, .pt-toc,
+   buttons) come from styles.css.
+   --gs-a / --gs-b are the two cluster colours. They stay apart for
+   colour-blind readers and pass 3:1 on white; keep them as a pair.
+   ========================================================= */
+main {
+  --gs-a: #2563a8;
+  --gs-b: #c2571a;
+  --gs-s: #a9b4c2;
+  overflow-wrap: break-word;
+}
+
+main h2,
+main h3,
+main .n,
+.gs-box li {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Shown only when the visitor has switched the site to German. */
+html:not([lang="de"]) .gs-only-de {
+  display: none;
+}
+
+.gs-c {
+  font-size: .68em;
+  line-height: 0;
+  margin-left: 1px;
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+.gs-c a {
+  padding: 4px 1px;
+}
+
+.gs-c a:hover {
+  text-decoration: underline;
+}
+
+main .pt-head h2 {
+  text-wrap: balance;
+}
+
+main .pt-head .lead {
+  max-width: 66ch;
+}
+
+/* ---- Hero ---- */
+.gs-hero {
+  background: linear-gradient(150deg, #0e2f57 0%, var(--blue-900) 65%);
+  padding: 72px 0;
+}
+
+.gs-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: center;
+}
+
+.gs-hero h1 {
+  color: #fff;
+  /* 11vw caps it on narrow phones when the reader has enlarged the text. */
+  font-size: min(clamp(2.1rem, 4.6vw, 3.4rem), 11vw);
+  line-height: 1.08;
+  letter-spacing: -.02em;
+}
+
+.gs-chip {
+  display: inline-block;
+  font-size: .76rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #7fd3a4;
+  margin-bottom: 10px;
+}
+
+.gs-hero-lead {
+  color: #c8d8ee;
+  font-size: 1.12rem;
+  max-width: 56ch;
+}
+
+.gs-hero .btn-row {
+  margin-top: 26px;
+}
+
+.gs-hero .gs-only-de {
+  color: #b4c6de;
+  font-size: .92rem;
+  margin: 18px 0 0;
+}
+
+.gs-hero-svg {
+  display: block;
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+  overflow: visible;
+}
+
+.gs-hero-svg .a { --c: #7fb2e8; }
+.gs-hero-svg .b { --c: #f0a06b; }
+.gs-hero-svg .c { --c: #7fd3a4; }
+
+.gs-hero-svg circle {
+  fill: var(--c, #5b7699);
+  animation: gs-gather 2.6s cubic-bezier(.5, 0, .2, 1) var(--d, 0s) both;
+}
+
+.gs-hero-svg line {
+  stroke: var(--c);
+  stroke-width: 1.6;
+  opacity: .65;
+}
+
+.gs-hero-svg .ln {
+  animation: gs-in .9s ease 2.7s both;
+}
+
+.gs-hero-svg .s {
+  animation: none;
+}
+
+.gs-hero-svg .ring {
+  fill: var(--c);
+  fill-opacity: .1;
+  animation: gs-in 1s ease 3.1s both;
+}
+
+@keyframes gs-gather {
+  from {
+    transform: translate(var(--dx), var(--dy));
+    fill: #5b7699;
+  }
+
+  35% {
+    fill: #5b7699;
+  }
+}
+
+@keyframes gs-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ---- Numbers ---- */
+.gs-stats,
+.gs-res,
+.gs-cases,
+.gs-nets {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.gs-stat,
+.gs-res-card,
+.gs-nets article,
+.gs-box {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 24px;
+}
+
+.gs-stat .num {
+  font-size: 2.5rem;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -.02em;
+  color: var(--blue-600);
+  margin-bottom: 8px;
+}
+
+.gs-stat p,
+.gs-res-card p:last-child,
+.gs-nets p:last-child {
+  margin: 0;
+  font-size: .96rem;
+}
+
+.gs-bars {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px 48px;
+  margin: 40px 0 0;
+}
+
+.gs-bars figcaption,
+.gs-bars-note {
+  grid-column: 1 / -1;
+}
+
+.gs-bars figcaption strong {
+  display: block;
+  font-size: 1.2rem;
+  color: var(--blue-900);
+}
+
+.gs-bars figcaption span {
+  color: var(--slate);
+  font-size: .95rem;
+}
+
+.gs-bar-group h3 {
+  font-size: 1rem;
+  margin-bottom: 2px;
+}
+
+.gs-bar-group p {
+  font-size: .9rem;
+  margin-bottom: 12px;
+}
+
+.gs-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+  font-size: .92rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.gs-bar span {
+  flex: 0 0 2.6em;
+  color: var(--slate);
+}
+
+/* Both groups share one scale. The longest bar (8.22 million) leaves room for its number. */
+.gs-bar i {
+  flex: 0 0 auto;
+  width: calc((100% - 6.4em) * var(--v) / 8.22);
+  height: 20px;
+  border-radius: 0 4px 4px 0;
+  background: var(--blue-600);
+}
+
+.gs-bar i.fc,
+.gs-key.fc {
+  background: #8db4dc;
+}
+
+.gs-bar b {
+  color: var(--ink);
+}
+
+.gs-bars-note {
+  font-size: .9rem;
+  margin: 0;
+}
+
+.gs-key {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: var(--blue-600);
+  margin-right: 6px;
+  vertical-align: -1px;
+}
+
+.gs-key.fc {
+  margin-left: 12px;
+}
+
+/* ---- Genomes + epidemiology ---- */
+.gs-equation {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 18px;
+  align-items: center;
+}
+
+.gs-equation>div {
+  align-self: stretch;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px;
+}
+
+.gs-equation .res {
+  background: var(--accent-soft);
+  border-color: #c5e3d1;
+}
+
+.gs-equation p {
+  margin: 0;
+  font-size: .96rem;
+}
+
+.gs-equation .op {
+  font-size: 1.7rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--blue-500);
+  text-align: center;
+}
+
+/* ---- Interactive figures ---- */
+.gs-demo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 36px;
+  align-items: center;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: var(--shadow-md);
+  padding: 32px;
+  margin-top: 36px;
+}
+
+.gs-demo h3 {
+  font-size: 1.35rem;
+}
+
+.gs-demo-fig svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.gs-cap {
+  font-size: .84rem;
+  color: var(--muted);
+  margin: 10px 0 0;
+}
+
+.gs-demo-fig .gs-cap {
+  text-align: center;
+}
+
+.gs-small {
+  font-size: .92rem;
+}
+
+.gs-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  background: var(--blue-100);
+  border-radius: 11px;
+  margin-bottom: 18px;
+}
+
+.gs-steps button,
+.gs-play {
+  font: inherit;
+  font-size: .9rem;
+  font-weight: 650;
+  color: var(--blue-800);
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.gs-steps button {
+  flex: 1 1 auto;
+  min-height: 44px;
+  padding: 6px 8px;
+  background: transparent;
+  white-space: nowrap;
+}
+
+.gs-steps button[aria-pressed="true"] {
+  background: #fff;
+  box-shadow: var(--shadow-sm);
+}
+
+.gs-play {
+  min-height: 44px;
+  padding: 0 18px;
+  background: #fff;
+  border: 1px solid #c6d3e3;
+}
+
+.gs-play:hover {
+  border-color: var(--blue-500);
+}
+
+.gs-steps button:focus-visible,
+.gs-play:focus-visible,
+#gs-thr:focus-visible {
+  outline: 3px solid var(--blue-500);
+  outline-offset: 2px;
+}
+
+/* All three texts share one grid cell, so switching never moves the layout. */
+.gs-step-texts {
+  display: grid;
+}
+
+.gs-step-texts>div {
+  grid-area: 1 / 1;
+  visibility: hidden;
+}
+
+.gs-step-texts>.on {
+  visibility: visible;
+}
+
+.gs-step-texts strong {
+  color: var(--ink);
+}
+
+/* The drawings scale with their box, so their labels are enlarged step by step (--ts) as the
+   box gets smaller. That keeps them at about 11 to 13 px on every screen. */
+.gs-demo-fig {
+  container-type: inline-size;
+}
+
+.gs-demo-fig svg {
+  --ts: 1;
+}
+
+@container (max-width: 370px) {
+  .gs-demo-fig svg {
+    --ts: 1.16;
+  }
+}
+
+@container (max-width: 310px) {
+  .gs-demo-fig svg {
+    --ts: 1.36;
+  }
+}
+
+@container (max-width: 260px) {
+  .gs-demo-fig svg {
+    --ts: 1.55;
+  }
+}
+
+.gs-demo-fig text {
+  font-family: var(--font);
+  font-size: calc(12.5px * var(--ts));
+  fill: var(--slate);
+}
+
+#layers-svg .dot {
+  fill: #7d8ba0;
+  stroke: #fff;
+  stroke-width: 2;
+  transition: transform .9s cubic-bezier(.5, 0, .2, 1), fill .5s ease;
+}
+
+#layers-svg:not([data-view="1"]) .dot.a { fill: var(--gs-a); }
+#layers-svg:not([data-view="1"]) .dot.b { fill: var(--gs-b); }
+#layers-svg:not([data-view="1"]) .dot.s { fill: var(--gs-s); }
+
+#layers-svg g {
+  opacity: 0;
+  transition: opacity .35s ease;
+}
+
+#layers-svg[data-view="1"] .axis,
+#layers-svg[data-view="3"] .axis,
+#layers-svg[data-view="3"] .rows,
+#layers-svg[data-view="2"] .links {
+  opacity: 1;
+  transition: opacity .5s ease .6s;
+}
+
+/* The count view is shorter, so its axis sits higher. */
+#layers-svg[data-view="1"] .axis {
+  transform: translateY(-62px);
+}
+
+#layers-svg:not([data-view="1"]) .count {
+  display: none;
+}
+
+#layers-svg .count {
+  font-weight: 650;
+}
+
+#layers-svg .axis line {
+  stroke: #c6d0dc;
+}
+
+#layers-svg .rows rect {
+  fill: var(--bg-soft);
+}
+
+#layers-svg .rows text {
+  font-weight: 650;
+}
+
+#layers-svg .move {
+  fill: none;
+  stroke: var(--gs-a);
+  stroke-width: 2;
+  stroke-dasharray: 5 4;
+}
+
+#layers-svg .links line {
+  stroke-width: 2;
+  stroke: var(--gs-a);
+}
+
+#layers-svg .links .b {
+  stroke: var(--gs-b);
+}
+
+.gs-range {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 12px;
+  font-weight: 650;
+  color: var(--blue-900);
+}
+
+.gs-range output {
+  color: var(--blue-600);
+  font-variant-numeric: tabular-nums;
+}
+
+#gs-thr {
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  accent-color: var(--blue-600);
+  cursor: pointer;
+}
+
+.gs-result {
+  font-weight: 700;
+  color: var(--ink);
+  font-size: 1.05rem;
+}
+
+#thr-svg .halo line {
+  stroke: #cfe1f5;
+  stroke-width: 40;
+  stroke-linecap: round;
+  opacity: 0;
+  transition: opacity .25s ease;
+}
+
+#thr-svg .halo .on {
+  opacity: 1;
+}
+
+#thr-svg .edge line {
+  stroke: #8f9db0;
+  stroke-width: 1.6;
+}
+
+#thr-svg circle {
+  fill: var(--gs-s);
+  stroke: #fff;
+  stroke-width: 2;
+  transition: fill .25s ease;
+}
+
+#thr-svg circle.on {
+  fill: var(--gs-a);
+}
+
+#thr-svg .w rect {
+  fill: #fff;
+  stroke: #d5dde7;
+}
+
+#thr-svg .w g {
+  transform: scale(var(--ts));
+}
+
+#thr-svg .w text {
+  fill: var(--ink);
+  font-weight: 600;
+  font-size: 12px;
+}
+
+/* ---- Steps ---- */
+.gs-flow {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 34px 30px;
+  counter-reset: s;
+}
+
+.gs-flow li {
+  counter-increment: s;
+  position: relative;
+  padding-top: 52px;
+}
+
+.gs-flow li::before {
+  content: counter(s);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--blue-600);
+  color: #fff;
+  font-weight: 700;
+}
+
+.gs-flow li::after {
+  content: "";
+  position: absolute;
+  top: 17px;
+  left: 48px;
+  right: -18px;
+  height: 2px;
+  background: #cfdbe9;
+}
+
+/* The line stops at the edge of the content at the end of a row. */
+@media (min-width: 941px) {
+  .gs-flow li:nth-child(3n)::after {
+    right: 0;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 940px) {
+  .gs-flow li:nth-child(2n)::after {
+    right: 0;
+  }
+}
+
+.gs-flow li:last-child::before {
+  background: var(--accent);
+}
+
+.gs-flow li:last-child::after {
+  display: none;
+}
+
+.gs-flow p {
+  margin: 0;
+  font-size: .98rem;
+}
+
+/* ---- Typing resolution ---- */
+.gs-genome {
+  height: 34px;
+  border-radius: 8px;
+  margin-bottom: 18px;
+  background-color: var(--blue-100);
+}
+
+.gs-genome[data-fill="mlst"] {
+  background-image: linear-gradient(var(--blue-600), var(--blue-600)), linear-gradient(var(--blue-600), var(--blue-600)), linear-gradient(var(--blue-600), var(--blue-600)), linear-gradient(var(--blue-600), var(--blue-600)), linear-gradient(var(--blue-600), var(--blue-600)), linear-gradient(var(--blue-600), var(--blue-600)), linear-gradient(var(--blue-600), var(--blue-600));
+  background-size: 6px 100%;
+  background-repeat: no-repeat;
+  background-position: 7% 0, 19% 0, 38% 0, 47% 0, 63% 0, 80% 0, 92% 0;
+}
+
+.gs-genome[data-fill="cgmlst"] {
+  background-image: repeating-linear-gradient(90deg, var(--blue-600) 0 6px, transparent 6px 9px);
+}
+
+.gs-genome[data-fill="snp"] {
+  background-image: repeating-linear-gradient(90deg, var(--blue-600) 0 1.5px, transparent 1.5px 3px);
+}
+
+.gs-res-card h3 {
+  margin-bottom: 2px;
+}
+
+.gs-res-card .k {
+  font-weight: 650;
+  font-size: .92rem;
+  color: var(--blue-700);
+  margin-bottom: 10px;
+}
+
+.gs-note {
+  border-left: 4px solid var(--accent);
+  padding: 4px 0 4px 22px;
+  margin-top: 40px;
+  max-width: 800px;
+}
+
+.gs-note p {
+  margin: 0;
+}
+
+/* ---- Resistance ---- */
+.gs-genes {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 40px;
+  align-items: center;
+}
+
+.gs-genes svg {
+  width: 100%;
+  height: auto;
+  background: var(--bg-soft);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+
+.gs-genes text {
+  font-family: var(--font);
+  font-size: 15px;
+  font-weight: 650;
+  fill: var(--blue-900);
+}
+
+.gs-genes .bb { fill: #d6e0ec; }
+.gs-genes .g { fill: #b3c1d2; }
+.gs-genes .b { fill: var(--gs-b); }
+.gs-genes .c { fill: #227048; }
+.gs-genes .pl { fill: none; stroke: #d6e0ec; stroke-width: 16; }
+.gs-genes .pa { fill: none; stroke: var(--gs-a); stroke-width: 16; }
+
+.gs-genes dl {
+  margin: 0;
+  display: grid;
+  gap: 18px;
+}
+
+.gs-genes dt {
+  font-weight: 700;
+  color: var(--blue-900);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.gs-genes dt i {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  flex: none;
+  background: var(--gs-a);
+}
+
+.gs-genes dt .b { background: var(--gs-b); }
+.gs-genes dt .c { background: #227048; }
+
+.gs-genes dd {
+  margin: 3px 0 0 24px;
+  color: var(--slate);
+  font-size: .97rem;
+}
+
+.gs-two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: 32px;
+}
+
+.gs-box>:last-child {
+  margin-bottom: 0;
+}
+
+.gs-box ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 12px;
+  color: var(--slate);
+}
+
+.gs-box li {
+  position: relative;
+  padding-left: 24px;
+}
+
+.gs-box li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: .55em;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--blue-500);
+}
+
+.gs-box .c li::before { background: var(--accent); }
+.gs-box .x li::before { background: var(--gs-b); }
+
+.gs-box li strong {
+  color: var(--ink);
+}
+
+#practice .gs-two {
+  margin-top: 0;
+}
+
+.gs-after {
+  margin: 30px 0 0;
+  max-width: 78ch;
+}
+
+/* ---- Evidence ---- */
+.gs-dark {
+  background: var(--blue-900);
+}
+
+.gs-dark h2,
+.gs-dark .n {
+  color: #fff;
+}
+
+.gs-dark .pt-head .eyebrow {
+  color: #7fd3a4;
+}
+
+.gs-dark p {
+  color: #c2d2e6;
+}
+
+.gs-dark .gs-c a {
+  color: #a9cdf2;
+}
+
+.gs-cases {
+  gap: 34px 30px;
+}
+
+.gs-cases article {
+  border-top: 3px solid var(--accent);
+  padding-top: 14px;
+}
+
+.gs-cases .t,
+.gs-nets .t {
+  font-size: .82rem;
+  font-weight: 650;
+  margin: 0 0 6px;
+}
+
+.gs-cases .t {
+  color: #9db3cf;
+}
+
+.gs-cases .n {
+  font-size: 1.4rem;
+  font-weight: 750;
+  line-height: 1.2;
+  letter-spacing: -.01em;
+  margin-bottom: 8px;
+}
+
+.gs-cases p:last-child {
+  margin: 0;
+  font-size: .97rem;
+}
+
+/* ---- One Health ---- */
+.gs-oh {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 56px;
+  align-items: center;
+}
+
+.gs-oh .pt-head {
+  margin-bottom: 20px;
+}
+
+.gs-oh-svg {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+.gs-oh-svg .e path {
+  fill: none;
+  stroke: #cfdbe9;
+  stroke-width: 2.5;
+}
+
+.gs-oh-svg .n circle {
+  fill: var(--blue-100);
+  stroke: var(--blue-600);
+  stroke-width: 2;
+}
+
+.gs-oh-svg text {
+  font-family: var(--font);
+  font-size: 15px;
+  font-weight: 700;
+  fill: var(--blue-900);
+  text-anchor: middle;
+}
+
+.gs-oh-svg .m circle {
+  fill: var(--gs-a);
+  offset-distance: 50%;
+}
+
+.gs-oh-svg .m .b {
+  fill: var(--gs-b);
+}
+
+.gs-oh-svg.run .m circle {
+  animation: gs-travel 3.2s linear var(--d) 4;
+}
+
+@keyframes gs-travel {
+  from { offset-distance: 0%; }
+  to { offset-distance: 100%; }
+}
+
+/* ---- Networks ---- */
+.gs-nets .t {
+  color: var(--accent-dark);
+}
+
+/* ---- Timeline ---- */
+.gs-time {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-width: 900px;
+}
+
+.gs-time li {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr);
+  gap: 48px;
+  position: relative;
+  padding-bottom: 30px;
+}
+
+.gs-time time {
+  font-weight: 700;
+  color: var(--blue-700);
+  text-align: right;
+  line-height: 1.45rem;
+}
+
+.gs-time li::before {
+  content: "";
+  position: absolute;
+  left: 157px;
+  top: 5px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--blue-600);
+  box-shadow: 0 0 0 4px #fff;
+  z-index: 1;
+}
+
+.gs-time li::after {
+  content: "";
+  position: absolute;
+  left: 163px;
+  top: 10px;
+  bottom: -10px;
+  width: 2px;
+  background: #cfdbe9;
+}
+
+.gs-time li:last-child {
+  padding-bottom: 0;
+}
+
+.gs-time li:last-child::after {
+  display: none;
+}
+
+.gs-time .hl::before {
+  background: var(--accent);
+}
+
+.gs-time h3 {
+  line-height: 1.45rem;
+  margin-bottom: 4px;
+}
+
+.gs-time p {
+  margin: 0;
+}
+
+/* ---- Germany ---- */
+.gs-path {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 34px;
+}
+
+.gs-path>div {
+  position: relative;
+  background: var(--blue-900);
+  border-radius: 12px;
+  padding: 18px;
+}
+
+.gs-path>div+div::before {
+  content: "";
+  position: absolute;
+  left: -23px;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  border-top: 3px solid var(--blue-500);
+  border-right: 3px solid var(--blue-500);
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.gs-path strong,
+.gs-path span {
+  display: block;
+}
+
+.gs-path strong {
+  color: #fff;
+  line-height: 1.3;
+  margin-bottom: 4px;
+}
+
+.gs-path span {
+  color: #c2d2e6;
+  font-size: .9rem;
+  line-height: 1.45;
+}
+
+.gs-box ul+p,
+.gs-box p+ul {
+  margin-top: 14px;
+}
+
+/* ---- PhyloTrace ---- */
+.gs-pt-card {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr) auto;
+  gap: 30px;
+  align-items: center;
+  background: var(--blue-800);
+  border-radius: 18px;
+  padding: 32px;
+}
+
+.gs-pt-card img {
+  width: 92px;
+  height: auto;
+}
+
+.gs-pt-card h2 {
+  color: #fff;
+  font-size: 1.4rem;
+}
+
+.gs-pt-card p {
+  color: #cfdef0;
+  margin: 0;
+  max-width: 62ch;
+}
+
+.gs-pt-card .ruo {
+  font-size: .84rem;
+  color: #b4c6de;
+  margin-top: 8px;
+}
+
+.gs-pt-card .btn-row {
+  flex-direction: column;
+}
+
+.gs-pt-card .btn {
+  justify-content: center;
+}
+
+/* ---- References ---- */
+.gs-refs {
+  margin: 0;
+  padding-left: 2.2em;
+  columns: 2;
+  column-gap: 48px;
+  font-size: .86rem;
+  line-height: 1.5;
+  color: var(--slate);
+}
+
+.gs-refs li {
+  break-inside: avoid;
+  margin-bottom: 10px;
+  padding-left: 4px;
+  overflow-wrap: anywhere;
+  scroll-margin-top: 90px;
+}
+
+.gs-refs li:target {
+  background: #fff6d6;
+  box-shadow: 0 0 0 6px #fff6d6;
+  border-radius: 2px;
+}
+
+.gs-refs a {
+  text-decoration: underline;
+}
+
+/* ---- Narrower screens ---- */
+@media (max-width: 940px) {
+  .gs-hero {
+    padding: 52px 0;
+  }
+
+  .gs-hero-grid,
+  .gs-demo,
+  .gs-genes,
+  .gs-oh {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gs-hero-svg {
+    max-width: 360px;
+  }
+
+  .gs-demo-fig {
+    width: 100%;
+    max-width: 560px;
+    margin: 0 auto;
+  }
+
+  .gs-stats,
+  .gs-res,
+  .gs-cases,
+  .gs-nets,
+  .gs-flow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .gs-stats,
+  .gs-res {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gs-equation {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .gs-path {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .gs-path>div+div::before {
+    left: 50%;
+    top: -21px;
+    transform: translateX(-50%) rotate(135deg);
+  }
+
+  .gs-pt-card {
+    grid-template-columns: 72px minmax(0, 1fr);
+  }
+
+  .gs-pt-card img {
+    width: 72px;
+  }
+
+  .gs-pt-card .btn-row {
+    grid-column: 1 / -1;
+    flex-direction: row;
+  }
+
+  .gs-refs {
+    columns: 1;
+  }
+}
+
+@media (max-width: 640px) {
+
+  .gs-cases,
+  .gs-nets,
+  .gs-two,
+  .gs-bars {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  main .pt-sec {
+    padding: 56px 0;
+  }
+
+  .gs-demo {
+    padding: 22px 16px;
+    gap: 22px;
+  }
+
+  .gs-steps button {
+    font-size: .84rem;
+    padding: 6px 3px;
+  }
+
+  /* The steps become a vertical line. */
+  .gs-flow {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+  }
+
+  .gs-flow li {
+    padding: 5px 0 0 54px;
+  }
+
+  .gs-flow li::after {
+    top: 44px;
+    bottom: -18px;
+    left: 17px;
+    right: auto;
+    width: 2px;
+    height: auto;
+  }
+
+  .gs-time li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+    padding-left: 34px;
+  }
+
+  .gs-time time {
+    text-align: left;
+  }
+
+  .gs-time li::before {
+    left: 0;
+  }
+
+  .gs-time li::after {
+    left: 6px;
+  }
+
+  .gs-pt-card {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 26px 22px;
+    gap: 20px;
+  }
+
+  .gs-hero .btn,
+  .gs-pt-card .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .gs-hero-svg *,
+  .gs-oh-svg.run .m circle {
+    animation: none;
+  }
+
+  #layers-svg *,
+  #thr-svg * {
+    transition: none !important;
+  }
+}
+
+/* A phone held sideways: text and drawing side by side, so that both fit on one screen. */
+@media (min-width: 641px) and (max-width: 940px) and (max-height: 500px) {
+  .gs-demo {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 24px;
+  }
+}
+
+/* Between the point where the contents rail appears and the full page width, the page
+   margin is narrower than the rail. */
+@media (min-width: 941px) and (max-width: 1160px) {
+  main .container {
+    padding-right: 38px;
+  }
+}

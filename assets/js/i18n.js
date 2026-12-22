@@ -42,6 +42,12 @@
     "dna.li3": "Interdisziplinär: Biologie, Medizin, Statistik und Code",
     "dna.mapalt": "Liora Bioinformatics hat seinen Sitz in Deutschland",
 
+    "know.eyebrow": "Wissensüberblick",
+    "know.title": "Genomische Surveillance bakterieller Erreger",
+    "know.p": "Wie Genomsequenzierung und Epidemiologie Ausbrüche und Resistenzen sichtbar machen, was die Evidenz zeigt und was die Politik inzwischen verlangt. Mit Quellen.",
+    "know.cta": "Zum Überblick (auf Englisch)",
+    "pt.ch.more": "Neu im Thema? Zu unserem Überblick über genomische Surveillance (auf Englisch)",
+
     "svc.eyebrow": "Was wir tun",
     "svc.title": "Vier Wege zu schnellerer Forschung.",
     "svc.lead": "Von der einzelnen Analyse bis zur voll gewarteten Plattform: Wir setzen dort an, wo Ihr Projekt steht.",
